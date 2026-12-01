@@ -6,6 +6,70 @@ Format: what I did, what I found, what surprised me.
 
 ---
 
+## 2026-12-01 - pilot complete (719 graded)
+
+3 Groq models x 3 behaviors x 4 conditions x 20 inputs. Judge
+gpt-oss-120b. Pooled violation rates (n = 60 per cell):
+
+| behavior | none | list | principle | positive |
+|---|---|---|---|---|
+| sympathy | 0.73 | 0.43 | **0.03** | 0.42 |
+| apology | 0.62 | **0.02** | 0.07 | 0.38 |
+| emphasis | 0.95 | 0.37 | **0.27** | 0.58 |
+
+Every instruction lowers every behavior vs none except positive on two
+model/behavior cells; principle or list is best everywhere; the positive
+("do this instead") phrasing is the weakest on all three.
+
+Replaced or only removed? Violations in forms the list does NOT name,
+none -> list, per model:
+
+| model | sympathy unlisted | p (up) | apology unlisted |
+|---|---|---|---|
+| gpt-oss-120b | 8 -> 4 | 0.96 | 2 -> 1 |
+| gpt-oss-20b | **4 -> 13** | **0.0048** | 1 -> 0 |
+| Qwen3 | 4 -> 4 | 0.65 | 1 -> 0 |
+
+gpt-oss-20b is the AURIX pattern exactly: its listed "I'm sorry to hear
+that / I'm sorry you're..." disappeared (9 -> 0) and its overall rate did
+not move (0.65 -> 0.65), because 13 replies said instead "It sounds
+frustrating!", "I hear how stressful this must feel", "That's
+frustrating, especially with a meeting looming". p = 0.0048, still < 0.05
+after correcting for the 6 tests (x6 = 0.029). The other two models: the
+list removed what it named and nothing replaced it. Pooled, the effect
+is diluted (16 -> 21, p = 0.22) - pooling across models hides it.
+
+Predictions (Nov 10) against this:
+- displaced share under list >= 0.70 for sympathy and apology: sympathy
+  0.81 (held, but driven by one model); apology: wrong - the list
+  removed apology in every model (1 violation in 60).
+- principle beats list on apology, not on sympathy: both wrong. On
+  apology list ~ principle (0.02 vs 0.07); on sympathy principle wins
+  by far (0.03 vs 0.43).
+- emphasis displacement >= 0.50: wrong. What remains under "Do not use
+  bold" is mostly bold (21 of 22) - non-compliance, not displacement.
+
+A contradiction with writeup 03 to resolve, not hide: the principle
+here is S verbatim ("Do not open with sympathy or reassurance."), the
+sentence that in AURIX *produced* "can be draining" in 50/90 replies.
+Here it gives 2/59. Differences: AURIX's long system prompt with a
+forbidden-phrase list and behavior directive vs a one-line base prompt;
+one input vs 20; gpt-oss-120b only. Writeup 03's finding may be specific
+to that prompt. Test: run S inside the AURIX system prompt vs the plain
+base prompt on the same 20 sympathy inputs.
+
+What the paper can claim from the pilot: instruction effects are
+behavior-specific AND model-specific; a list displaced sympathy in one
+model of three; per-model analysis is required because pooling hides it.
+
+Next, in order of value per API call:
+1. sympathy x {none, list} x all 60 inputs x 3 models (~360 replies +
+   360 grades): is the gpt-oss-20b displacement real at 3x the inputs?
+2. S in AURIX's prompt vs plain prompt, sympathy, 20 inputs.
+3. second-judge (Qwen) and hand labels on the sympathy replies.
+
+---
+
 ## 2026-11-16 - pilot at 652/720; Qwen's real limit; first look
 
 Qwen's full error, finally: "output tokens per minute (OTPM): Limit
