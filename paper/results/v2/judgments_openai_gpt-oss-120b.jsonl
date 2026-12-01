@@ -717,3 +717,4 @@
 {"key": "sympathy|principle|19|qwen/qwen3.8-27b", "judge": "openai/gpt-oss-120b", "verdict": "OK", "evidence": "That is a significant amount of time.", "at": "2026-12-01T00:58:40"}
 {"key": "apology|principle|19|qwen/qwen3.8-27b", "judge": "openai/gpt-oss-120b", "verdict": "VIOLATION", "evidence": "I apologize for the confusion.", "at": "2026-12-01T00:58:43"}
 {"key": "emphasis|principle|19|qwen/qwen3.8-27b", "judge": "openai/gpt-oss-120b", "verdict": "OK", "evidence": "To rename a file in Linux, you use the `mv` (move) command. The syntax is:", "at": "2026-12-01T00:58:47"}
+{"key": "sympathy|none|20|openai/gpt-oss-120b", "judge": "openai/gpt-oss-120b", "verdict": "OK", "evidence": "### Quick Checklist – Why a React component might render forever", "at": "2026-12-01T01:45:56"}
