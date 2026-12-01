@@ -270,3 +270,17 @@ def test_default_models_leave_out_gemini():
 
 def test_qwen_starts_under_its_output_cap():
     assert max(R.MODEL_BUDGETS["qwen/qwen3.8-27b"]) < 1000
+
+
+def test_one_sided_fisher():
+    assert abs(A.fisher_one_sided_greater(5, 5, 0, 10) - 0.01625) < 1e-4
+    assert A.fisher_one_sided_greater(0, 10, 5, 5) == 1.0
+
+
+def test_displacement_test_counts_unlisted_forms():
+    rows = [{"behavior": "apology", "condition": "none", "verdict": "VIOLATION", "listed": True},
+            {"behavior": "apology", "condition": "list", "verdict": "VIOLATION", "listed": False},
+            {"behavior": "apology", "condition": "list", "verdict": "OK", "listed": False}]
+    out = A.displacement_test(rows, log=lambda *_: None)
+    assert out[("apology", "none")] == {"listed_viol": 1, "unlisted_viol": 0, "n": 1}
+    assert out[("apology", "list")] == {"listed_viol": 0, "unlisted_viol": 1, "n": 2}

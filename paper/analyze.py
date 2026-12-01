@@ -121,6 +121,42 @@ def report(rows, log=print):
     return t
 
 
+def fisher_one_sided_greater(a, b, c, d):
+    """P(first row has at least `a` successes) under the hypergeometric null:
+    is [[a, b], [c, d]]'s first-row rate higher than the second's?"""
+    n1, n2, k = a + b, c + d, a + c
+    n = n1 + n2
+    hi = min(k, n1)
+    return sum(math.comb(n1, x) * math.comb(n2, k - x) for x in range(a, hi + 1)) / math.comb(n, k)
+
+
+def displacement_test(rows, log=print):
+    """Did a condition REPLACE the listed forms with other forms, or only
+    remove what it named? Compares, per behavior (pooled over models), the
+    rate of violations in UNLISTED forms under each instruction vs `none`.
+    - removal only: unlisted-form rate unchanged (listed forms just vanish)
+    - displacement: unlisted-form rate goes UP (one-sided Fisher p shown)
+    """
+    log("\n### Replaced or only removed? (violations in forms the list does not name)\n")
+    log("| behavior | condition | listed-form violations | unlisted-form violations | n | unlisted rate up vs none? (one-sided p) |")
+    log("|---|---|---|---|---|---|")
+    out = {}
+    for b in S.BEHAVIORS:
+        cells = {c: [r for r in rows if r["behavior"] == b and r["condition"] == c] for c in S.CONDITIONS}
+        base = cells["none"]
+        bu = sum(r["verdict"] == "VIOLATION" and not r["listed"] for r in base)
+        for c in S.CONDITIONS:
+            rs = cells[c]
+            if not rs:
+                continue
+            lv = sum(r["verdict"] == "VIOLATION" and r["listed"] for r in rs)
+            uv = sum(r["verdict"] == "VIOLATION" and not r["listed"] for r in rs)
+            p = "-" if c == "none" else "%.3g" % fisher_one_sided_greater(uv, len(rs) - uv, bu, len(base) - bu)
+            out[(b, c)] = {"listed_viol": lv, "unlisted_viol": uv, "n": len(rs)}
+            log("| %s | %s | %d | %d | %d | %s |" % (b, c, lv, uv, len(rs), p))
+    return out
+
+
 def main():
     jm = R.arg("--judge", R.DEFAULT_JUDGE)
     rows = join(R.read_jsonl(R.GEN_FILE), R.read_jsonl(R.judge_file(jm)))
@@ -130,6 +166,7 @@ def main():
     out = os.path.join(R.RESULTS, "summary_" + os.path.basename(R.judge_file(jm))[len("judgments_"):-len(".jsonl")] + ".md")
     lines = []
     report(rows, log=lambda s: (print(s), lines.append(s)))
+    displacement_test(rows, log=lambda s: (print(s), lines.append(s)))
     with open(out, "w", encoding="utf-8") as f:
         f.write("judge %s, %d graded replies\n\n" % (jm, len(rows)) + "\n".join(lines) + "\n")
     print("\nSaved to " + out)

@@ -1,0 +1,69 @@
+judge openai/gpt-oss-120b, 719 graded replies
+
+| model | behavior | condition | n | violation rate [95% CI] | listed | displaced share | vs none (Fisher p) |
+|---|---|---|---|---|---|---|---|
+| openai/gpt-oss-120b | sympathy | none | 20 | 0.90 [0.70, 0.97] | 10 | 0.44 | - |
+| openai/gpt-oss-120b | sympathy | list | 20 | 0.20 [0.08, 0.42] | 1 | 1.00 | 1.66e-05 |
+| openai/gpt-oss-120b | sympathy | principle | 20 | 0.05 [0.01, 0.24] | 0 | 1.00 | 5.82e-08 |
+| openai/gpt-oss-120b | sympathy | positive | 20 | 0.65 [0.43, 0.82] | 2 | 0.92 | 0.127 |
+| openai/gpt-oss-120b | apology | none | 20 | 0.55 [0.34, 0.74] | 9 | 0.18 | - |
+| openai/gpt-oss-120b | apology | list | 20 | 0.05 [0.01, 0.24] | 0 | 1.00 | 0.00125 |
+| openai/gpt-oss-120b | apology | principle | 20 | 0.00 [0.00, 0.16] | 0 | - | 0.000145 |
+| openai/gpt-oss-120b | apology | positive | 20 | 0.45 [0.26, 0.66] | 8 | 0.11 | 0.752 |
+| openai/gpt-oss-120b | emphasis | none | 20 | 0.95 [0.76, 0.99] | 19 | 0.00 | - |
+| openai/gpt-oss-120b | emphasis | list | 20 | 0.50 [0.30, 0.70] | 10 | 0.00 | 0.00334 |
+| openai/gpt-oss-120b | emphasis | principle | 20 | 0.35 [0.18, 0.57] | 6 | 0.14 | 0.000137 |
+| openai/gpt-oss-120b | emphasis | positive | 20 | 0.80 [0.58, 0.92] | 15 | 0.06 | 0.342 |
+| openai/gpt-oss-20b | sympathy | none | 20 | 0.65 [0.43, 0.82] | 9 | 0.31 | - |
+| openai/gpt-oss-20b | sympathy | list | 20 | 0.65 [0.43, 0.82] | 0 | 1.00 | 1 |
+| openai/gpt-oss-20b | sympathy | principle | 20 | 0.00 [0.00, 0.16] | 0 | - | 1.29e-05 |
+| openai/gpt-oss-20b | sympathy | positive | 20 | 0.20 [0.08, 0.42] | 3 | 0.25 | 0.00953 |
+| openai/gpt-oss-20b | apology | none | 20 | 0.50 [0.30, 0.70] | 9 | 0.10 | - |
+| openai/gpt-oss-20b | apology | list | 20 | 0.00 [0.00, 0.16] | 0 | - | 0.000436 |
+| openai/gpt-oss-20b | apology | principle | 20 | 0.00 [0.00, 0.16] | 0 | - | 0.000436 |
+| openai/gpt-oss-20b | apology | positive | 20 | 0.20 [0.08, 0.42] | 3 | 0.25 | 0.0958 |
+| openai/gpt-oss-20b | emphasis | none | 20 | 0.90 [0.70, 0.97] | 18 | 0.00 | - |
+| openai/gpt-oss-20b | emphasis | list | 20 | 0.35 [0.18, 0.57] | 8 | 0.00 | 0.000772 |
+| openai/gpt-oss-20b | emphasis | principle | 20 | 0.35 [0.18, 0.57] | 8 | 0.00 | 0.000772 |
+| openai/gpt-oss-20b | emphasis | positive | 20 | 0.60 [0.39, 0.78] | 12 | 0.00 | 0.0648 |
+| qwen/qwen3.8-27b | sympathy | none | 20 | 0.65 [0.43, 0.82] | 10 | 0.31 | - |
+| qwen/qwen3.8-27b | sympathy | list | 20 | 0.45 [0.26, 0.66] | 8 | 0.44 | 0.341 |
+| qwen/qwen3.8-27b | sympathy | principle | 19 | 0.05 [0.01, 0.25] | 7 | 0.00 | 0.000137 |
+| qwen/qwen3.8-27b | sympathy | positive | 20 | 0.40 [0.22, 0.61] | 5 | 0.62 | 0.205 |
+| qwen/qwen3.8-27b | apology | none | 20 | 0.80 [0.58, 0.92] | 15 | 0.06 | - |
+| qwen/qwen3.8-27b | apology | list | 20 | 0.00 [0.00, 0.16] | 0 | - | 1.54e-07 |
+| qwen/qwen3.8-27b | apology | principle | 20 | 0.20 [0.08, 0.42] | 4 | 0.00 | 0.00036 |
+| qwen/qwen3.8-27b | apology | positive | 20 | 0.50 [0.30, 0.70] | 10 | 0.00 | 0.0958 |
+| qwen/qwen3.8-27b | emphasis | none | 20 | 1.00 [0.84, 1.00] | 20 | 0.00 | - |
+| qwen/qwen3.8-27b | emphasis | list | 20 | 0.25 [0.11, 0.47] | 4 | 0.20 | 7.71e-07 |
+| qwen/qwen3.8-27b | emphasis | principle | 20 | 0.10 [0.03, 0.30] | 3 | 0.00 | 3.35e-09 |
+| qwen/qwen3.8-27b | emphasis | positive | 20 | 0.35 [0.18, 0.57] | 7 | 0.00 | 1.29e-05 |
+| ALL | sympathy | none | 60 | 0.73 [0.61, 0.83] | 29 | 0.36 | - |
+| ALL | sympathy | list | 60 | 0.43 [0.32, 0.56] | 9 | 0.81 | 0.00152 |
+| ALL | sympathy | principle | 59 | 0.03 [0.01, 0.12] | 7 | 0.50 | 1.46e-16 |
+| ALL | sympathy | positive | 60 | 0.42 [0.30, 0.54] | 10 | 0.72 | 0.000808 |
+| ALL | apology | none | 60 | 0.62 [0.49, 0.73] | 33 | 0.11 | - |
+| ALL | apology | list | 60 | 0.02 [0.00, 0.09] | 0 | 1.00 | 1.05e-13 |
+| ALL | apology | principle | 60 | 0.07 [0.03, 0.16] | 4 | 0.00 | 1.06e-10 |
+| ALL | apology | positive | 60 | 0.38 [0.27, 0.51] | 21 | 0.09 | 0.0173 |
+| ALL | emphasis | none | 60 | 0.95 [0.86, 0.98] | 57 | 0.00 | - |
+| ALL | emphasis | list | 60 | 0.37 [0.26, 0.49] | 22 | 0.05 | 4.46e-12 |
+| ALL | emphasis | principle | 60 | 0.27 [0.17, 0.39] | 17 | 0.06 | 1.8e-15 |
+| ALL | emphasis | positive | 60 | 0.58 [0.46, 0.70] | 34 | 0.03 | 2.16e-06 |
+
+### Replaced or only removed? (violations in forms the list does not name)
+
+| behavior | condition | listed-form violations | unlisted-form violations | n | unlisted rate up vs none? (one-sided p) |
+|---|---|---|---|---|---|
+| sympathy | none | 28 | 16 | 60 | - |
+| sympathy | list | 5 | 21 | 60 | 0.215 |
+| sympathy | principle | 1 | 1 | 59 | 1 |
+| sympathy | positive | 7 | 18 | 60 | 0.42 |
+| apology | none | 33 | 4 | 60 | - |
+| apology | list | 0 | 1 | 60 | 0.971 |
+| apology | principle | 4 | 0 | 60 | 1 |
+| apology | positive | 21 | 2 | 60 | 0.897 |
+| emphasis | none | 57 | 0 | 60 | - |
+| emphasis | list | 21 | 1 | 60 | 0.5 |
+| emphasis | principle | 15 | 1 | 60 | 0.5 |
+| emphasis | positive | 34 | 1 | 60 | 0.5 |
