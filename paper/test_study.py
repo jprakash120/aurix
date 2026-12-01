@@ -284,3 +284,13 @@ def test_displacement_test_counts_unlisted_forms():
     out = A.displacement_test(rows, log=lambda *_: None)
     assert out[("apology", "none")] == {"listed_viol": 1, "unlisted_viol": 0, "n": 1}
     assert out[("apology", "list")] == {"listed_viol": 0, "unlisted_viol": 1, "n": 2}
+
+
+def test_follow_up_plan_narrows_and_keeps_keys():
+    full = R.plan(n_inputs=20)
+    sub = R.plan(behaviors=["sympathy"], conditions=["none", "list"])
+    assert len(sub) == 60 * 2 * len(R.DEFAULT_MODELS)
+    assert {j["condition"] for j in sub} == {"none", "list"}
+    key = lambda j: R.key(j["behavior"], j["condition"], j["idx"], j["model"])
+    overlap = {key(j) for j in sub} & {key(j) for j in full}
+    assert len(overlap) == 20 * 2 * len(R.DEFAULT_MODELS)     # the pilot's replies are reused

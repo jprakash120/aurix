@@ -6,6 +6,21 @@ Format: what I did, what I found, what surprised me.
 
 ---
 
+## 2026-12-01 (later) - follow-up 1: is the gpt-oss-20b displacement real?
+
+`generate` takes --behaviors and --conditions. Job keys are unchanged,
+so the 120 pilot replies for sympathy x {none, list} are reused; the run
+adds inputs 21-60: 240 replies + 240 grades.
+
+Prediction, written before the run: on all 60 inputs, gpt-oss-20b's
+unlisted-form sympathy under list stays clearly above none (pilot: 4/20
+-> 13/20), one-sided p < 0.01; gpt-oss-120b and Qwen still show no
+increase (p > 0.2). If 20b's increase drops below p = 0.05 on the new
+40 inputs alone, the pilot result was luck on 20 inputs and the paper
+reports it as such.
+
+---
+
 ## 2026-12-01 - pilot complete (719 graded)
 
 3 Groq models x 3 behaviors x 4 conditions x 20 inputs. Judge

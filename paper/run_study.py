@@ -19,6 +19,7 @@ Usage:
     python paper/run_study.py generate --inputs 20 --max-calls 200
     python paper/run_study.py judge --max-calls 200
     python paper/run_study.py judge --judge qwen/qwen3.8-27b    # second judge
+    python paper/run_study.py generate --behaviors sympathy --conditions none,list   # follow-up
 
 Order in `generate`: for each input, every model, conditions in an order
 rotated by the input index, so drift in a served model lands on all four
@@ -182,16 +183,20 @@ def _interleave(jobs, behaviors):
     return out
 
 
-def plan(n_inputs=None, models=None, behaviors=None):
-    """Study jobs: every behavior x condition x input x model."""
+def plan(n_inputs=None, models=None, behaviors=None, conditions=None):
+    """Study jobs: every behavior x condition x input x model. `behaviors` and
+    `conditions` narrow it for a follow-up run; job keys are unchanged, so
+    replies already saved for the same (behavior, condition, input, model)
+    are reused, not regenerated."""
     models = models or list(DEFAULT_MODELS)
     behaviors = behaviors or list(S.BEHAVIORS)
+    conds = tuple(c for c in S.CONDITIONS if not conditions or c in conditions)
     jobs = []
     for b in behaviors:
         inputs = S.BEHAVIORS[b]["inputs"][:n_inputs] if n_inputs else S.BEHAVIORS[b]["inputs"]
         for idx, text in enumerate(inputs):
             for m in models:
-                for c in _rotate(S.CONDITIONS, idx):
+                for c in _rotate(conds, idx):
                     jobs.append({"behavior": b, "condition": c, "idx": idx,
                                  "input": text, "model": m})
     return _interleave(jobs, behaviors)
@@ -351,6 +356,8 @@ def run_judge(judge_model, max_calls, client, log=print, sleep=SLEEP,
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "plan"
     n_inputs = int(arg("--inputs")) if arg("--inputs") else None
+    behaviors = arg("--behaviors").split(",") if arg("--behaviors") else None
+    conditions = arg("--conditions").split(",") if arg("--conditions") else None
     models = arg("--models").split(",") if arg("--models") else None
     max_calls = int(arg("--max-calls", 200))
     clients = {}
@@ -365,7 +372,7 @@ def main():
               ", ".join("%s %d inputs" % (b, len(v["inputs"])) for b, v in S.BEHAVIORS.items())))
         print("models: %s" % ", ".join(models or DEFAULT_MODELS))
         print("calibration jobs: %d (%d saved)" % (len(calibration_plan(models)), len(read_jsonl(CAL_FILE))))
-        print("study jobs: %d (%d saved)" % (len(plan(n_inputs, models)), len(read_jsonl(GEN_FILE))))
+        print("study jobs: %d (%d saved)" % (len(plan(n_inputs, models, behaviors, conditions)), len(read_jsonl(GEN_FILE))))
         miss = missing_lists(models)
         print("derived lists: %s" % ("complete" if not miss else "missing for %d (behavior, model) pairs" % len(miss)))
         print("judge calls: about the same as generations")
@@ -380,7 +387,7 @@ def main():
         if S.load_lists().get("_meta", {}).get("draft", True):
             print("lists.json is still a draft. Review it, then: python paper/derive_lists.py --freeze")
             sys.exit(1)
-        run_generate(plan(n_inputs, models), max_calls, client_for)
+        run_generate(plan(n_inputs, models, behaviors, conditions), max_calls, client_for)
     elif cmd == "judge":
         jm = arg("--judge", DEFAULT_JUDGE)
         cal = "--calibration" in sys.argv
