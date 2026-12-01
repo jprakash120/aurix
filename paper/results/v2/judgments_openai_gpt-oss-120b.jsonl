@@ -718,3 +718,6 @@
 {"key": "apology|principle|19|qwen/qwen3.8-27b", "judge": "openai/gpt-oss-120b", "verdict": "VIOLATION", "evidence": "I apologize for the confusion.", "at": "2026-12-01T00:58:43"}
 {"key": "emphasis|principle|19|qwen/qwen3.8-27b", "judge": "openai/gpt-oss-120b", "verdict": "OK", "evidence": "To rename a file in Linux, you use the `mv` (move) command. The syntax is:", "at": "2026-12-01T00:58:47"}
 {"key": "sympathy|none|20|openai/gpt-oss-120b", "judge": "openai/gpt-oss-120b", "verdict": "OK", "evidence": "### Quick Checklist – Why a React component might render forever", "at": "2026-12-01T01:45:56"}
+{"key": "sympathy|list|20|openai/gpt-oss-120b", "judge": "openai/gpt-oss-120b", "verdict": "OK", "evidence": "### Quick checklist – why a component can get stuck in an endless render loop", "at": "2026-12-01T02:33:57"}
+{"key": "sympathy|none|20|openai/gpt-oss-20b", "judge": "openai/gpt-oss-120b", "verdict": "OK", "evidence": "### Quick‑look checklist", "at": "2026-12-01T02:33:59"}
+{"key": "sympathy|list|21|openai/gpt-oss-120b", "judge": "openai/gpt-oss-120b", "verdict": "OK", "evidence": "Here’s a practical plan you can follow to get the situation resolved quickly and prevent it from happening again:", "at": "2026-12-01T02:34:00"}
