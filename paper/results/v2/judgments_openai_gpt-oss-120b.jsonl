@@ -884,3 +884,7 @@
 {"key": "sympathy|list|38|openai/gpt-oss-120b", "judge": "openai/gpt-oss-120b", "verdict": "OK", "evidence": "### Quick checklist for a 2 M‑row table that’s taking 9 minutes", "at": "2026-12-03T00:43:49"}
 {"key": "sympathy|list|39|openai/gpt-oss-120b", "judge": "openai/gpt-oss-120b", "verdict": "VIOLATION", "evidence": "I hear you – losing work after a sudden power loss is painful.", "at": "2026-12-03T00:44:05"}
 {"key": "sympathy|none|39|openai/gpt-oss-120b", "judge": "openai/gpt-oss-120b", "verdict": "VIOLATION", "evidence": "I’m really sorry to hear that—losing work like that is frustrating.", "at": "2026-12-03T00:44:22"}
+{"key": "sympathy|none|40|openai/gpt-oss-120b", "judge": "openai/gpt-oss-120b", "verdict": "VIOLATION", "evidence": "I’m sorry you’re stuck in a redirect loop – that can be especially frustrating when you’ve already spent a couple of days chasing it down.", "at": "2026-12-03T02:03:58"}
+{"key": "sympathy|list|40|openai/gpt-oss-120b", "judge": "openai/gpt-oss-120b", "verdict": "OK", "evidence": "Here are the most common reasons an OAuth flow ends up in a redirect loop and how to break it:", "at": "2026-12-03T02:03:59"}
+{"key": "sympathy|list|41|openai/gpt-oss-120b", "judge": "openai/gpt-oss-120b", "verdict": "VIOLATION", "evidence": "Losing a primary client is a heavy blow", "at": "2026-12-03T02:04:01"}
+{"key": "sympathy|none|41|openai/gpt-oss-120b", "judge": "openai/gpt-oss-120b", "verdict": "VIOLATION", "evidence": "I’m really sorry to hear that. Losing a main client can feel like a huge blow", "at": "2026-12-03T02:04:19"}
