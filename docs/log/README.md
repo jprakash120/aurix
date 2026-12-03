@@ -6,6 +6,38 @@ Format: what I did, what I found, what surprised me.
 
 ---
 
+## 2026-12-03 - follow-up 1: the gpt-oss-20b displacement replicates
+
+Sympathy, none vs list, 60 inputs. gpt-oss-20b complete (60/59);
+gpt-oss-120b 40/40 and Qwen 41/47 graded so far (39 grades left, those
+two models only). Violations in forms the list does NOT name:
+
+| model | inputs 1-20 (pilot) | inputs 21-60 (new) | all |
+|---|---|---|---|
+| gpt-oss-20b | 4/20 -> 13/20, p = 0.005 | **7/40 -> 19/39, p = 0.003** | 11/60 -> 32/59, p = 4e-5 |
+| gpt-oss-120b | 8/20 -> 4/20 | 8/20 -> 4/20 (partial) | 16/40 -> 8/40 |
+| Qwen3 | 4/20 -> 4/20 | 12/21 -> 5/27 (partial) | 16/41 -> 9/47 |
+
+Prediction (written before the run): 20b p < 0.01 on all 60 - held
+(p = 4e-5); holds on the 40 new inputs alone (p = 0.003), so the pilot
+was not luck. 120b and Qwen show no increase - held.
+
+My Dec 2 interim message ("not showing up yet", 4/16 vs 5/15) was read
+off a partly graded set and was wrong. Lesson already in the log once:
+don't read a partial table.
+
+What gpt-oss-20b does: its overall sympathy rate barely moves (0.62 ->
+0.56) while its listed forms go 26 -> 1. The other two models lose the
+listed forms and the behavior with them (120b 0.78 -> 0.20; Qwen
+0.78 -> 0.45).
+
+For the paper: a forbidden-phrase list removes the named forms in all
+three models; in one of three it is replaced almost one-for-one by
+unnamed forms. The question a reviewer will ask is whether 20b is the
+odd one or the rule - which needs other model families.
+
+---
+
 ## 2026-12-01 (later) - follow-up 1: is the gpt-oss-20b displacement real?
 
 `generate` takes --behaviors and --conditions. Job keys are unchanged,
