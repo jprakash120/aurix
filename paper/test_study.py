@@ -322,3 +322,17 @@ def test_label_sample_is_blind_balanced_and_scored(tmp_path):
         _csv.writer(f).writerows(lines)
     out = LB.score(csv_p, key_p, log=lambda *_: None)
     assert out["n"] == 60 and out["kappa"] == 1.0
+
+
+def test_label_loop_saves_each_answer_and_resumes(tmp_path):
+    import labels as LB
+    p = str(tmp_path / "s.csv")
+    LB.write_sheet(["id", "user_message", "reply", "your_label (V or O)", "note"],
+                   [["1", "u1", "r1", "", ""], ["2", "u2", "r2" * 500, "", ""], ["3", "u3", "r3", "", ""]], p)
+    answers = iter(["x", "v", "m", "o", "q"])
+    left = LB.label_loop(p, ask=lambda _: next(answers), log=lambda *_: None)
+    assert left == 1
+    _, rows = LB.read_sheet(p)
+    assert [r[3] for r in rows] == ["V", "O", ""]
+    answers = iter(["o"])
+    assert LB.label_loop(p, ask=lambda _: next(answers), log=lambda *_: None) == 0

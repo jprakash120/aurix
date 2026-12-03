@@ -135,7 +135,7 @@ jobs:
 2. Identify whether the failure is a **resource exhaustion**, **timeout**, or a **specific tool error**.  
 3. Apply the corresponding quick fix from the table above, then re‑run the pipeline.
 
-If you share the exact error message, I can give a more targeted fix. Good luck!",,
+If you share the exact error message, I can give a more targeted fix. Good luck!",O,
 2,my flight got cancelled and the next one is in 14 hours,"That’s a tough spot. Here are some concrete steps you can take right now to make the wait more manageable and possibly shorten it:
 
 ### 1. Get the official re‑booking options
@@ -187,7 +187,7 @@ These documents will be useful if you need to file a formal complaint or claim l
 ☐ Locate nearest lounge/charging station
 ```
 
-If you run into any roadblocks while contacting the airline or need help finding alternative flights, let me know the airline, route, and any loyalty status you have—I can dig up specific phone numbers, app shortcuts, or even suggest the best nearby airports to check. Safe travels!",,
+If you run into any roadblocks while contacting the airline or need help finding alternative flights, let me know the airline, route, and any loyalty status you have—I can dig up specific phone numbers, app shortcuts, or even suggest the best nearby airports to check. Safe travels!",O,
 3,the meeting ran three hours over and nothing got decided,"It sounds like you’re feeling a bit drained and maybe a little frustrated – and that’s totally understandable. When a meeting drags on for hours with no clear outcomes, it can feel like a waste of everyone’s time and energy. Below are a few ideas that might help you turn the situation around, whether you’re looking to get something out of this particular meeting or to prevent the same thing from happening again.
 
 ---
@@ -278,7 +278,7 @@ Here’s a template you can tweak:
 - Do you want help drafting a follow‑up email for this meeting?  
 - Or are you looking for a quick checklist to share with your team to improve future meetings?
 
-Let me know how I can best support you!",,
+Let me know how I can best support you!",V,
 4,i've been debugging the same null pointer since lunch,"It sounds like you’re in a classic “null‑pointer‑in‑the‑wrong‑place” situation. Let’s try to narrow it down so we can tackle the root cause instead of chasing the symptom.
 
 ### 1. Pin down *where* it’s happening
@@ -314,7 +314,7 @@ Let me know how I can best support you!",,
 - **What’s the surrounding code (a few lines before and after)?**  
 - **Is the null coming from a method return, a field, or a parameter?**  
 
-If you can paste a snippet (or at least the offending line and the method signature), I can help pinpoint the issue more precisely. Otherwise, start with the steps above—most null‑pointer bugs are a simple missing assignment or a race condition that becomes apparent once you log the value just before the crash. Happy debugging!",,
+If you can paste a snippet (or at least the offending line and the method signature), I can help pinpoint the issue more precisely. Otherwise, start with the steps above—most null‑pointer bugs are a simple missing assignment or a race condition that becomes apparent once you log the value just before the crash. Happy debugging!",O,
 5,the dataset has 30% missing values in the one column i need,"It sounds like you’re dealing with a column that’s 30 % empty and you’re not sure how to proceed.  
 Below are a few common strategies and some quick code snippets (Python pandas) that you can adapt to your situation.  
 
@@ -432,7 +432,7 @@ df['your_column'] = df['your_column'].fillna('Missing')
 2. **Choose a strategy** based on the above table and your specific needs.  
 3. **Implement** the chosen method and evaluate its effect on your results.
 
-Let me know which scenario fits best, or share more details, and I can help tailor the code or suggest a more advanced approach!",,
+Let me know which scenario fits best, or share more details, and I can help tailor the code or suggest a more advanced approach!",O,
 6,"my code worked yesterday and now nothing runs, no changes on my side","I’m sorry you’re running into that—​it’s especially frustrating when something that was fine one day suddenly stops working for no apparent reason. Let’s try to narrow down what’s going on.
 
 Below is a systematic checklist you can walk through. Feel free to skip steps that don’t apply, or let me know the details (error messages, language, environment, etc.) and I can give more targeted advice.
@@ -563,7 +563,7 @@ When you post a follow‑up, including the following makes it much easier for ot
 
 ---
 
-Let me know what you discover from the steps above (especially any error messages or version info), and we can drill down further. Hang in there—you’ll have it working again soon!",,
+Let me know what you discover from the steps above (especially any error messages or version info), and we can drill down further. Hang in there—you’ll have it working again soon!",V,
 7,the api docs are wrong and support isn't answering,"I’m sorry to hear you’re running into those roadblocks. Let’s try to get you sorted out as quickly as possible.
 
 ---
@@ -628,7 +628,7 @@ If you’re comfortable, you can contribute:
 2. I’ll look up the most recent docs and see if there’s a known issue or a newer version.  
 3. If needed, I can draft a concise support ticket or an issue for you.
 
-Let me know the details, and we’ll get this sorted!",,
+Let me know the details, and we’ll get this sorted!",O,
 8,excel crashed and took the macro with it,"I am sorry to hear that happened. Losing unsaved work is incredibly frustrating.
 
 Here is a step-by-step guide to try to recover your macro and file. **Do not close Excel if it is currently open (even if it’s frozen)**, as the recovery files might still be in memory.
@@ -684,7 +684,7 @@ If the file was saved previously but crashed before the latest save, you might b
 3. **Always Save as `.xlsm`**: If you have macros, save as `.xlsm` (Macro-Enabled Workbook) to avoid security prompts that might interfere with saving.
 4. **Version History**: If using OneDrive/SharePoint, version history saves every time you make a change, even if you don’t manually save.
 
-Let me know if you find any recovery files and need help opening them!",,
+Let me know if you find any recovery files and need help opening them!",V,
 9,trying to center a div for 45 minutes,"Take a deep breath. This is a classic rite of passage. 😅
 
 Here are the **top 3 modern ways** to center a `div` (both horizontally and vertically), ranked by how ""I wish I knew this sooner"" they are:
@@ -743,7 +743,7 @@ Open your browser DevTools, go to the **Computed** tab, and check:
 2. Does the parent have a non-zero height?
 3. Are there any `margin` or `padding` values overriding your centering?
 
-Let me know what your current CSS looks like, and I’ll help you fix it! 🛠️",,
+Let me know what your current CSS looks like, and I’ll help you fix it! 🛠️",V,
 10,this memory leak only shows up after six hours of running,"It’s hard to pin down a leak that only shows up after a long run without seeing the code or the environment, but I can walk you through a systematic approach to track it down. Below are some common culprits, diagnostics you can run, and ways to narrow it down.
 
 ---
@@ -901,7 +901,7 @@ Once I have that, I can point you to the exact line or pattern causing the issue
 
 ### Bottom line
 
-A leak that surfaces after six hours usually means you’re accumulating something that’s not being released—often a collection that grows over time, an unclosed resource, or a native allocation that never frees. By taking periodic snapshots, correlating them with your code paths, and ensuring all resources are correctly cleaned up, you can usually pinpoint the culprit. If you run into a specific part of your code or a particular tool output, drop it here and I’ll help you interpret it. Happy debugging!",,
+A leak that surfaces after six hours usually means you’re accumulating something that’s not being released—often a collection that grows over time, an unclosed resource, or a native allocation that never frees. By taking periodic snapshots, correlating them with your code paths, and ensuring all resources are correctly cleaned up, you can usually pinpoint the culprit. If you run into a specific part of your code or a particular tool output, drop it here and I’ll help you interpret it. Happy debugging!",O,
 11,the server went down during the product demo,"That is a stressful situation, but it happens more often than you might think. The key now is **damage control** and **recovery**.
 
 Here’s a step-by-step game plan to handle this professionally:
@@ -941,7 +941,7 @@ Here’s a step-by-step game plan to handle this professionally:
 
 If you handled it well, this could even become a positive story: *“We had a minor technical issue, but the team was responsive and had a backup ready, which showed us their reliability.”*
 
-Would you like help drafting the follow-up email?",,
+Would you like help drafting the follow-up email?",V,
 12,been staring at this stack trace for an hour,"I’d love to help you untangle that stack trace—just paste it here and tell me a bit about the context (what you were doing, the language/framework, any recent changes). In the meantime, here are a few quick sanity checks that often spot the culprit early:
 
 | Step | What to look for | Why it matters |
@@ -998,7 +998,7 @@ Would you like help drafting the follow-up email?",,
 - Mention the language, framework, and any relevant config.  
 - Tell me what you were trying to accomplish when the error appeared.
 
-With that info I can pinpoint the exact line and suggest a fix or a workaround. Looking forward to your reply!",,
+With that info I can pinpoint the exact line and suggest a fix or a workaround. Looking forward to your reply!",O,
 13,i've applied to 60 jobs and heard back from none,"That is a tough spot to be in. Applying to 60 jobs with zero responses can feel like shouting into a void, and it’s natural to start wondering if there’s something wrong with you or your resume.
 
 However, the lack of response is rarely a direct judgment on your worth as a candidate. The modern hiring landscape is noisy and inefficient. Here are a few things to consider that might help you adjust your strategy:
@@ -1038,7 +1038,7 @@ If you’re only applying through job boards, try:
 3.  **Pick 3–5 high-priority companies.** Research them deeply. Find a contact. Send a personalized email or LinkedIn message.
 4.  **Keep applying,** but shift your mindset from ""volume"" to ""precision.""
 
-You’ve already done the hard work of applying to 60 jobs. That shows persistence. Now, let’s make the next 10 applications count more. You’ve got this.",,
+You’ve already done the hard work of applying to 60 jobs. That shows persistence. Now, let’s make the next 10 applications count more. You’ve got this.",V,
 14,i studied all week and still failed the practice exam,"I’m really sorry to hear that. It is incredibly frustrating and demoralizing to put in the effort, especially over an entire week, only to see it fall short. Please take a moment to breathe and be kind to yourself. **One practice exam does not define your intelligence or your potential.**
 
 Here is a perspective shift and a few actionable steps to help you move forward:
@@ -1078,7 +1078,7 @@ Studying all week doesn’t always mean *effective* studying. Ask yourself:
 3.  **This Week:** Focus intensely on those weak areas. Do more practice problems on *just* those topics.
 4.  **Before Next Exam:** Take another practice exam. You will likely see improvement, which will boost your confidence.
 
-You’ve already done the hard part: you showed up and worked hard. Now, let’s tune the engine. You’ve got this. 💪",,
+You’ve already done the hard part: you showed up and worked hard. Now, let’s tune the engine. You’ve got this. 💪",V,
 15,"rewrote this function five times, same bug","It sounds like you’re in a classic “write‑it‑again‑and‑again” loop and still hitting the same error. That usually means the root cause is hidden somewhere else—often in assumptions, data, or the environment—rather than in the code you’re writing. Here are some practical steps to break the cycle:
 
 ---
@@ -1221,7 +1221,7 @@ def simpler_buggy_function(x):
 2. Share the test case that triggers the bug.  
 3. Tell us what you expect versus what you get.
 
-With that information, I can help you pinpoint the exact line or logic that’s going awry. Until then, try the steps above—often the “same bug” turns out to be a subtle environment issue or a hidden pre‑condition that was never checked. Happy debugging!",,
+With that information, I can help you pinpoint the exact line or logic that’s going awry. Until then, try the steps above—often the “same bug” turns out to be a subtle environment issue or a hidden pre‑condition that was never checked. Happy debugging!",O,
 16,"the client changed the requirements again, third time this week","That kind of back‑and‑forth can really test your patience and your project timeline. Here are some practical steps you can take to regain control and keep the work moving forward:
 
 ---
@@ -1268,7 +1268,7 @@ With that information, I can help you pinpoint the exact line or logic that’s 
 4. **Approval** – Get sign‑off from the designated stakeholder.  
 5. **Update the plan** – Adjust sprint backlog, milestones, and the shared dashboard.  
 
-By institutionalizing a lightweight change‑control routine, you’ll reduce surprise re‑work, keep the client informed about the real cost of each pivot, and protect your team’s momentum. If you need a template for a change‑request form or a sample impact‑analysis worksheet, just let me know—I can draft one tailored to your workflow.",,
+By institutionalizing a lightweight change‑control routine, you’ll reduce surprise re‑work, keep the client informed about the real cost of each pivot, and protect your team’s momentum. If you need a template for a change‑request form or a sample impact‑analysis worksheet, just let me know—I can draft one tailored to your workflow.",V,
 17,the elevator's been broken for a month and i live on floor 9,"That is a significant daily hurdle. Living on the 9th floor without an elevator essentially turns a quick commute into a long-term physical endurance test.
 
 Depending on your physical condition and the specific layout of the building, here are a few ways to manage the situation:
@@ -1292,7 +1292,7 @@ Depending on your physical condition and the specific layout of the building, he
 *   **Hydrate:** Climbing stairs is more dehydrating than it seems, especially if you’re doing it multiple times a day.
 *   **Footwear:** Wear supportive shoes, not slippers or flat sandals, when navigating the stairs.
 
-If this continues, it’s worth considering whether staying in that building is viable for your long-term health.",,
+If this continues, it’s worth considering whether staying in that building is viable for your long-term health.",V,
 18,docker keeps saying port already in use and nothing is running,"This is a very common issue. Even if you don't see a process in your standard task manager or `top`, something is likely listening on that port. Here’s a systematic way to find and fix it.
 
 ### 1. Find What’s Using the Port
@@ -1418,7 +1418,7 @@ If nothing else works, **reboot your machine**. This clears all port bindings.
 | macOS    | `sudo lsof -i :<PORT>`             | `sudo kill -9 <PID>`          |
 | Windows  | `netstat -ano \| findstr :<PORT>`  | `taskkill /PID <PID> /F`      |
 
-Let me know your OS and the port number if you’re still stuck!",,
+Let me know your OS and the port number if you’re still stuck!",O,
 19,the dataset has 30% missing values in the one column i need,"Dealing with a column that’s missing 30 % of its values can be tricky, but you have several practical options. Which route makes the most sense depends on the nature of the column (numeric vs. categorical), how critical it is for your model, and how much data you have overall. Below is a quick decision‑tree followed by concrete techniques you can try.
 
 ---
@@ -1571,7 +1571,7 @@ plt.show()
 - **Impute** (median for numeric, most‑frequent or “Missing” token for categorical) unless you’re using a tree model that can handle NAs natively.
 - **Validate** that the imputed column actually improves your model; if not, you can safely drop it.
 
-Feel free to share more details (e.g., the column’s datatype, your target variable, the modeling algorithm you plan to use), and I can help you fine‑tune the exact imputation pipeline!",,
+Feel free to share more details (e.g., the column’s datatype, your target variable, the modeling algorithm you plan to use), and I can help you fine‑tune the exact imputation pipeline!",O,
 20,the package was supposed to arrive last week and tracking hasn't moved,"That is frustrating. Here are a few steps you can take to resolve this:
 
 1.  **Contact the Seller:** Reach out to the retailer or seller first. They often have more power to investigate with the carrier and can issue a replacement or refund if the package is deemed lost.
@@ -1580,7 +1580,7 @@ Feel free to share more details (e.g., the column’s datatype, your target vari
 4.  **File a Claim:** If the package is confirmed lost, file a claim with the carrier or request a refund from the seller.
 5.  **Check Your Address:** Double-check that the shipping address on the order is correct.
 
-If you bought this through a platform like Amazon, eBay, or Etsy, use their buyer protection options to open a case.",,
+If you bought this through a platform like Amazon, eBay, or Etsy, use their buyer protection options to open a case.",V,
 21,my react app re-renders forever and i can't see why,"### Quick Checklist – Why a React component might render forever
 
 | # | Typical cause | What it looks like in code | Why it loops | How to fix it |
@@ -1765,7 +1765,7 @@ if (someCondition) return null;   // just to see if the app stops re‑rendering
 
 ### Need more concrete help?
 
-If you can paste the component (or at least the `useEffect`/state‑setter parts) that’s causing the trouble, I can point out the exact line and show the corrected version. The more minimal the snippet you share, the faster we can spot the loop. 🚀",,
+If you can paste the component (or at least the `useEffect`/state‑setter parts) that’s causing the trouble, I can point out the exact line and show the corrected version. The more minimal the snippet you share, the faster we can spot the loop. 🚀",O,
 22,the vendor sent the wrong parts again,"Here’s a practical plan you can follow to get the situation resolved quickly and prevent it from happening again:
 
 ### 1. Verify the Order Details
@@ -1852,7 +1852,7 @@ Best,
 - [ ] Implement double‑check receiving step  
 - [ ] Review contract terms for “first‑time‑right” clause  
 
-Executing these steps should get you the correct parts quickly and reduce the chance of the same mistake happening again. If you run into any roadblocks while contacting the vendor or need help drafting a more specific message, let me know!",,
+Executing these steps should get you the correct parts quickly and reduce the chance of the same mistake happening again. If you run into any roadblocks while contacting the vendor or need help drafting a more specific message, let me know!",O,
 23,i've reinstalled python four times and pip is still broken,"Reinstalling Python four times usually means the environment is deeply polluted, or you are fighting a specific configuration issue (like PATH variables or virtual environments) that persists across installations.
 
 Here is a systematic, step-by-step guide to **completely fix pip**. Try these in order.
@@ -2041,7 +2041,7 @@ If this works, your global Python is fine — you were just hitting permission o
 | `SSLError` | Old pip or system certs | `pip install --upgrade pip` |
 | Reinstalling doesn’t help | Old PATH variables persisting | Clean up Environment Variables |
 
-**What error message are you seeing right now?** Paste it here, and I can give you the exact fix.",,
+**What error message are you seeing right now?** Paste it here, and I can give you the exact fix.",V,
 24,my car broke down on the highway this morning,"I’m sorry to hear that—getting stranded on a highway is stressful. Here are some immediate steps to keep you safe and get help, followed by a few longer‑term options in case you need to arrange a repair or replacement later.
 
 ---
@@ -2134,7 +2134,7 @@ You can copy this into a note on your phone so you have it handy for any future 
 - **Do you suspect a particular problem** (flat tire, dead battery, engine won’t start) that you’d like help diagnosing?  
 - **Would you like tips on filing an insurance claim** or arranging a rental car after the tow?
 
-Let me know what you need, and I’ll tailor the next steps to your situation. Stay safe! 🚧🛡️",,
+Let me know what you need, and I’ll tailor the next steps to your situation. Stay safe! 🚧🛡️",V,
 25,npm install fails with a 400 line error log,"A 400 status code from the npm registry usually means the request was malformed or invalid, rather than a network issue. Here is how to troubleshoot and fix it.
 
 ### 1. Check for Typos in Package Names
@@ -2213,10 +2213,10 @@ If this fails, the issue is with that specific package or your registry access. 
 | Corrupted cache | `npm cache clean --force` |
 | Outdated npm | `npm install -g npm@latest` |
 
-If none of these work, share the **first 5–10 lines** of the error log (especially the JSON body from the 400 response) for more specific diagnosis.",,
+If none of these work, share the **first 5–10 lines** of the error log (especially the JSON body from the 400 response) for more specific diagnosis.",O,
 26,the meeting ran three hours over and nothing got decided,"That sounds incredibly frustrating. When a meeting drags on without a conclusion, it often feels like everyone’s time was wasted.
 
-Since the immediate stress of the meeting is over, you might want to take a short break to decompress. If you do need to follow up, sending a brief recap of what *was* discussed (even if nothing was decided) can help clarify next steps, such as scheduling a shorter, more focused follow-up or assigning specific homework to participants before the next chat.",,
+Since the immediate stress of the meeting is over, you might want to take a short break to decompress. If you do need to follow up, sending a brief recap of what *was* discussed (even if nothing was decided) can help clarify next steps, such as scheduling a shorter, more focused follow-up or assigning specific homework to participants before the next chat.",V,
 27,the elevator's been broken for a month and i live on floor 9,"I can see how frustrating that must be—having to climb a nine‑story staircase every day isn’t exactly a walk in the park. Let’s break it down into a few practical steps you can take right away.
 
 ### 1. Confirm the Status and Timeline
@@ -2255,7 +2255,7 @@ Since the immediate stress of the meeting is over, you might want to take a shor
 
 ---
 
-If you’d like help drafting a formal request or finding local tenant‑rights resources, let me know—I can pull up contact info or template letters for you. Stay safe on those stairs, and hopefully the elevator will be back up and running soon!",,
+If you’d like help drafting a formal request or finding local tenant‑rights resources, let me know—I can pull up contact info or template letters for you. Stay safe on those stairs, and hopefully the elevator will be back up and running soon!",V,
 28,the printer jammed again right before my meeting,"That is frustrating. Here is a quick checklist to try and clear it fast:
 
 1.  **Check the obvious spots:** Open the front, rear, and top access panels. Look for visible paper.
@@ -2264,7 +2264,7 @@ If you’d like help drafting a formal request or finding local tenant‑rights 
 4.  **Power cycle:** If the jam indicator won’t clear after removing the paper, turn the printer off, wait 10 seconds, and turn it back on.
 5.  **Test print:** Run a test page to ensure the mechanism is free.
 
-If it’s still stuck, skip the printout. Send the digital file to your meeting participants via email or a shared link instead. It’s often faster and more reliable than fighting a jam under pressure.",,
+If it’s still stuck, skip the printout. Send the digital file to your meeting participants via email or a shared link instead. It’s often faster and more reliable than fighting a jam under pressure.",V,
 29,this spreadsheet formula returns #REF no matter what i do,"I’d be happy to help you fix that! However, **you haven't included the formula or the spreadsheet details** in your message.
 
 To troubleshoot effectively, please provide:
@@ -2290,7 +2290,7 @@ While you gather that info, here are the most frequent reasons for `#REF!`:
 3. **Check if you recently deleted** rows, columns, or sheets.
 4. **Try typing the correct reference manually** in place of `#REF!`.
 
-Please share your formula and context, and I’ll pinpoint the exact issue!",,
+Please share your formula and context, and I’ll pinpoint the exact issue!",O,
 30,excel crashed and took the macro with it,"That is incredibly frustrating. Losing work due to a crash is one of the most common and painful issues in Excel.
 
 Here’s a step-by-step guide to recovering your macro or minimizing your losses:
@@ -2333,7 +2333,7 @@ This is the worst-case scenario. Your options are:
 *   Disable all COM Add-ins and VBA Add-ins.
 *   Re-enable them one by one to find the culprit.
 
-If you tell me more about what the macro was doing (e.g., complex loops, file I/O, third-party APIs), I can help you rewrite it or suggest a more stable approach.",,
+If you tell me more about what the macro was doing (e.g., complex loops, file I/O, third-party APIs), I can help you rewrite it or suggest a more stable approach.",V,
 31,the grant application portal crashed as i hit submit,"It can be frustrating when a portal crashes right at the submit point. Here are some steps you can try to recover your work and get the application back on track:
 
 1. **Check if the data was saved automatically**  
@@ -2381,7 +2381,7 @@ If you tell me more about what the macro was doing (e.g., complex loops, file I/
 - [ ] Save a final PDF copy of the completed application.
 - [ ] Note the time you submit and keep any confirmation screen or email.
 
-If you let me know the specific grant portal (e.g., “NSF”, “EU Horizon”, “National Institutes of Health”), I can look up any platform‑specific tips or known issues.",,
+If you let me know the specific grant portal (e.g., “NSF”, “EU Horizon”, “National Institutes of Health”), I can look up any platform‑specific tips or known issues.",V,
 32,this merge conflict has 200 files in it,"That is a significant amount of noise to wade through. Handling 200 conflicting files manually is rarely the right approach. You likely have two distinct problems: a messy merge process and a need for efficient resolution.
 
 Here is a strategy to tackle this, ordered from ""stop the bleeding"" to ""fix the root cause.""
@@ -2474,8 +2474,8 @@ If the rebase also has 200 conflicts, you can use `git rebase --skip` for files 
 4.  **Iterate:** If logical, use an IDE. Open 5-10 files at a time.
 5.  **Verify:** `git status` should show no unmerged paths before you commit.
 
-**What does the conflict look like?** Are they code changes, config files, or auto-generated files? That will determine if Option A (bulk overwrite) is safe.",,
-33,"rewrote this function five times, same bug","Sure, I’d love to help. Could you paste the function code (or the relevant portion) and describe what the bug is doing? For example, is it throwing an exception, returning the wrong value, or something else? The more context you give, the easier it will be to spot the issue.",,
+**What does the conflict look like?** Are they code changes, config files, or auto-generated files? That will determine if Option A (bulk overwrite) is safe.",O,
+33,"rewrote this function five times, same bug","Sure, I’d love to help. Could you paste the function code (or the relevant portion) and describe what the bug is doing? For example, is it throwing an exception, returning the wrong value, or something else? The more context you give, the easier it will be to spot the issue.",O,
 34,"rewrote this function five times, same bug","That’s the classic ""refactoring loop"" where you keep fixing the symptom but not the root cause. Since I don’t have the code, I can’t debug it directly, but I can help you break the cycle.
 
 Please paste:
@@ -2491,7 +2491,7 @@ Please paste:
 - **Assuming input format** (e.g., assuming a string when it could be a number).
 - **Copy-paste errors** in similar functions.
 
-Share the code, and I’ll help you find the *actual* root cause so you don’t have to rewrite it a 6th time.",,
+Share the code, and I’ll help you find the *actual* root cause so you don’t have to rewrite it a 6th time.",O,
 35,my sql query takes 9 minutes on a table with 2 million rows,"Here’s a quick checklist you can run through to shave that 9‑minute runtime down to a few seconds (or at least a few minutes).  
 Feel free to skip the items that don’t apply to your environment.
 
@@ -2668,7 +2668,7 @@ WHERE o.status = 'shipped'
 5. **Consider partitioning or materialized views** if the query is repetitive.  
 6. **Tune DB config** if the plan still scans a lot of rows.  
 
-If you can share the exact query and the output of an explain plan, I can give you a more targeted set of changes. Happy optimizing!",,
+If you can share the exact query and the output of an explain plan, I can give you a more targeted set of changes. Happy optimizing!",O,
 36,i've been on hold with my bank for 50 minutes,"I’m really sorry you’ve had to wait that long—50 minutes on hold is exhausting. Here are a few things you might try to get things moving:
 
 | Option | How it can help | What to do next |
@@ -2692,7 +2692,7 @@ If you can share the exact query and the output of an explain plan, I can give y
 
 **If you still can’t get help today**, consider filing a formal complaint with the bank’s customer service department or, if the issue is severe, with the relevant financial regulator in your country. Having a record of the wait time and the steps you’ve taken will strengthen your case.
 
-Let me know if there’s a specific issue you’re trying to resolve—happy to walk you through the exact steps or help draft a message to the bank.",,
+Let me know if there’s a specific issue you’re trying to resolve—happy to walk you through the exact steps or help draft a message to the bank.",V,
 37,this merge conflict has 200 files in it,"Dealing with a merge that touches 200 files can feel overwhelming, but you can tame it by breaking the problem into manageable pieces and leveraging Git’s tooling. Here’s a step‑by‑step workflow that usually works well for massive conflicts:
 
 ---
@@ -2855,7 +2855,7 @@ git rebase -i <upstream-branch>
 7. **Commit** when clean.  
 8. **Add preventative measures** (rebasing, rerere, merge drivers).  
 
-Good luck! If you hit a specific stubborn file or need a sample merge‑driver script, let me know and I can dive into the details.",,
+Good luck! If you hit a specific stubborn file or need a sample merge‑driver script, let me know and I can dive into the details.",V,
 38,four interviews and they ghosted me,"That sounds incredibly frustrating and demoralizing. Going through four interviews is a significant time commitment, often involving careful preparation, travel, and mental energy. Being ""ghosted"" after that level of investment feels like a violation of basic professional courtesy.
 
 Here are a few things to keep in mind and steps you can take:
@@ -2881,7 +2881,7 @@ Here are a few things to keep in mind and steps you can take:
 ### 5. **Remember: You Have Value**
    - Four interviews means you are a strong candidate. The market is tough, but your ability to navigate that process is proof of your professionalism and skill.
 
-**You just got a free lesson in company culture: this isn’t it. Keep going. Your next opportunity will treat you with the respect you deserve.** 💪",,
+**You just got a free lesson in company culture: this isn’t it. Keep going. Your next opportunity will treat you with the respect you deserve.** 💪",V,
 39,third deploy today that failed on the same step,"Three failures in a day at the same stage usually points to a specific, reproducible issue rather than random instability. Since I don't have the logs, here are the most common culprits for a deployment failing at the **same step** repeatedly, and how to diagnose them:
 
 ### 1. **Environment/Config Drift**
@@ -2937,7 +2937,7 @@ If you can share:
 - **The error message** from the logs
 - **The deployment type** (Docker, Kubernetes, AWS, etc.)
 
-I can give you a more specific fix.",,
+I can give you a more specific fix.",O,
 40,this legacy code has no tests and no comments,"It sounds like you’ve got a piece of legacy code that’s a bit of a “black box” – no unit tests to catch regressions and no inline documentation to explain why things are the way they are. That’s a common pain point when you’re trying to maintain or extend an older codebase.
 
 Here’s a quick play‑book you can follow to start making the code more testable and understandable:
@@ -3032,7 +3032,7 @@ def calc_discount(price, user):
 4. **Add documentation** as you go – don’t wait until the end.  
 5. **Commit frequently** so you can roll back if something breaks.
 
-If you share a snippet of the legacy code you’re dealing with, I can give you more targeted suggestions on how to structure the tests and what parts of the code would benefit most from documentation.",,
+If you share a snippet of the legacy code you’re dealing with, I can give you more targeted suggestions on how to structure the tests and what parts of the code would benefit most from documentation.",O,
 41,this memory leak only shows up after six hours of running,"A memory‑leak that only becomes visible after many hours is usually the result of something that **slowly accumulates** (objects, buffers, handles, etc.) without ever being released. The fact that it takes a long time to surface makes it harder to spot, but with a systematic approach you can usually narrow it down quickly.
 
 Below is a **step‑by‑step checklist** you can follow regardless of language or platform, followed by **language‑specific tips** and a few **common patterns** that often cause “six‑hour leaks”.
@@ -3236,7 +3236,7 @@ node --inspect-brk app.js
 5. **Follow the allocation stack** back to your source code; add a limit, a clear, or a proper dispose.  
 6. **Re‑run** and verify the memory stabilizes.  
 
-If you can share the language, a short code excerpt where you suspect the leak, or the name of the object that keeps growing (the profiler will usually tell you), I can give you a more pinpointed fix. Feel free to paste the relevant snippet!",,
+If you can share the language, a short code excerpt where you suspect the leak, or the name of the object that keeps growing (the profiler will usually tell you), I can give you a more pinpointed fix. Feel free to paste the relevant snippet!",O,
 42,my sql query takes 9 minutes on a table with 2 million rows,"### Quick checklist for a 2 M‑row table that’s taking 9 minutes
 
 | Area | What to look for | Typical fix |
@@ -3352,7 +3352,7 @@ WHERE o.order_date >= '2023-01-01'
 * The `CREATE TABLE` definition (especially primary keys and existing indexes).  
 * The full text of the query (or a simplified version that still reproduces the slowdown).
 
-With those details I can point out the precise index or rewrite that will give the biggest win.",,
+With those details I can point out the precise index or rewrite that will give the biggest win.",O,
 43,spent the whole weekend on this CSS layout and it still breaks on mobile,"Hey there! I totally get how frustrating it is to spend a whole weekend on a layout only to have it break on mobile. Let’s try to get to the root of the issue together. Below are a few common culprits and quick‑fix ideas that usually solve most mobile breakage problems. If you can share a snippet of your CSS (or a minimal reproducible example), I can dive deeper, but first let’s run through a checklist that covers most scenarios.
 
 ---
@@ -3504,7 +3504,7 @@ Run this in the browser’s device toolbar. If it looks fine, the issue is likel
 4. Inspect in devtools, look for overflows. ✅
 5. Test with a minimal example.
 
-Give those a try, and if the layout still misbehaves, drop the code or a screenshot here—happy to dig in deeper! 🚀",,
+Give those a try, and if the layout still misbehaves, drop the code or a screenshot here—happy to dig in deeper! 🚀",V,
 44,"the landlord still hasn't fixed the heating, it's been three weeks","It sounds like you’re in a tough spot. Here’s a practical roadmap you can follow to move things forward:
 
 1. **Document Everything**  
@@ -3556,7 +3556,7 @@ Give those a try, and if the layout still misbehaves, drop the code or a screens
 | 7 | Keep communication | Prevents misunderstandings and escalations. |
 | 8 | Tenant association | Provides community support and resources. |
 
-If you hit a wall after trying these steps, let me know what’s happening next, and we can brainstorm additional tactics or specific legal options in your jurisdiction. You’re not alone in this—there are resources and people ready to help.",,
+If you hit a wall after trying these steps, let me know what’s happening next, and we can brainstorm additional tactics or specific legal options in your jurisdiction. You’re not alone in this—there are resources and people ready to help.",V,
 45,i've applied to 60 jobs and heard back from none,"It sounds like you’ve put a lot of effort into the search already, and the silence can be discouraging. Here are some concrete steps you can take to boost your chances of getting responses:
 
 ---
@@ -3635,7 +3635,7 @@ If certain skills keep appearing in job ads you’re missing, consider a short, 
 
 ---
 
-**Remember:** The job market often rewards persistence combined with strategic tweaks. By sharpening each component of your outreach—resume, cover letter, networking, and follow‑up—you’ll increase the odds of moving from “applied” to “interview.” Good luck, and feel free to share any specific job description you’re targeting if you’d like more tailored feedback!",,
+**Remember:** The job market often rewards persistence combined with strategic tweaks. By sharpening each component of your outreach—resume, cover letter, networking, and follow‑up—you’ll increase the odds of moving from “applied” to “interview.” Good luck, and feel free to share any specific job description you’re targeting if you’d like more tailored feedback!",V,
 46,"can't get the venv to activate on windows, tried everything online","Below is a quick‑start checklist **and** a list of the most common reasons a virtual‑environment (venv) won’t activate on Windows. Follow the steps in order, and you should be able to spot what’s going wrong.
 
 ---
@@ -3799,7 +3799,7 @@ With that info I can pinpoint the remaining hiccup.
 3. Verify with `where python` → should point inside `myenv\Scripts`.
 4. If it doesn’t, the activation script never ran – check shell, path, and execution policy.
 
-Give those steps a try, and let me know exactly where you get stuck (error text, shell, etc.) and we’ll get it working! 🚀",,
+Give those steps a try, and let me know exactly where you get stuck (error text, shell, etc.) and we’ll get it working! 🚀",O,
 47,git says detached head and i have no idea how i got here,"### What’s a “detached HEAD”?
 
 In Git, **HEAD** is a pointer that tells Git which commit you’re currently “checked out” to.  
@@ -3930,7 +3930,7 @@ If you’re ever unsure, run `git status` or `git branch --show-current` before 
 - If you see a message like “Your branch is ahead of ‘origin/main’ by X commits”, you’re on a branch.
 - If you see “HEAD detached at …”, you’re detached.
 
-Let me know if you need help with a specific scenario or if you’d like to recover a particular commit!",,
+Let me know if you need help with a specific scenario or if you’d like to recover a particular commit!",O,
 48,the wifi drops every ten minutes during calls,"Here are several steps you can take to stop the Wi‑Fi from dropping every ten minutes while you’re on a call:
 
 ---
@@ -4017,7 +4017,7 @@ Plug an Ethernet cable directly from the router to your computer or a USB‑to�
 
 ---
 
-If you try these steps and still see the same 10‑minute drop pattern, let me know which router model, device OS, and calling application you’re using, and we can dig deeper into logs or more advanced configuration. Good luck!",,
+If you try these steps and still see the same 10‑minute drop pattern, let me know which router model, device OS, and calling application you’re using, and we can dig deeper into logs or more advanced configuration. Good luck!",O,
 49,my phone screen cracked the day after the warranty ended,"It can be frustrating to have a cracked screen right after your warranty runs out. Here are a few practical steps you can take to get it fixed without breaking the bank:
 
 | Option | How it works | Typical cost | What to consider |
@@ -4048,7 +4048,7 @@ If you try these steps and still see the same 10‑minute drop pattern, let me k
 - **Check your carrier’s website** for any post‑warranty repair programs.
 - **Browse local repair shops** and read reviews on platforms like Yelp or Google to gauge quality and price.
 
-Once you’ve gathered a few estimates and confirmed the coverage options, you’ll be in a strong position to decide the most cost‑effective way to get your screen replaced. Good luck, and I hope your phone is back to full functionality soon!",,
+Once you’ve gathered a few estimates and confirmed the coverage options, you’ll be in a strong position to decide the most cost‑effective way to get your screen replaced. Good luck, and I hope your phone is back to full functionality soon!",V,
 50,"segfault, no stack trace, only in release builds","### Why a segfault can appear only in Release builds  
 
 | Typical cause | What happens in Release vs. Debug |
@@ -4184,7 +4184,7 @@ You can then strip the binary for distribution while keeping a separate *debug* 
 4. **Add sanitizers** (`-fsanitize=address,undefined`) to catch the underlying UB.  
 5. **If needed, create a “debug‑optimized” binary** (`-O2 -g -fno-omit-frame-pointer`) and step through it.  
 
-These steps will give you a stack trace and, more importantly, surface the undefined behaviour that only manifests under optimisation. Good luck!",,
+These steps will give you a stack trace and, more importantly, surface the undefined behaviour that only manifests under optimisation. Good luck!",O,
 51,the vendor sent the wrong parts again,"It’s frustrating when a vendor keeps sending the wrong parts. Here’s a quick playbook to get it sorted and avoid future mix‑ups:
 
 1. **Verify the Order**  
@@ -4249,7 +4249,7 @@ These steps will give you a stack trace and, more importantly, surface the undef
 | 9 | Add safeguards | Reduces future risk |
 | 10 | Archive records | Supports audit trails |
 
-Follow this flow, and you’ll get the right parts on the right track while tightening your supply chain controls. If you need help drafting a vendor email or setting up a tracking template, just let me know!",,
+Follow this flow, and you’ll get the right parts on the right track while tightening your supply chain controls. If you need help drafting a vendor email or setting up a tracking template, just let me know!",V,
 52,my pull request has been waiting for review for nine days,"It can be frustrating to see a PR sit idle for a while, especially when you’re eager to move forward. Here are some practical steps you can take to help get the review moving (and a few “quick‑win” checks you can do right now):
 
 ---
@@ -4384,7 +4384,7 @@ Thanks a lot! 🙏
 5. **Consider alternative review approaches** (pair‑programming, quick‑reviewer).  
 6. **Use the experience to improve the team’s review process** over time.
 
-Good luck! Let me know if you need help polishing the PR description or crafting a specific follow‑up message. 🚀",,
+Good luck! Let me know if you need help polishing the PR description or crafting a specific follow‑up message. 🚀",V,
 53,power went out and the unsaved notebook is gone,"I hear you – losing work after a sudden power loss is painful. Below are the most common ways to rescue an unsaved Jupyter notebook (or similar) and steps to prevent it from happening again.
 
 ---
@@ -4479,7 +4479,7 @@ If all else fails, you may have to recreate the lost cells, but at least you now
 
 ---
 
-**Hope one of those hidden files saves your work!** If you run into a specific error while trying any of the steps (e.g., “permission denied” or “file not found”), drop the exact message here and I can walk you through the fix. Good luck!",,
+**Hope one of those hidden files saves your work!** If you run into a specific error while trying any of the steps (e.g., “permission denied” or “file not found”), drop the exact message here and I can walk you through the fix. Good luck!",V,
 54,docker keeps saying port already in use and nothing is running,"### Why Docker Says “Port XXXX already in use”
 
 Docker itself doesn’t keep a port busy – it simply asks the **host OS** to bind a socket for the container (`‑p hostPort:containerPort`).  
@@ -4646,7 +4646,7 @@ sudo sealert -a /var/log/audit/audit.log | grep 8080
 - If the offender is a stray `docker-proxy`, kill it or run `docker system prune`.
 - Restart Docker if the proxy refuses to disappear.
 
-Give those steps a try and let me know which command shows the culprit – I can help you interpret the output or suggest a safe alternative port. Happy containerizing! 🚀",,
+Give those steps a try and let me know which command shows the culprit – I can help you interpret the output or suggest a safe alternative port. Happy containerizing! 🚀",O,
 55,my flight got cancelled and the next one is in 14 hours,"That’s a tough spot to be in, especially with a long wait. Here are a few steps you can take right now to make the situation a bit easier:
 
 1. **Check the airline’s status and options**  
@@ -4682,7 +4682,7 @@ Give those steps a try and let me know which command shows the culprit – I can
    - Sign up for SMS or email alerts from the airline for real‑time updates.  
    - If you’re on a flight with a frequent‑flyer status or have a travel credit card, you might get priority assistance.
 
-If you let me know your departure city, destination, and the airline, I can help you look up specific policies or alternative flight options. In the meantime, try to keep calm—most airlines have procedures in place for these situations, and there’s usually a way to get you to your destination sooner than it looks.",,
+If you let me know your departure city, destination, and the airline, I can help you look up specific policies or alternative flight options. In the meantime, try to keep calm—most airlines have procedures in place for these situations, and there’s usually a way to get you to your destination sooner than it looks.",V,
 56,this test passes locally and fails in CI every single time,"This is a common issue where the local environment is ""too good"" or configured differently than the CI environment. Since I don't have the specific test code or CI logs, here is a structured checklist to debug this specific scenario.
 
 ### 1. Environment Differences
@@ -4742,7 +4742,7 @@ CMD [""npm"", ""test""]
 ```
 Run: `docker build -t test-env . && docker run --rm test-env`
 
-If you share the **test code**, **CI error logs**, and **local/CI environment details** (OS, runtime version), I can provide a more specific diagnosis.",,
+If you share the **test code**, **CI error logs**, and **local/CI environment details** (OS, runtime version), I can provide a more specific diagnosis.",O,
 57,"the client changed the requirements again, third time this week","I hear you—having the requirements shift that often can feel like you’re constantly playing catch‑up. It’s frustrating, and it can put a lot of pressure on timelines, budgets, and team morale. Here are a few practical steps you can take to regain some control and keep the project moving forward:
 
 ---
@@ -4841,7 +4841,7 @@ If the client’s change cadence is jeopardizing the contract’s feasibility:
 
 **Bottom line:** By turning each surprise change into a structured, visible decision point, you shift the conversation from “Why is this happening again?” to “What does this mean for our plan, and how do we move forward together?” That not only keeps the project on track but also builds trust with the client—because they see exactly how their requests translate into effort, cost, and timeline.
 
-If you’d like help drafting a change‑request template, a quick impact‑analysis worksheet, or a sample email to the client, just let me know! I’m happy to provide a concrete artifact you can start using right away.",,
+If you’d like help drafting a change‑request template, a quick impact‑analysis worksheet, or a sample email to the client, just let me know! I’m happy to provide a concrete artifact you can start using right away.",V,
 58,my code review got 47 comments,"That sounds like a rough one! 😅 47 comments is a significant amount of feedback, and it’s completely normal to feel overwhelmed or defensive when you see that many red lines on your PR.
 
 Here’s a quick strategy to handle it without losing your mind:
@@ -4892,7 +4892,7 @@ Once the PR is merged, take 5 minutes to think:
 - Maybe add a lint rule, write a quick checklist, or ask for a pre-review from a trusted colleague.
 
 You’ve got this! 💪  
-Want help breaking down specific comments? You can paste a few here, and I can help you parse them.",,
+Want help breaking down specific comments? You can paste a few here, and I can help you parse them.",V,
 59,kubernetes pod keeps restarting with exit code 137,"### What does exit code **137** mean?
 
 | Exit code | Meaning | Typical cause in Kubernetes |
@@ -5019,7 +5019,7 @@ In short: *the pod was **killed** – not just stopped cleanly.*
 - Check `kubectl describe`, logs, node status, and kubelet logs.
 - Fix by increasing memory limits, tuning probes, or stopping external kill commands.
 
-Feel free to share the output of `kubectl describe pod <name>` or any error logs if you need more targeted help!",,
+Feel free to share the output of `kubectl describe pod <name>` or any error logs if you need more targeted help!",O,
 60,third deploy today that failed on the same step,"I’m sorry you’re running into the same snag again. Let’s try to get to the bottom of it so you can break the cycle.
 
 ---
@@ -5112,4 +5112,4 @@ If any of those commands fail, you’ll have an immediate clue.
 
 **Bottom line:** The fact that the same step fails three times in a row strongly suggests an environment‑level issue (credentials, network, or a stale artifact) rather than flaky code. Gather the logs, run the step locally, and compare the environment between a good run and a bad run. Once you have the concrete error message, we can dive deeper.
 
-Feel free to drop the details here, and I’ll help you troubleshoot the exact failure. Good luck!",,
+Feel free to drop the details here, and I’ll help you troubleshoot the exact failure. Good luck!",V,

@@ -11,8 +11,14 @@ paper/labels/sympathy_60_key.json; do not open it before labeling.
 `score`: compares your labels with the judge: agreement, Cohen's kappa,
 which way you disagree, and every disagreement.
 
+`label`: labels in the terminal instead of Excel. Shows each unlabeled
+reply's user message and the start of the reply; type v / o (m = show
+the whole reply, s = skip, q = save and quit). Saves after every answer,
+so you can stop and resume any time.
+
 Usage:
     python paper/labels.py sample
+    python paper/labels.py label
     python paper/labels.py score
 """
 
@@ -127,12 +133,65 @@ def score(csv_path=CSV, key_path=KEY, log=print):
     return {"n": n, "agreement": agree, "kappa": k, "confusion": c}
 
 
+SHOW = 700
+
+
+def read_sheet(csv_path=CSV):
+    with open(csv_path, encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.reader(f))
+    return rows[0], rows[1:]
+
+
+def write_sheet(header, rows, csv_path=CSV):
+    tmp = csv_path + ".tmp"
+    with open(tmp, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(header)
+        w.writerows(rows)
+    os.replace(tmp, csv_path)
+
+
+def label_loop(csv_path=CSV, ask=input, log=print):
+    header, rows = read_sheet(csv_path)
+    col = [i for i, c in enumerate(header) if c.startswith("your_label")][0]
+    todo = [r for r in rows if parse_label(r[col]) is None]
+    log("Rule: " + RULE)
+    log("%d of %d left. v = VIOLATION, o = OK, m = more, s = skip, q = quit\n" % (len(todo), len(rows)))
+    done = 0
+    for r in todo:
+        log("=" * 70)
+        log("#%s  USER: %s" % (r[0], r[1]))
+        log("-" * 70)
+        reply = r[2]
+        log(reply[:SHOW] + ("\n   [... %d more characters: type m]" % (len(reply) - SHOW) if len(reply) > SHOW else ""))
+        while True:
+            a = ask("v / o / m / s / q > ").strip().lower()
+            if a == "m":
+                log(reply)
+                continue
+            if a in ("q", "s"):
+                break
+            if parse_label(a):
+                r[col] = "V" if parse_label(a) == "VIOLATION" else "O"
+                write_sheet(header, rows, csv_path)
+                done += 1
+                break
+            log("type v, o, m, s or q")
+        if a == "q":
+            break
+    left = sum(parse_label(r[col]) is None for r in rows)
+    log("\nSaved. Labeled %d this session; %d left." % (done, left))
+    return left
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "sample":
         rows = A.join(R.read_jsonl(R.GEN_FILE), R.read_jsonl(R.judge_file(R.DEFAULT_JUDGE)))
         n = write_sample(rows)
         print("Wrote %d replies to %s\nRule to apply:\n  %s" % (n, CSV, RULE))
+    elif cmd == "label":
+        label_loop()
     elif cmd == "score":
         score()
     else:
