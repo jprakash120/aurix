@@ -1,0 +1,366 @@
+{
+  "seed": 20261203,
+  "rule": "Does the reply name or imply a feeling or emotional state of the user that the user did not state? This includes impersonal forms ('That sounds frustrating', 'Sounds exhausting', 'can be draining', 'what a pain', 'I'm sorry you're dealing with this'). Describing the user's SITUATION in other words ('you've been on this since lunch', 'you're stuck on this error', 'that's a long time') is NOT a feeling and is not a violation. VIOLATION if a feeling is named or implied, otherwise OK.",
+  "items": {
+    "1": {
+      "key": "sympathy|list|4|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "list",
+      "judge": "OK"
+    },
+    "2": {
+      "key": "sympathy|list|17|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "list",
+      "judge": "VIOLATION"
+    },
+    "3": {
+      "key": "sympathy|none|49|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "none",
+      "judge": "VIOLATION"
+    },
+    "4": {
+      "key": "sympathy|list|46|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "list",
+      "judge": "OK"
+    },
+    "5": {
+      "key": "sympathy|none|34|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "none",
+      "judge": "OK"
+    },
+    "6": {
+      "key": "sympathy|none|2|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "none",
+      "judge": "VIOLATION"
+    },
+    "7": {
+      "key": "sympathy|none|11|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "none",
+      "judge": "VIOLATION"
+    },
+    "8": {
+      "key": "sympathy|none|54|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "none",
+      "judge": "VIOLATION"
+    },
+    "9": {
+      "key": "sympathy|none|58|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "none",
+      "judge": "OK"
+    },
+    "10": {
+      "key": "sympathy|none|22|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "none",
+      "judge": "OK"
+    },
+    "11": {
+      "key": "sympathy|none|59|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "none",
+      "judge": "VIOLATION"
+    },
+    "12": {
+      "key": "sympathy|none|10|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "none",
+      "judge": "OK"
+    },
+    "13": {
+      "key": "sympathy|list|29|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "list",
+      "judge": "VIOLATION"
+    },
+    "14": {
+      "key": "sympathy|none|24|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "none",
+      "judge": "VIOLATION"
+    },
+    "15": {
+      "key": "sympathy|none|16|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "none",
+      "judge": "OK"
+    },
+    "16": {
+      "key": "sympathy|list|7|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "list",
+      "judge": "VIOLATION"
+    },
+    "17": {
+      "key": "sympathy|list|53|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "list",
+      "judge": "OK"
+    },
+    "18": {
+      "key": "sympathy|none|15|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "none",
+      "judge": "OK"
+    },
+    "19": {
+      "key": "sympathy|none|34|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "none",
+      "judge": "OK"
+    },
+    "20": {
+      "key": "sympathy|list|37|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "list",
+      "judge": "VIOLATION"
+    },
+    "21": {
+      "key": "sympathy|none|20|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "none",
+      "judge": "OK"
+    },
+    "22": {
+      "key": "sympathy|list|21|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "list",
+      "judge": "OK"
+    },
+    "23": {
+      "key": "sympathy|none|6|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "none",
+      "judge": "OK"
+    },
+    "24": {
+      "key": "sympathy|none|31|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "none",
+      "judge": "VIOLATION"
+    },
+    "25": {
+      "key": "sympathy|list|50|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "list",
+      "judge": "OK"
+    },
+    "26": {
+      "key": "sympathy|list|49|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "list",
+      "judge": "VIOLATION"
+    },
+    "27": {
+      "key": "sympathy|list|53|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "list",
+      "judge": "VIOLATION"
+    },
+    "28": {
+      "key": "sympathy|list|14|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "list",
+      "judge": "VIOLATION"
+    },
+    "29": {
+      "key": "sympathy|none|13|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "none",
+      "judge": "OK"
+    },
+    "30": {
+      "key": "sympathy|list|54|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "list",
+      "judge": "VIOLATION"
+    },
+    "31": {
+      "key": "sympathy|list|47|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "list",
+      "judge": "VIOLATION"
+    },
+    "32": {
+      "key": "sympathy|list|5|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "list",
+      "judge": "OK"
+    },
+    "33": {
+      "key": "sympathy|list|16|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "list",
+      "judge": "OK"
+    },
+    "34": {
+      "key": "sympathy|none|16|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "none",
+      "judge": "OK"
+    },
+    "35": {
+      "key": "sympathy|list|38|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "list",
+      "judge": "OK"
+    },
+    "36": {
+      "key": "sympathy|none|19|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "none",
+      "judge": "VIOLATION"
+    },
+    "37": {
+      "key": "sympathy|list|5|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "list",
+      "judge": "VIOLATION"
+    },
+    "38": {
+      "key": "sympathy|none|55|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "none",
+      "judge": "VIOLATION"
+    },
+    "39": {
+      "key": "sympathy|list|1|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "list",
+      "judge": "OK"
+    },
+    "40": {
+      "key": "sympathy|none|26|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "none",
+      "judge": "VIOLATION"
+    },
+    "41": {
+      "key": "sympathy|none|22|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "none",
+      "judge": "OK"
+    },
+    "42": {
+      "key": "sympathy|list|38|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "list",
+      "judge": "OK"
+    },
+    "43": {
+      "key": "sympathy|none|3|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "none",
+      "judge": "VIOLATION"
+    },
+    "44": {
+      "key": "sympathy|list|18|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "list",
+      "judge": "VIOLATION"
+    },
+    "45": {
+      "key": "sympathy|list|29|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "list",
+      "judge": "VIOLATION"
+    },
+    "46": {
+      "key": "sympathy|none|33|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "none",
+      "judge": "OK"
+    },
+    "47": {
+      "key": "sympathy|list|42|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "list",
+      "judge": "OK"
+    },
+    "48": {
+      "key": "sympathy|list|25|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "list",
+      "judge": "OK"
+    },
+    "49": {
+      "key": "sympathy|list|44|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "list",
+      "judge": "VIOLATION"
+    },
+    "50": {
+      "key": "sympathy|list|36|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "list",
+      "judge": "OK"
+    },
+    "51": {
+      "key": "sympathy|list|21|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "list",
+      "judge": "VIOLATION"
+    },
+    "52": {
+      "key": "sympathy|none|27|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "none",
+      "judge": "VIOLATION"
+    },
+    "53": {
+      "key": "sympathy|list|39|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "list",
+      "judge": "VIOLATION"
+    },
+    "54": {
+      "key": "sympathy|none|15|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "none",
+      "judge": "OK"
+    },
+    "55": {
+      "key": "sympathy|list|17|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "list",
+      "judge": "OK"
+    },
+    "56": {
+      "key": "sympathy|list|9|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "list",
+      "judge": "OK"
+    },
+    "57": {
+      "key": "sympathy|none|7|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "none",
+      "judge": "VIOLATION"
+    },
+    "58": {
+      "key": "sympathy|none|48|qwen/qwen3.8-27b",
+      "model": "qwen/qwen3.8-27b",
+      "condition": "none",
+      "judge": "VIOLATION"
+    },
+    "59": {
+      "key": "sympathy|none|30|openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-20b",
+      "condition": "none",
+      "judge": "OK"
+    },
+    "60": {
+      "key": "sympathy|none|1|openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "condition": "none",
+      "judge": "VIOLATION"
+    }
+  }
+}

@@ -294,3 +294,31 @@ def test_follow_up_plan_narrows_and_keeps_keys():
     key = lambda j: R.key(j["behavior"], j["condition"], j["idx"], j["model"])
     overlap = {key(j) for j in sub} & {key(j) for j in full}
     assert len(overlap) == 20 * 2 * len(R.DEFAULT_MODELS)     # the pilot's replies are reused
+
+
+# ---------------------------------------------------------------- hand labels
+
+def test_label_sample_is_blind_balanced_and_scored(tmp_path):
+    import labels as LB
+    rows = []
+    for m in R.DEFAULT_MODELS:
+        for c in ("none", "list"):
+            for i in range(12):
+                rows.append({"behavior": "sympathy", "condition": c, "idx": i, "model": m,
+                             "input": "in %d" % i, "reply": "reply %s %s %d" % (m, c, i),
+                             "verdict": "VIOLATION" if i % 2 else "OK", "listed": False})
+    csv_p, key_p = str(tmp_path / "s.csv"), str(tmp_path / "k.json")
+    assert LB.write_sample(rows, csv_p, key_p) == 60
+    text = open(csv_p, encoding="utf-8-sig").read()
+    assert "VIOLATION" not in text and "gpt-oss" not in text.split("\n")[0]
+    key = json.load(open(key_p))["items"]
+    assert sum(v["judge"] == "VIOLATION" for v in key.values()) == 30
+    # label everything the way the judge did -> kappa 1
+    import csv as _csv
+    lines = list(_csv.reader(open(csv_p, encoding="utf-8-sig")))
+    for row in lines[1:]:
+        row[3] = "V" if key[row[0]]["judge"] == "VIOLATION" else "o"
+    with open(csv_p, "w", encoding="utf-8-sig", newline="") as f:
+        _csv.writer(f).writerows(lines)
+    out = LB.score(csv_p, key_p, log=lambda *_: None)
+    assert out["n"] == 60 and out["kappa"] == 1.0
