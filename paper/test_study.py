@@ -362,3 +362,15 @@ def test_displacement_by_model_and_truncation_note():
     out = A.displacement_by_model(rows, log=lambda *_: None)
     assert out["m"]["none"] == (2, 10) and out["m"]["list"] == (9, 10) and out["m"]["p"] < 0.01
     assert A.truncated_counts(rows) == {("m", "sympathy", "none"): 1, ("m", "sympathy", "list"): 1}
+
+
+def test_judge_filters_by_behavior_and_condition(tmp_path):
+    g, j = str(tmp_path / "g.jsonl"), str(tmp_path / "j.jsonl")
+    R.run_generate(R.plan(n_inputs=1, models=["m1"]), 100, lambda m: fake_client(), gen_file=g,
+                   lists=_lists(["m1"]), **NOSLEEP)
+    judge = fake_client('{"user_said":"u","evidence":"e","verdict":"OK"}')
+    R.run_judge("J", 100, judge, log=lambda *_: None, sleep=0, gen_file=g, out_file=j,
+                behaviors=["sympathy"], conditions=["none", "list"])
+    keys = [r["key"] for r in R.read_jsonl(j)]
+    assert len(keys) == 2 and all("sympathy" in k for k in keys)
+    assert R.JUDGE_BUDGETS["qwen/qwen3.8-27b"] < 1000

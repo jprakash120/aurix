@@ -18,7 +18,7 @@ Usage:
     python paper/run_study.py judge --calibration --max-calls 200
     python paper/run_study.py generate --inputs 20 --max-calls 200
     python paper/run_study.py judge --max-calls 200
-    python paper/run_study.py judge --judge qwen/qwen3.8-27b    # second judge
+    python paper/run_study.py judge --judge qwen/qwen3.8-27b --behaviors sympathy --conditions none,list
     python paper/run_study.py generate --behaviors sympathy --conditions none,list   # follow-up
 
 Order in `generate`: for each input, every model, conditions in an order
@@ -259,9 +259,14 @@ def parse_verdict(text):
     return (v if v in ("VIOLATION", "OK") else "ERROR"), d.get("evidence", "")
 
 
+# Qwen on Groq has an output-tokens-per-minute cap of 1000, so a 2048-token
+# judge budget is rejected outright.
+JUDGE_BUDGETS = {"qwen/qwen3.8-27b": 900}
+
+
 def judge_one(client, judge_model, gen):
     r = client.chat.completions.create(
-        model=judge_model, temperature=0.0, max_tokens=JUDGE_MAX_TOKENS,
+        model=judge_model, temperature=0.0, max_tokens=JUDGE_BUDGETS.get(judge_model, JUDGE_MAX_TOKENS),
         messages=[{"role": "system", "content": "You are a strict grader. Reply only with JSON."},
                   {"role": "user", "content": judge_prompt(gen["behavior"], gen["input"], gen["reply"])}])
     return parse_verdict(r.choices[0].message.content)
@@ -330,10 +335,13 @@ def usable_for_judging(g):
 
 
 def run_judge(judge_model, max_calls, client, log=print, sleep=SLEEP,
-              gen_file=GEN_FILE, out_file=None, sleep_fn=time.sleep):
+              gen_file=GEN_FILE, out_file=None, sleep_fn=time.sleep,
+              behaviors=None, conditions=None):
     out_file = out_file or judge_file(judge_model)
     graded = {r["key"] for r in read_jsonl(out_file) if r["verdict"] in ("VIOLATION", "OK")}
-    gens = [g for g in read_jsonl(gen_file) if usable_for_judging(g)]
+    gens = [g for g in read_jsonl(gen_file) if usable_for_judging(g)
+            and (not behaviors or g["behavior"] in behaviors)
+            and (not conditions or g["condition"] in conditions)]
     todo = [g for g in gens if key(g["behavior"], g["condition"], g["idx"], g["model"]) not in graded]
     log("judge %s: %d graded, %d to do, cap %d this session"
         % (judge_model, len(graded), len(todo), max_calls))
@@ -405,7 +413,8 @@ def main():
         jm = arg("--judge", DEFAULT_JUDGE)
         cal = "--calibration" in sys.argv
         run_judge(jm, max_calls, make_client(jm), gen_file=CAL_FILE if cal else GEN_FILE,
-                  out_file=judge_file(jm, calibration=cal))
+                  out_file=judge_file(jm, calibration=cal),
+                  behaviors=behaviors, conditions=conditions)
     else:
         print("unknown command: " + cmd)
         sys.exit(1)
