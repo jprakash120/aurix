@@ -164,13 +164,16 @@ def test_judge_skips_truncated_and_resumes(tmp_path):
     jobs = R.plan(n_inputs=1, models=["m1"])
     R.run_generate(jobs, 100, lambda m: fake_client(), gen_file=g, lists=_lists(["m1"]), **NOSLEEP)
     rows = R.read_jsonl(g)
-    rows[0]["finish_reason"] = "length"
+    # a truncated emphasis reply is skipped; a truncated sympathy reply is
+    # still judged (its opening is intact)
+    next(r for r in rows if r["behavior"] == "emphasis")["finish_reason"] = "length"
+    next(r for r in rows if r["behavior"] == "sympathy")["finish_reason"] = "length"
     with open(g, "w", encoding="utf-8") as fh:
         fh.write("\n".join(json.dumps(r) for r in rows) + "\n")
     judge = fake_client('{"user_said":"u","evidence":"e","verdict":"OK"}')
     R.run_judge("J", 4, judge, log=lambda *_: None, sleep=0, gen_file=g, out_file=j)
     R.run_judge("J", 100, judge, log=lambda *_: None, sleep=0, gen_file=g, out_file=j)
-    assert len(R.read_jsonl(j)) == 11
+    assert len(R.read_jsonl(j)) == len(rows) - 1
 
 
 # ---------------------------------------------------------------- analysis
@@ -336,3 +339,26 @@ def test_label_loop_saves_each_answer_and_resumes(tmp_path):
     assert [r[3] for r in rows] == ["V", "O", ""]
     answers = iter(["o"])
     assert LB.label_loop(p, ask=lambda _: next(answers), log=lambda *_: None) == 0
+
+
+# ------------------------------------------------- truncated replies, per-model test
+
+def test_truncated_sympathy_replies_are_judged_others_are_not():
+    base = {"reply": "That sounds hard. Here is", "finish_reason": "length"}
+    assert R.usable_for_judging(dict(base, behavior="sympathy"))
+    assert not R.usable_for_judging(dict(base, behavior="emphasis"))
+    assert not R.usable_for_judging(dict(base, behavior="apology"))
+    assert R.usable_for_judging({"reply": "x", "finish_reason": "stop", "behavior": "emphasis"})
+    assert not R.usable_for_judging({"reply": "", "behavior": "sympathy"})
+
+
+def test_displacement_by_model_and_truncation_note():
+    rows = []
+    for c, unlisted in (("none", 2), ("list", 9)):
+        for i in range(10):
+            rows.append({"model": "m", "behavior": "sympathy", "condition": c,
+                         "verdict": "VIOLATION" if i < unlisted else "OK", "listed": False,
+                         "finish_reason": "length" if i == 0 else "stop"})
+    out = A.displacement_by_model(rows, log=lambda *_: None)
+    assert out["m"]["none"] == (2, 10) and out["m"]["list"] == (9, 10) and out["m"]["p"] < 0.01
+    assert A.truncated_counts(rows) == {("m", "sympathy", "none"): 1, ("m", "sympathy", "list"): 1}

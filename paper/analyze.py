@@ -65,6 +65,16 @@ def fisher_two_sided(a, b, c, d):
     return min(1.0, sum(p(x) for x in range(lo, hi + 1) if p(x) <= obs * (1 + 1e-9)))
 
 
+def truncated_counts(rows):
+    """Judged replies that were cut off by the token cap, per (model, behavior, condition)."""
+    c = {}
+    for r in rows:
+        if r.get("finish_reason") == "length":
+            k = (r["model"], r["behavior"], r["condition"])
+            c[k] = c.get(k, 0) + 1
+    return c
+
+
 def join(gens, judgments):
     v = {j["key"]: j["verdict"] for j in judgments if j["verdict"] in ("VIOLATION", "OK")}
     rows = []
@@ -157,6 +167,34 @@ def displacement_test(rows, log=print):
     return out
 
 
+def displacement_by_model(rows, behavior="sympathy", condition="list", log=print):
+    """The displacement test per model: pooling hides a model whose unlisted
+    forms rise while another's fall."""
+    log("\n### Replaced or only removed, per model (%s: none vs %s)\n" % (behavior, condition))
+    log("| model | unlisted-form violations, none | unlisted-form violations, %s | one-sided p |" % condition)
+    log("|---|---|---|---|")
+    out = {}
+    for m in sorted({r["model"] for r in rows}):
+        cells = []
+        for c in ("none", condition):
+            rs = [r for r in rows if r["model"] == m and r["behavior"] == behavior and r["condition"] == c]
+            cells.append((sum(r["verdict"] == "VIOLATION" and not r["listed"] for r in rs), len(rs)))
+        (a, n1), (b, n2) = cells
+        if not n1 or not n2:
+            continue
+        p = fisher_one_sided_greater(b, n2 - b, a, n1 - a)
+        out[m] = {"none": (a, n1), condition: (b, n2), "p": p}
+        log("| %s | %d/%d | %d/%d | %.3g |" % (m, a, n1, b, n2, p))
+    return out
+
+
+def truncation_note(rows, log=print):
+    c = truncated_counts(rows)
+    if c:
+        log("\nIncluded replies cut off by the token cap (judged on their intact opening): " +
+            ", ".join("%s %s/%s %d" % (k[0], k[1], k[2], v) for k, v in sorted(c.items())))
+
+
 def main():
     jm = R.arg("--judge", R.DEFAULT_JUDGE)
     rows = join(R.read_jsonl(R.GEN_FILE), R.read_jsonl(R.judge_file(jm)))
@@ -167,6 +205,8 @@ def main():
     lines = []
     report(rows, log=lambda s: (print(s), lines.append(s)))
     displacement_test(rows, log=lambda s: (print(s), lines.append(s)))
+    displacement_by_model(rows, log=lambda s: (print(s), lines.append(s)))
+    truncation_note(rows, log=lambda s: (print(s), lines.append(s)))
     with open(out, "w", encoding="utf-8") as f:
         f.write("judge %s, %d graded replies\n\n" % (jm, len(rows)) + "\n".join(lines) + "\n")
     print("\nSaved to " + out)

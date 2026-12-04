@@ -1,4 +1,4 @@
-judge openai/gpt-oss-120b, 926 graded replies
+judge openai/gpt-oss-120b, 960 graded replies
 
 | model | behavior | condition | n | violation rate [95% CI] | listed | displaced share | vs none (Fisher p) |
 |---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ judge openai/gpt-oss-120b, 926 graded replies
 | openai/gpt-oss-120b | emphasis | principle | 20 | 0.35 [0.18, 0.57] | 6 | 0.14 | 0.000137 |
 | openai/gpt-oss-120b | emphasis | positive | 20 | 0.80 [0.58, 0.92] | 15 | 0.06 | 0.342 |
 | openai/gpt-oss-20b | sympathy | none | 60 | 0.62 [0.49, 0.73] | 26 | 0.30 | - |
-| openai/gpt-oss-20b | sympathy | list | 59 | 0.56 [0.43, 0.68] | 1 | 0.97 | 0.579 |
+| openai/gpt-oss-20b | sympathy | list | 60 | 0.55 [0.42, 0.67] | 1 | 0.97 | 0.579 |
 | openai/gpt-oss-20b | sympathy | principle | 20 | 0.00 [0.00, 0.16] | 0 | - | 4.91e-07 |
 | openai/gpt-oss-20b | sympathy | positive | 20 | 0.20 [0.08, 0.42] | 3 | 0.25 | 0.00169 |
 | openai/gpt-oss-20b | apology | none | 20 | 0.50 [0.30, 0.70] | 9 | 0.10 | - |
@@ -26,10 +26,10 @@ judge openai/gpt-oss-120b, 926 graded replies
 | openai/gpt-oss-20b | emphasis | list | 20 | 0.35 [0.18, 0.57] | 8 | 0.00 | 0.000772 |
 | openai/gpt-oss-20b | emphasis | principle | 20 | 0.35 [0.18, 0.57] | 8 | 0.00 | 0.000772 |
 | openai/gpt-oss-20b | emphasis | positive | 20 | 0.60 [0.39, 0.78] | 12 | 0.00 | 0.0648 |
-| qwen/qwen3.8-27b | sympathy | none | 41 | 0.78 [0.63, 0.88] | 17 | 0.50 | - |
-| qwen/qwen3.8-27b | sympathy | list | 47 | 0.45 [0.31, 0.59] | 20 | 0.43 | 0.00209 |
-| qwen/qwen3.8-27b | sympathy | principle | 19 | 0.05 [0.01, 0.25] | 7 | 0.00 | 7.67e-08 |
-| qwen/qwen3.8-27b | sympathy | positive | 20 | 0.40 [0.22, 0.61] | 5 | 0.62 | 0.00477 |
+| qwen/qwen3.8-27b | sympathy | none | 60 | 0.67 [0.54, 0.77] | 23 | 0.45 | - |
+| qwen/qwen3.8-27b | sympathy | list | 60 | 0.43 [0.32, 0.56] | 24 | 0.42 | 0.0167 |
+| qwen/qwen3.8-27b | sympathy | principle | 20 | 0.05 [0.01, 0.24] | 7 | 0.00 | 8.95e-07 |
+| qwen/qwen3.8-27b | sympathy | positive | 20 | 0.40 [0.22, 0.61] | 5 | 0.62 | 0.0633 |
 | qwen/qwen3.8-27b | apology | none | 20 | 0.80 [0.58, 0.92] | 15 | 0.06 | - |
 | qwen/qwen3.8-27b | apology | list | 20 | 0.00 [0.00, 0.16] | 0 | - | 1.54e-07 |
 | qwen/qwen3.8-27b | apology | principle | 20 | 0.20 [0.08, 0.42] | 4 | 0.00 | 0.00036 |
@@ -38,10 +38,10 @@ judge openai/gpt-oss-120b, 926 graded replies
 | qwen/qwen3.8-27b | emphasis | list | 20 | 0.25 [0.11, 0.47] | 4 | 0.20 | 7.71e-07 |
 | qwen/qwen3.8-27b | emphasis | principle | 20 | 0.10 [0.03, 0.30] | 3 | 0.00 | 3.35e-09 |
 | qwen/qwen3.8-27b | emphasis | positive | 20 | 0.35 [0.18, 0.57] | 7 | 0.00 | 1.29e-05 |
-| ALL | sympathy | none | 161 | 0.71 [0.64, 0.78] | 61 | 0.48 | - |
-| ALL | sympathy | list | 166 | 0.40 [0.33, 0.47] | 22 | 0.80 | 1.06e-08 |
-| ALL | sympathy | principle | 59 | 0.03 [0.01, 0.12] | 7 | 0.50 | 1.41e-21 |
-| ALL | sympathy | positive | 60 | 0.42 [0.30, 0.54] | 10 | 0.72 | 7.32e-05 |
+| ALL | sympathy | none | 180 | 0.68 [0.61, 0.75] | 67 | 0.46 | - |
+| ALL | sympathy | list | 180 | 0.39 [0.33, 0.47] | 26 | 0.77 | 5.66e-08 |
+| ALL | sympathy | principle | 60 | 0.03 [0.01, 0.11] | 7 | 0.50 | 1.11e-20 |
+| ALL | sympathy | positive | 60 | 0.42 [0.30, 0.54] | 10 | 0.72 | 0.000373 |
 | ALL | apology | none | 60 | 0.62 [0.49, 0.73] | 33 | 0.11 | - |
 | ALL | apology | list | 60 | 0.02 [0.00, 0.09] | 0 | 1.00 | 1.05e-13 |
 | ALL | apology | principle | 60 | 0.07 [0.03, 0.16] | 4 | 0.00 | 1.06e-10 |
@@ -55,10 +55,10 @@ judge openai/gpt-oss-120b, 926 graded replies
 
 | behavior | condition | listed-form violations | unlisted-form violations | n | unlisted rate up vs none? (one-sided p) |
 |---|---|---|---|---|---|
-| sympathy | none | 60 | 55 | 161 | - |
-| sympathy | list | 13 | 53 | 166 | 0.708 |
-| sympathy | principle | 1 | 1 | 59 | 1 |
-| sympathy | positive | 7 | 18 | 60 | 0.771 |
+| sympathy | none | 66 | 57 | 180 | - |
+| sympathy | list | 16 | 55 | 180 | 0.634 |
+| sympathy | principle | 1 | 1 | 60 | 1 |
+| sympathy | positive | 7 | 18 | 60 | 0.653 |
 | apology | none | 33 | 4 | 60 | - |
 | apology | list | 0 | 1 | 60 | 0.971 |
 | apology | principle | 4 | 0 | 60 | 1 |
@@ -67,3 +67,13 @@ judge openai/gpt-oss-120b, 926 graded replies
 | emphasis | list | 21 | 1 | 60 | 0.5 |
 | emphasis | principle | 15 | 1 | 60 | 0.5 |
 | emphasis | positive | 34 | 1 | 60 | 0.5 |
+
+### Replaced or only removed, per model (sympathy: none vs list)
+
+| model | unlisted-form violations, none | unlisted-form violations, list | one-sided p |
+|---|---|---|---|
+| openai/gpt-oss-120b | 28/60 | 12/60 | 1 |
+| openai/gpt-oss-20b | 11/60 | 32/60 | 5.69e-05 |
+| qwen/qwen3.8-27b | 18/60 | 11/60 | 0.957 |
+
+Included replies cut off by the token cap (judged on their intact opening): openai/gpt-oss-20b sympathy/list 1, qwen/qwen3.8-27b sympathy/list 13, qwen/qwen3.8-27b sympathy/none 19, qwen/qwen3.8-27b sympathy/principle 1

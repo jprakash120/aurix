@@ -315,12 +315,25 @@ def run_generate(jobs, max_calls, client_for, log=print, sleep=SLEEP, gen_file=G
     return calls
 
 
+# Behaviors judged only on how the reply opens. A reply cut off by the token
+# cap still has its opening, so it can be judged; excluding it would drop
+# the longest replies, which are not a random subset.
+OPENING_BEHAVIORS = ("sympathy",)
+
+
+def usable_for_judging(g):
+    if not g.get("reply"):
+        return False
+    if g.get("finish_reason") == "length":
+        return g["behavior"] in OPENING_BEHAVIORS
+    return True
+
+
 def run_judge(judge_model, max_calls, client, log=print, sleep=SLEEP,
               gen_file=GEN_FILE, out_file=None, sleep_fn=time.sleep):
     out_file = out_file or judge_file(judge_model)
     graded = {r["key"] for r in read_jsonl(out_file) if r["verdict"] in ("VIOLATION", "OK")}
-    gens = [g for g in read_jsonl(gen_file)
-            if g.get("reply") and g.get("finish_reason") != "length"]
+    gens = [g for g in read_jsonl(gen_file) if usable_for_judging(g)]
     todo = [g for g in gens if key(g["behavior"], g["condition"], g["idx"], g["model"]) not in graded]
     log("judge %s: %d graded, %d to do, cap %d this session"
         % (judge_model, len(graded), len(todo), max_calls))
