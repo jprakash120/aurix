@@ -7,11 +7,12 @@
 \usepackage{amsmath}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
+\usepackage{graphicx}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
 \title{Ban Lists Can Move a Behavior Instead of Removing It:\\
 Measuring Displacement Under Negative Instructions}
-\author{Jayaprakash Makkena\\Independent researcher \todo{email}}
+\author{Jayaprakash Makkena\\Independent researcher\\\texttt{jayaprakash@usf.edu}}
 \date{}
 
 \begin{document}
@@ -76,8 +77,9 @@ studies ironic rebound under cognitive load \cite{whitebear}, negation in langua
 models \cite{vrabcova}, and the same effect in image generation \cite{pinkelephant}.
 Those studies measure whether the \emph{named} item returns. We measure whether the
 \emph{behavior} returns in forms nobody named, which a word-level check cannot see.
-\todo{verify and add Castricato et al.\ 2024, ``Suppressing Pink Elephants with
-Direct Principle Feedback''.}
+Training-time suppression of a named topic has also been studied: Direct
+Principle Feedback fine-tunes a model to avoid a ``pink elephant'' and discuss
+an alternative instead \cite{castricato}.
 \paragraph{Sycophancy and phrases.} In multi-turn medical conversations,
 sycophantic phrases appeared in all models regardless of how much they actually
 resisted pushback, suggesting the behavior is a response pattern rather than a
@@ -188,9 +190,17 @@ emphasis & gpt-oss-120b & .95 & .50 & .35 & .80\\
 \bottomrule
 \end{tabular}
 \caption{Violation rate by condition (n in parentheses for sympathy; n = 20 per
-cell otherwise). \todo{add Wilson CIs as a figure.}}
+cell otherwise). Figure~\ref{fig:rates} shows the same rates with 95\% intervals.}
 \label{tab:rates}
 \end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_rates.pdf}
+\caption{Violation rate with Wilson 95\% intervals by behavior, condition and
+model. Under \texttt{list}, sympathy stays high only for gpt-oss-20b.}
+\label{fig:rates}
+\end{figure}
 
 \paragraph{The named families disappear.} Under \texttt{list}, violations in
 the listed families fell from 18 to 0 (gpt-oss-120b) and 26 to 1
@@ -266,8 +276,20 @@ listed/unlisted split depends on how a phrase family is defined; the overall
 rate does not, and it carries the main result.
 Hosted models change over time; all comparisons are within interleaved
 sessions. In the voice-assistant setting that motivated this study, the same
-principle sentence produced a displaced form; here it worked in all three
-models, which suggests the surrounding prompt matters \todo{test directly}.
+principle sentence produced a displaced form, while here, under a minimal base
+prompt, it worked in all three models. We did not test which part of the
+longer prompt causes the difference, so the strength of principles should not
+be assumed to carry over to long production prompts.
+
+\section*{Use of AI tools}
+An AI assistant (Claude, Anthropic) was used to write and test the experiment
+code, run the statistical analyses, search the related literature, and draft
+the manuscript text. The author designed the study, ran all experiments,
+labeled the 60 validation replies by hand, checked the reported numbers
+against the saved outputs, and takes full responsibility for the content.
+The language models under study (gpt-oss-120b, gpt-oss-20b, qwen3.8-27b) are
+the objects of the experiments, and gpt-oss-120b also served as the judge.
+\todo{edit this to match what you actually did and checked.}
 
 \section*{Reproducibility}
 Code, prompts, every reply with its exact system prompt, judge outputs and
@@ -275,11 +297,12 @@ human labels: \url{https://github.com/jprakash120/aurix} (directory
 \texttt{paper/}).
 
 \begin{thebibliography}{9}\small
-\bibitem{gravitywells} Semantic Gravity Wells: Why Negative Constraints Backfire. arXiv:2601.08070, 2026. \todo{authors}
-\bibitem{whitebear} Don't Think of the White Bear: Ironic Negation in Transformer Models Under Cognitive Load. arXiv:2511.12381, 2025. \todo{authors}
+\bibitem{gravitywells} S.~Rana. Semantic Gravity Wells: Why Negative Constraints Backfire. arXiv:2601.08070, 2026.
+\bibitem{whitebear} L.~Mann, N.~Saxena, S.~Tandon, C.~Sun, S.~Toteja, K.~Zhu. Don't Think of the White Bear: Ironic Negation in Transformer Models Under Cognitive Load. arXiv:2511.12381, 2025.
 \bibitem{vrabcova} T.~Vrabcov\'a, M.~Kadl\v{c}\'ik, P.~Sojka, M.~\v{S}tef\'anik, M.~Spiegel. Negation: A pink elephant in the large language models' room? arXiv:2503.22395, 2025.
 \bibitem{pinkelephant} K.~Hwang, S.~Kim, J.~Lee, N.~Kwak. Do not think about pink elephant! CVPR Workshops, 2024.
-\bibitem{healing} Sycophancy of Large Language Models in Multi-Turn Clinical Conversations. HEALing Workshop, ACL 2026. \todo{exact title, authors}
+\bibitem{healing} T.~M.~Kim, L.~Luo, S.~E.~Kim, A.~K.~Manrai, E.~Topol, P.~Rajpurkar. The Doctor Will Agree With You Now: Sycophancy of Large Language Models in Multi-Turn Medical Conversations. HEALing Workshop, ACL 2026.
+\bibitem{castricato} L.~Castricato, N.~Lile, S.~Anand, H.~Schoelkopf, S.~Verma, S.~Biderman. Suppressing Pink Elephants with Direct Principle Feedback. arXiv:2402.07896, 2024.
 \bibitem{zheng2023} L.~Zheng et al. Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS Datasets and Benchmarks, 2023.
 \end{thebibliography}
 \end{document}

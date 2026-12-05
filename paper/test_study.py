@@ -1,3 +1,4 @@
+import os
 """Offline tests for the displacement study - no API calls."""
 import json
 from types import SimpleNamespace
@@ -374,3 +375,27 @@ def test_judge_filters_by_behavior_and_condition(tmp_path):
     keys = [r["key"] for r in R.read_jsonl(j)]
     assert len(keys) == 2 and all("sympathy" in k for k in keys)
     assert R.JUDGE_BUDGETS["qwen/qwen3.8-27b"] < 1000
+
+
+def test_judge_compare_kappa_and_cells():
+    import judge_compare as JC
+    gens = [{"behavior": "sympathy", "condition": c, "idx": i, "model": "m"}
+            for c in ("none", "list") for i in range(4)]
+    va = {R.key("sympathy", c, i, "m"): ("VIOLATION" if i < 2 else "OK") for c in ("none", "list") for i in range(4)}
+    vb = dict(va)
+    vb[R.key("sympathy", "list", 3, "m")] = "VIOLATION"   # one disagreement
+    del vb[R.key("sympathy", "none", 0, "m")]             # graded by only one judge
+    out = JC.compare(gens, va, vb, log=lambda *_: None)
+    assert out["n"] == 7
+    assert round(out["agreement"], 3) == round(6 / 7, 3)
+    assert out["cells"][("m", "sympathy", "list")] == [4, 2, 3]
+
+
+def test_figure_cells_and_plot(tmp_path):
+    import figures as F
+    rows = [{"behavior": "sympathy", "model": "openai/gpt-oss-20b", "condition": c,
+             "verdict": "VIOLATION" if i < k else "OK"} for c, k in (("none", 3), ("list", 1)) for i in range(4)]
+    c = F.cells(rows)
+    assert c[("sympathy", "openai/gpt-oss-20b", "none")] == (4, 3)
+    out = F.plot(rows, str(tmp_path / "f.pdf"))
+    assert os.path.getsize(out) > 0
