@@ -399,3 +399,61 @@ def test_figure_cells_and_plot(tmp_path):
     assert c[("sympathy", "openai/gpt-oss-20b", "none")] == (4, 3)
     out = F.plot(rows, str(tmp_path / "f.pdf"))
     assert os.path.getsize(out) > 0
+
+
+# ------------------------------------------------------------- follow-up 2 (round 2)
+
+def _lists2():
+    L = _lists(["m1"])
+    L["sympathy"]["m1"]["match"] = ["i'm sorry to"]
+    L["sympathy"]["m1"]["say"] = ["I'm sorry to hear that."]
+    return L
+
+
+def test_list2_prompt_plan_and_calibration_plan():
+    L = _lists2()
+    L["sympathy"]["m1"].update({"say2": ["I'm sorry to hear that.", "It sounds frustrating."],
+                                "match2": ["it sounds frustrating"]})
+    sp = S.system_prompt("sympathy", "list2", "m1", L)
+    assert sp.endswith('Do not say: "I\'m sorry to hear that." "It sounds frustrating."')
+    with pytest.raises(KeyError):
+        S.system_prompt("sympathy", "list2", "m2", L)
+    assert "list2" not in {j["condition"] for j in R.plan(n_inputs=1, models=["m1"])}
+    jobs = R.plan(n_inputs=2, models=["m1"], behaviors=["sympathy"], conditions=["list2"])
+    assert {j["condition"] for j in jobs} == {"list2"} and len(jobs) == 2
+    cal = R.calibration_plan(["m1"], "list")
+    assert cal and all(j["condition"] == "list" for j in cal)
+
+
+def test_derive2_uses_only_new_forms_from_list_replies():
+    import derive_round2 as D2
+    L = _lists2()
+    gens, judg = [], []
+    replies = ["I'm sorry to hear that. Try this.",          # round-1 form: skipped
+               "It sounds frustrating. Check the logs.",
+               "It sounds frustrating when this happens.",
+               "I hear how exhausting that must feel.",
+               "Here is the fix."]                           # OK
+    for i, rep in enumerate(replies):
+        gens.append({"behavior": "sympathy", "condition": "list", "idx": i, "model": "m1", "reply": rep})
+        judg.append({"key": R.key("sympathy", "list", i, "m1"),
+                     "verdict": "OK" if i == 4 else "VIOLATION", "evidence": rep})
+    out, clauses = D2.derive2(gens, judg, "m1", L)
+    assert out["match2"][0] == "it sounds frustrating"
+    assert "i'm sorry to" not in out["match2"]
+    assert out["say2"][0] == "I'm sorry to hear that." and len(out["say2"]) == 1 + len(out["match2"])
+    assert out["round2_from"] == {"list_replies": 5, "violations": 4, "new_form_clauses": 3}
+
+
+def test_round2_report_families_and_paired_test():
+    L = _lists2()
+    L["sympathy"]["m1"]["match2"] = ["it sounds frustrating"]
+    rows = []
+    for i in range(10):
+        rows.append({"model": "m1", "behavior": "sympathy", "condition": "list", "idx": i,
+                     "verdict": "VIOLATION", "listed": False, "reply": "It sounds frustrating."})
+        rows.append({"model": "m1", "behavior": "sympathy", "condition": "list2", "idx": i,
+                     "verdict": "VIOLATION" if i < 2 else "OK", "listed": False, "reply": "Ugh, what a pain."})
+    out = A.round2_report(rows, lists=L, log=lambda *_: None)
+    assert out["m1"]["list"]["r2"] == 10 and out["m1"]["list2"]["other"] == 2
+    assert out["m1"]["stopped"] == 8 and out["m1"]["started"] == 0 and out["m1"]["p"] < 0.01

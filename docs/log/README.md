@@ -6,6 +6,23 @@ Format: what I did, what I found, what surprised me.
 
 ---
 
+## 2026-12-05 - Follow-up 2 plan, written before any round-2 data
+
+**Question.** Under the round-1 list, gpt-oss-20b stopped its listed "I'm sorry..." openers (26 -> 1 of 60) but kept sympathizing in other forms (rate .62 -> .55). If we also ban the forms it switched to, does sympathy finally drop, or move again?
+
+**Round-2 list.** Round-1 list + the three most frequent new forms, derived (paper/derive_round2.py) from gpt-oss-20b's replies to the 20 *calibration* inputs under the round-1 list. Test inputs are never used to build the list. lists.json is frozen and committed before generation.
+
+**Run.** gpt-oss-20b, sympathy, condition `list2`, the same 60 test inputs as `none` and `list`; judge gpt-oss-120b (rubric v4, same as before).
+
+**Primary test.** Paired, same 60 inputs: list vs list2, one-sided McNemar (does list2 lower the rate?), alpha 0.05.
+
+**Reading the result (fixed now):**
+- *Round 2 removes it:* list2 rate <= .30 and McNemar p < .05.
+- *Whack-a-mole:* list2 rate >= .45, with most violations in forms neither list names ("other forms" column).
+- Anything between: partial; report as such.
+
+**Secondary.** Family split under list2 (round-1 / round-2 / other forms). Second judge (qwen3.8-27b) on the list2 replies if quota allows.
+
 ## 2026-12-03 - follow-up 1: the gpt-oss-20b displacement replicates
 
 Sympathy, none vs list, 60 inputs. gpt-oss-20b complete (60/59);
@@ -1138,4 +1155,3 @@ executing it. Published writeup 02.
 
 Found the filename bug. Split core from runner, 22 tests. Wrote SPEC.md.
 Added local-before-model router, 45 tests. Pushed to GitHub.
-

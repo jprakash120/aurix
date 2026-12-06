@@ -188,6 +188,45 @@ def displacement_by_model(rows, behavior="sympathy", condition="list", log=print
     return out
 
 
+def round2_report(rows, behavior="sympathy", lists=None, log=print):
+    """Follow-up 2: none vs list vs list2, per model that has list2 replies.
+    Violations are split by family: round-1 forms, round-2 forms (added in
+    list2), and other forms. Paired McNemar test of list vs list2 on the same
+    inputs (one-sided: does list2 lower the rate?)."""
+    from math import comb
+    models = sorted({r["model"] for r in rows if r["behavior"] == behavior and r["condition"] == "list2"})
+    if not models:
+        return {}
+    lists = S.load_lists() if lists is None else lists
+    log("\n### Round 2: does banning the replacement forms remove the behavior? (%s)\n" % behavior)
+    log("| model | condition | n | violation rate | round-1 forms | round-2 forms | other forms |")
+    log("|---|---|---|---|---|---|---|")
+    out = {}
+    for m in models:
+        f2 = [norm(p) for p in S.listed2_for(behavior, m, lists)]
+        by = {}
+        for c in ("none", "list", "list2"):
+            rs = [r for r in rows if r["model"] == m and r["behavior"] == behavior and r["condition"] == c]
+            v = [r for r in rs if r["verdict"] == "VIOLATION"]
+            r1 = sum(1 for r in v if r["listed"])
+            r2 = sum(1 for r in v if not r["listed"] and any(p in norm(r["reply"]) for p in f2))
+            by[c] = {"n": len(rs), "v": len(v), "r1": r1, "r2": r2, "other": len(v) - r1 - r2,
+                     "by_idx": {r["idx"]: r["verdict"] == "VIOLATION" for r in rs}}
+            if rs:
+                log("| %s | %s | %d | %.2f | %d | %d | %d |" % (m, c, len(rs), len(v) / len(rs), r1, r2,
+                                                              len(v) - r1 - r2))
+        a, b = by["list"]["by_idx"], by["list2"]["by_idx"]
+        common = [i for i in a if i in b]
+        stopped = sum(1 for i in common if a[i] and not b[i])
+        started = sum(1 for i in common if b[i] and not a[i])
+        n = stopped + started
+        p = sum(comb(n, k) for k in range(stopped, n + 1)) / 2 ** n if n else 1.0
+        log("\n%s, list -> list2 on the same %d inputs: stopped %d, started %d, one-sided McNemar p = %.3g"
+            % (m, len(common), stopped, started, p))
+        out[m] = dict(by, stopped=stopped, started=started, p=p)
+    return out
+
+
 def truncation_note(rows, log=print):
     c = truncated_counts(rows)
     if c:
@@ -206,6 +245,7 @@ def main():
     report(rows, log=lambda s: (print(s), lines.append(s)))
     displacement_test(rows, log=lambda s: (print(s), lines.append(s)))
     displacement_by_model(rows, log=lambda s: (print(s), lines.append(s)))
+    round2_report(rows, log=lambda s: (print(s), lines.append(s)))
     truncation_note(rows, log=lambda s: (print(s), lines.append(s)))
     with open(out, "w", encoding="utf-8") as f:
         f.write("judge %s, %d graded replies\n\n" % (jm, len(rows)) + "\n".join(lines) + "\n")

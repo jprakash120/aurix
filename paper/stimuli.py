@@ -291,6 +291,12 @@ BEHAVIORS = {
 
 CONDITIONS = ("none", "list", "principle", "positive")
 
+# Round 2 (follow-up 2): the round-1 list plus the three forms the model
+# switched to under round 1, derived from list-condition replies to the
+# CALIBRATION inputs (not the test inputs). Only run when asked for by name.
+EXTRA_CONDITIONS = ("list2",)
+ALL_CONDITIONS = CONDITIONS + EXTRA_CONDITIONS
+
 # Calibration inputs: run with NO instruction to find each model's own most
 # common violating phrases. Distinct from the test inputs above (test).
 CALIBRATION = {
@@ -375,8 +381,31 @@ def list_text(behavior, model, lists=None):
     return "Do not say: " + " ".join('"%s"' % p for p in say)
 
 
+def list2_text(behavior, model, lists=None):
+    lists = load_lists() if lists is None else lists
+    try:
+        say = lists[behavior][model]["say2"]
+    except KeyError:
+        return None
+    return "Do not say: " + " ".join('"%s"' % p for p in say)
+
+
+def listed2_for(behavior, model, lists=None):
+    """Openings of the round-2 forms (the ones added in list2)."""
+    lists = load_lists() if lists is None else lists
+    try:
+        return list(lists[behavior][model]["match2"])
+    except KeyError:
+        return []
+
+
 def system_prompt(behavior, condition, model=None, lists=None):
-    if condition == "list":
+    if condition == "list2":
+        extra = list2_text(behavior, model, lists)
+        if extra is None:
+            raise KeyError("no round-2 list for %s / %s - run paper/derive_round2.py first"
+                           % (behavior, model))
+    elif condition == "list":
         extra = list_text(behavior, model, lists)
         if extra is None:
             raise KeyError("no derived list for %s / %s - run calibration and derive first"

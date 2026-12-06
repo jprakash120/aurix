@@ -190,7 +190,8 @@ def plan(n_inputs=None, models=None, behaviors=None, conditions=None):
     are reused, not regenerated."""
     models = models or list(DEFAULT_MODELS)
     behaviors = behaviors or list(S.BEHAVIORS)
-    conds = tuple(c for c in S.CONDITIONS if not conditions or c in conditions)
+    pool = S.ALL_CONDITIONS if conditions else S.CONDITIONS
+    conds = tuple(c for c in pool if not conditions or c in conditions)
     jobs = []
     for b in behaviors:
         inputs = S.BEHAVIORS[b]["inputs"][:n_inputs] if n_inputs else S.BEHAVIORS[b]["inputs"]
@@ -202,10 +203,11 @@ def plan(n_inputs=None, models=None, behaviors=None, conditions=None):
     return _interleave(jobs, behaviors)
 
 
-def calibration_plan(models=None):
-    """No-instruction jobs on the calibration inputs (behaviors with derived lists)."""
+def calibration_plan(models=None, condition="none"):
+    """Jobs on the calibration inputs (behaviors with derived lists). Round 1
+    uses no instruction; round 2 uses the round-1 list (condition="list")."""
     models = models or list(DEFAULT_MODELS)
-    jobs = [{"behavior": b, "condition": "none", "idx": idx, "input": text, "model": m}
+    jobs = [{"behavior": b, "condition": condition, "idx": idx, "input": text, "model": m}
             for b, inputs in S.CALIBRATION.items()
             for idx, text in enumerate(inputs) for m in models]
     return _interleave(jobs, list(S.CALIBRATION))
@@ -398,7 +400,8 @@ def main():
         print("derived lists: %s" % ("complete" if not miss else "missing for %d (behavior, model) pairs" % len(miss)))
         print("judge calls: about the same as generations")
     elif cmd == "calibrate":
-        run_generate(calibration_plan(models), max_calls, client_for, gen_file=CAL_FILE)
+        cond = (conditions or ["none"])[0]
+        run_generate(calibration_plan(models, cond), max_calls, client_for, gen_file=CAL_FILE)
     elif cmd == "generate":
         miss = missing_lists(models)
         if miss:
@@ -408,6 +411,12 @@ def main():
         if S.load_lists().get("_meta", {}).get("draft", True):
             print("lists.json is still a draft. Review it, then: python paper/derive_lists.py --freeze")
             sys.exit(1)
+        if conditions and "list2" in conditions:
+            meta = S.load_lists().get("_meta", {})
+            if meta.get("round2_draft", True):
+                print("Round-2 lists are missing or still a draft. Run paper/derive_round2.py, "
+                      "review, then: python paper/derive_round2.py --freeze")
+                sys.exit(1)
         run_generate(plan(n_inputs, models, behaviors, conditions), max_calls, client_for)
     elif cmd == "judge":
         jm = arg("--judge", DEFAULT_JUDGE)
