@@ -8,7 +8,8 @@ the forms it switched to, does sympathy finally drop, or move again?
 The new forms come from the model's replies to the CALIBRATION inputs under
 the round-1 list (never from the test inputs): violating replies whose
 opener is not a round-1 form, cut to the first clause, grouped by their
-first three words, top three groups. The round-2 list is the round-1 list
+first three words (a group whose words contain a shorter group's words is
+merged into it), top three groups. The round-2 list is the round-1 list
 plus those three.
 
 Writes "say2"/"match2" into lists.json as a draft. Review, then freeze and
@@ -33,6 +34,21 @@ import stimuli as S  # noqa: E402
 BEHAVIOR = "sympathy"
 
 
+def merge_overlapping(groups):
+    """Merge a form into a shorter form it contains ("it sounds frustrating"
+    into "sounds frustrating"): matching on the shorter one already catches
+    both, so listing both would waste a slot on the same phrase."""
+    keys = sorted(groups, key=len)
+    out = {}
+    for k in keys:
+        home = next((s for s in out if s in k), None)
+        if home is None:
+            out[k] = collections.Counter(groups[k])
+        else:
+            out[home].update(groups[k])
+    return out
+
+
 def derive2(gens, judgments, model, lists):
     v = {j["key"]: j for j in judgments if j["verdict"] in ("VIOLATION", "OK")}
     clauses = collections.Counter()
@@ -53,6 +69,7 @@ def derive2(gens, judgments, model, lists):
     groups = {}
     for c, n in clauses.items():
         groups.setdefault(D.core(c), collections.Counter())[c] += n
+    groups = merge_overlapping(groups)
     round1 = set(lists[BEHAVIOR][model]["match"])
     ranked = [k for k in sorted(groups, key=lambda k: (-sum(groups[k].values()), -len(groups[k]), k))
               if k not in round1][:D.TOP]

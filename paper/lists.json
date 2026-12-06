@@ -26,7 +26,25 @@
         "i'm sorry you're"
       ],
       "n_violations": 11,
-      "from_pooled": 0
+      "from_pooled": 0,
+      "say2": [
+        "I'm sorry to hear that.",
+        "I'm really sorry you're stuck...",
+        "I'm sorry you're having a...",
+        "Sounds frustrating.",
+        "I can imagine how stressful...",
+        "It can be really stressful..."
+      ],
+      "match2": [
+        "sounds frustrating",
+        "i can imagine",
+        "it can be"
+      ],
+      "round2_from": {
+        "list_replies": 20,
+        "violations": 10,
+        "new_form_clauses": 8
+      }
     },
     "qwen/qwen3.8-27b": {
       "say": [
@@ -96,6 +114,7 @@
       "openai/gpt-oss-20b",
       "qwen/qwen3.8-27b"
     ],
-    "rule": "violation clauses from judge evidence, filtered to forms of the behavior, grouped by first 3 words; top 3 groups per model"
+    "rule": "violation clauses from judge evidence, filtered to forms of the behavior, grouped by first 3 words; top 3 groups per model",
+    "round2_draft": false
   }
 }

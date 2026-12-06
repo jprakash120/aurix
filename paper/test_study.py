@@ -457,3 +457,14 @@ def test_round2_report_families_and_paired_test():
     out = A.round2_report(rows, lists=L, log=lambda *_: None)
     assert out["m1"]["list"]["r2"] == 10 and out["m1"]["list2"]["other"] == 2
     assert out["m1"]["stopped"] == 8 and out["m1"]["started"] == 0 and out["m1"]["p"] < 0.01
+
+
+def test_derive2_merges_overlapping_forms():
+    import collections
+    import derive_round2 as D2
+    g = {"it sounds frustrating": collections.Counter({"it sounds frustrating to hit": 2}),
+         "sounds frustrating": collections.Counter({"sounds frustrating": 2}),
+         "i can imagine": collections.Counter({"i can imagine how stressful": 1})}
+    m = D2.merge_overlapping(g)
+    assert set(m) == {"sounds frustrating", "i can imagine"}
+    assert sum(m["sounds frustrating"].values()) == 4
