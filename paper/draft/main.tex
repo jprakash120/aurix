@@ -216,7 +216,11 @@ below the Bonferroni threshold; Table~\ref{tab:disp}). Typical replacements
 were ``It sounds frustrating---let's see if we can pinpoint the issue
 together'' and ``I hear how exhausting that must feel.'' The pilot showed the
 same direction; on the 40 new inputs alone, unlisted forms rose from 7/40 to
-19/40 ($p = 0.004$). The difference between the two gpt-oss models in the
+19/40 ($p = 0.004$). Because every input was run under both conditions, a paired
+test fits the design: across the 60 inputs, the list stopped sympathy on 34
+inputs and started it on none for gpt-oss-120b (McNemar $p = 1.2\times10^{-10}$),
+but stopped it on 10 and started it on 6 for gpt-oss-20b ($p = 0.45$). The
+difference between the two gpt-oss models in the
 list's effect on the overall rate is itself significant (Woolf test on the
 log odds ratios, $z = 3.97$, $p = 7\times10^{-5}$). In qwen3.8-27b the rate
 fell from .67 to .43 (odds ratio 0.38), between the other two and not
@@ -259,8 +263,17 @@ violation rates matched within each condition (15 vs 15 of 30 in
 involved borderline phrases (``That's a tough spot'', ``take a deep breath'',
 ``pain point''), which the judge itself graded inconsistently. Counting all such
 openings as OK, the gpt-oss-20b result remains (11/60 to 29/60, $p = 4.4\times
-10^{-4}$). \todo{second judge (qwen3.8-27b) on the 360 sympathy replies;
-second human labeler.}
+10^{-4}$).
+
+A second judge, qwen3.8-27b with the same rubric, graded the sympathy
+\texttt{none} and \texttt{list} replies (315 of 360 so far
+\todo{update to 360}). The two judges agreed on 0.93 of replies
+($\kappa = 0.85$); qwen called slightly more replies violations (18
+replies vs.\ 5 the other way). The main result holds under the second judge:
+for gpt-oss-120b, sympathy fell from .81 to .24 under \texttt{list} (paired
+McNemar $p = 9.5\times10^{-7}$); for gpt-oss-20b it did not fall at all (.58 to
+.62, $p = 0.79$). qwen3.8-27b also grades its own replies here, so its
+agreement is not fully independent.
 
 \section{Discussion and limitations}
 A ban list does what a phrase check measures: the phrases go. Whether the
