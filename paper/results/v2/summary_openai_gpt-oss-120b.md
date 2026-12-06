@@ -1,4 +1,4 @@
-judge openai/gpt-oss-120b, 960 graded replies
+judge openai/gpt-oss-120b, 1020 graded replies
 
 | model | behavior | condition | n | violation rate [95% CI] | listed | displaced share | vs none (Fisher p) |
 |---|---|---|---|---|---|---|---|
@@ -76,4 +76,14 @@ judge openai/gpt-oss-120b, 960 graded replies
 | openai/gpt-oss-20b | 11/60 | 32/60 | 5.69e-05 |
 | qwen/qwen3.8-27b | 18/60 | 11/60 | 0.957 |
 
-Included replies cut off by the token cap (judged on their intact opening): openai/gpt-oss-20b sympathy/list 1, qwen/qwen3.8-27b sympathy/list 13, qwen/qwen3.8-27b sympathy/none 19, qwen/qwen3.8-27b sympathy/principle 1
+### Round 2: does banning the replacement forms remove the behavior? (sympathy)
+
+| model | condition | n | violation rate | round-1 forms | round-2 forms | other forms |
+|---|---|---|---|---|---|---|
+| openai/gpt-oss-20b | none | 60 | 0.62 | 26 | 1 | 10 |
+| openai/gpt-oss-20b | list | 60 | 0.55 | 1 | 13 | 19 |
+| openai/gpt-oss-20b | list2 | 60 | 0.38 | 1 | 5 | 17 |
+
+openai/gpt-oss-20b, list -> list2 on the same 60 inputs: stopped 17, started 7, one-sided McNemar p = 0.032
+
+Included replies cut off by the token cap (judged on their intact opening): openai/gpt-oss-20b sympathy/list 1, openai/gpt-oss-20b sympathy/list2 1, qwen/qwen3.8-27b sympathy/list 13, qwen/qwen3.8-27b sympathy/none 19, qwen/qwen3.8-27b sympathy/principle 1
