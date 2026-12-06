@@ -64,7 +64,8 @@ models the named phrase family vanished while the behavior continued at nearly
 the baseline rate in other forms, replicated on new inputs; in another the same
 kind of list removed the behavior.
 (3) A comparison of instruction styles: for sympathy, a one-sentence principle
-outperformed a list in every model.
+outperformed a list in every model, and a second round of phrase banning,
+planned before the data, closed only part of the gap (.55 to .38 vs.\ .00).
 (4) Two measurement lessons: pooling across models hides displacement, and
 excluding replies cut off by a token limit inflated one model's baseline by 11
 points.
@@ -246,6 +247,36 @@ not interpretable for qwen3.8-27b (generic family frame; see Method).}
 
 \paragraph{Pooling hides it.} Across the three models, unlisted forms went from
 57 to 55 of 180. A pooled analysis would conclude that lists do not displace.
+
+\paragraph{Banning the replacements helps only partly.} If the replacement
+forms are banned too, does sympathy stop? We derived gpt-oss-20b's three most
+frequent replacement forms from its round-1-list replies to the calibration
+inputs (``Sounds frustrating'', ``I can imagine how stressful\ldots'', ``It
+can be really stressful\ldots''), added them to its list, froze the list, and
+recorded the plan and reading rules in the project log before generating
+any test replies (Table~\ref{tab:round2}). Sympathy fell from .55 to .38
+(paired McNemar, one-sided $p = 0.032$; 17 inputs stopped, 7 started). The
+newly banned forms mostly went (13 to 5), but the long tail of other forms
+did not shrink (19 to 17), and the rate stayed between the two outcomes fixed
+in advance (removal: $\le .30$; whack-a-mole: $\ge .45$). By comparison, the
+one-sentence principle gave .00 for the same model. Each round of phrase
+banning removes the forms it names; the behavior has more forms than a list.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+condition & rate & round-1 forms & round-2 forms & other forms & n\\
+\midrule
+\texttt{none} & .62 & 26 & 1 & 10 & 60\\
+\texttt{list} (round 1) & .55 & 1 & 13 & 19 & 60\\
+\texttt{list2} (round 1 + 2) & .38 & 1 & 5 & 17 & 60\\
+\texttt{principle} & .00 & 0 & 0 & 0 & 20\\
+\bottomrule
+\end{tabular}
+\caption{gpt-oss-20b, sympathy: violations by phrase family as the list grows.}
+\label{tab:round2}
+\end{table}
 
 \paragraph{Principles beat lists for sympathy.} The one-sentence principle cut
 sympathy to .00--.05 in all models, against .20--.55 for the list. For apology,
