@@ -1,0 +1,55 @@
+\begin{thebibliography}{7}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Castricato et~al.(2024)Castricato, Lile, Anand, Schoelkopf, Verma, and
+  Biderman]{castricato2024pink}
+Louis Castricato, Nathan Lile, Suraj Anand, Hailey Schoelkopf, Siddharth Verma,
+  and Stella Biderman.
+\newblock Suppressing pink elephants with direct principle feedback.
+\newblock \emph{arXiv preprint arXiv:2402.07896}, 2024.
+
+\bibitem[Hwang et~al.(2024)Hwang, Kim, Lee, and Kwak]{hwang2024pinkelephant}
+Kyomin Hwang, Suyoung Kim, JunHoo Lee, and Nojun Kwak.
+\newblock Do not think about pink elephant!
+\newblock In \emph{CVPR Workshops}, 2024.
+
+\bibitem[Kim et~al.(2026)Kim, Luo, Kim, Manrai, Topol, and
+  Rajpurkar]{kim2026doctor}
+T.~M. Kim, L.~Luo, S.~E. Kim, A.~K. Manrai, E.~Topol, and P.~Rajpurkar.
+\newblock The doctor will agree with you now: Sycophancy of large language
+  models in multi-turn medical conversations.
+\newblock In \emph{Proceedings of the HEALing Workshop at ACL}, 2026.
+
+\bibitem[Mann et~al.(2025)Mann, Saxena, Tandon, Sun, Toteja, and
+  Zhu]{mann2025whitebear}
+L.~Mann, N.~Saxena, S.~Tandon, C.~Sun, S.~Toteja, and K.~Zhu.
+\newblock Don't think of the white bear: Ironic negation in transformer models
+  under cognitive load.
+\newblock \emph{arXiv preprint arXiv:2511.12381}, 2025.
+
+\bibitem[Rana(2026)]{rana2026gravity}
+S.~Rana.
+\newblock Semantic gravity wells: Why negative constraints backfire.
+\newblock \emph{arXiv preprint arXiv:2601.08070}, 2026.
+
+\bibitem[Vrabcov{\'a} et~al.(2025)Vrabcov{\'a}, Kadl{\v{c}}{\'i}k, Sojka,
+  {\v{S}}tef{\'a}nik, and Spiegel]{vrabcova2025negation}
+Tereza Vrabcov{\'a}, Marek Kadl{\v{c}}{\'i}k, Petr Sojka, Michal
+  {\v{S}}tef{\'a}nik, and Michal Spiegel.
+\newblock Negation: A pink elephant in the large language models' room?
+\newblock \emph{arXiv preprint arXiv:2503.22395}, 2025.
+
+\bibitem[Zheng et~al.(2023)Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li,
+  Li, Xing, Zhang, Gonzalez, and Stoica]{zheng2023judging}
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao
+  Zhuang, Zi~Lin, Zhuohan Li, Dacheng Li, Eric~P. Xing, Hao Zhang, Joseph~E.
+  Gonzalez, and Ion Stoica.
+\newblock Judging {LLM}-as-a-judge with {MT}-bench and chatbot arena.
+\newblock In \emph{Advances in Neural Information Processing Systems, Datasets
+  and Benchmarks Track}, 2023.
+
+\end{thebibliography}

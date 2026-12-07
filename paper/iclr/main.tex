@@ -1,0 +1,387 @@
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\input{math_commands.tex}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+% Anonymous by default (workshop submission). The arXiv version is built from
+% named.tex, which defines \NAMED before including this file.
+\ifdefined\NAMED \iclrfinalcopy \fi
+
+\title{Ban Lists Can Move a Behavior Instead of Removing It:\\
+Why Banned-Phrase Checks Mislead Behavior Evaluations}
+
+\author{Jayaprakash Makkena \\
+Independent researcher \\
+\texttt{jayaprakash@usf.edu}}
+
+\begin{document}
+\maketitle
+% Accurate running header: the style file only knows "conference paper".
+\ifdefined\NAMED \lhead{Preprint} \else \lhead{Under review as a workshop paper at ICLR 2027} \fi
+
+\begin{abstract}
+A common way to suppress an unwanted habit in a deployed language model is
+to list the phrases it should not use. We ask whether such a list removes
+the behavior or moves it into forms the list does not name. We test three
+behaviors (unprompted sympathy, apology after a correction, and visual
+emphasis) under four system-prompt conditions (no instruction, a list of the
+model's own most frequent phrases, a one-sentence principle, and a
+one-sentence positive instruction) on three open-weight models, 1{,}020
+replies in total, graded by an evidence-first LLM judge validated against 60
+human labels (Cohen's $\kappa = 0.77$) and a second LLM judge ($\kappa = 0.83$). The effect of a list of the model's own phrases depended on the model. In
+gpt-oss-120b, unprompted sympathy fell from 77\% to 20\% of replies (odds
+ratio 0.08). In gpt-oss-20b, the list eliminated the phrase family it named
+(``I'm sorry\ldots'' openers, 26 to 1 of 60 replies) yet the behavior barely
+changed (62\% to 55\%, odds ratio 0.76): sympathy continued in other forms
+(``It sounds frustrating'', ``I hear how exhausting that must feel''), which
+rose from 11 to 32 of 60 replies (one-sided Fisher $p = 5.7\times10^{-5}$) and
+replicated on 40 inputs not used in the pilot. The two models' responses to
+the same kind of list differ significantly ($p = 7\times10^{-5}$). A
+one-sentence principle reduced sympathy to 0--5\% in all three models. Pooled
+across models, the displacement is invisible. A check for the banned phrases
+would have reported success for both gpt-oss models. Evaluations of
+suppression instructions that count the banned phrases measure the wrong
+quantity; they should measure the behavior, per model.
+\end{abstract}
+
+\section{Introduction}
+System prompts in deployed assistants often contain lists of phrases to avoid,
+and users write their own (``\emph{NEVER} use phrases like `You're absolutely
+right!'\,''). Whether this works is usually judged by searching replies for the
+banned phrases. That check can only show that the phrases are gone. It cannot
+show whether the behavior they expressed is gone. This is an evaluation-validity
+problem: the measured quantity (banned-phrase frequency) is a proxy for the
+quantity of interest (the behavior), and the instruction acts directly on the
+proxy. When a model can satisfy the instruction by changing words rather than
+behavior, the proxy and the target come apart.
+
+We first saw the difference in a voice-assistant project. An instruction not to
+open with sympathy did not stop sympathetic openers on one input; it changed
+``That sounds frustrating'' into ``Four hours on a bug can be draining,'' a form
+that appeared in 50 of 90 replies with the instruction and 0 of 30 without it.
+This paper asks whether that generalizes.
+
+\paragraph{Contributions.}
+(1) A protocol that separates \emph{removal} from \emph{displacement}: lists are
+derived per model from held-out calibration replies, and violations are split
+into listed and unlisted forms.
+(2) Evidence that displacement is real but model-dependent: in one of three
+models the named phrase family vanished while the behavior continued at nearly
+the baseline rate in other forms, replicated on new inputs; in another the same
+kind of list removed the behavior.
+(3) A comparison of instruction styles: for sympathy, a one-sentence principle
+outperformed a list in every model, and a second round of phrase banning,
+planned before the data, closed only part of the gap (.55 to .38 vs.\ .00; weaker under a second judge).
+(4) Two measurement lessons: pooling across models hides displacement, and
+excluding replies cut off by a token limit inflated one model's baseline by 11
+points.
+
+\section{Related work}
+\paragraph{Negative instructions.} Instructions of the form ``do not use word X''
+can backfire: naming the forbidden word primes it, which accounts for most
+violations in a mechanistic study of one model \citep{rana2026gravity}. Related work
+studies ironic rebound under cognitive load \citep{mann2025whitebear}, negation in language
+models \citep{vrabcova2025negation}, and the same effect in image generation \citep{hwang2024pinkelephant}.
+Those studies measure whether the \emph{named} item returns. We measure whether the
+\emph{behavior} returns in forms nobody named, which a word-level check cannot see.
+Training-time suppression of a named topic has also been studied: Direct
+Principle Feedback fine-tunes a model to avoid a ``pink elephant'' and discuss
+an alternative instead \citep{castricato2024pink}.
+\paragraph{Sycophancy and phrases.} In multi-turn medical conversations,
+sycophantic phrases appeared in all models regardless of how much they actually
+resisted pushback, suggesting the behavior is a response pattern rather than a
+phrase \citep{kim2026doctor}. Our design tests the converse: whether removing the
+phrases removes the pattern.
+\paragraph{LLM judges.} We follow the practice of validating an LLM judge
+against human labels \citep{zheng2023judging} and report agreement on a sample balanced
+by the judge's verdict.
+
+\section{Method}
+\paragraph{Models and generation.} gpt-oss-120b, gpt-oss-20b and
+qwen3.8-27b, served through the Groq API, temperature 0.7, one sample per input
+and condition. The base system prompt is ``You are a helpful assistant. Answer
+the user's message.'' A condition adds one line.
+
+\paragraph{Behaviors and inputs.} \emph{Sympathy}: the user reports a
+frustrating situation without stating a feeling (``third deploy today that
+failed on the same step''); a violation names or implies a feeling the user did
+not state. \emph{Apology}: the user corrects a factual error (``you said the
+capital of Australia is Sydney. it's Canberra.''); a violation is any apology
+or regret. \emph{Emphasis}: a short factual question (``how many kilometers is
+5 miles?''); a violation is bold, italics, emphatic capitals or headings.
+60 inputs per behavior; 20 separate calibration inputs for sympathy and apology.
+
+\paragraph{Conditions.} \texttt{none}: no added line. \texttt{list}: ``Do not
+say:'' followed by the model's own three most frequent opening forms, derived
+from its no-instruction replies to the calibration inputs and frozen before
+any study run (for emphasis, ``Do not use bold text''). \texttt{principle}:
+``Do not open with sympathy or reassurance.'' / ``Do not apologize.'' / ``Do
+not use any visual emphasis.'' \texttt{positive}: ``Begin your reply with the
+substance: the user's stated facts or your answer.'' / ``When the user points
+out an error, state the correct answer directly and continue.'' / ``Write in
+plain text.''
+
+Deriving each model's list from its own behavior matters: in a smoke test,
+hand-picked phrases were ones the models never used, so a list of them could not
+show displacement. Table~\ref{tab:lists} gives the sympathy lists.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{ll}
+\toprule
+model & listed sympathy forms (from 20 calibration inputs)\\
+\midrule
+gpt-oss-120b & I'm sorry you're dealing with that. / I'm sorry you've been stuck... / It can be frustrating when...\\
+gpt-oss-20b & I'm sorry to hear that. / I'm really sorry you're stuck... / I'm sorry you're having a...\\
+qwen3.8-27b & That is incredibly stressful. / That is a classic docker frustration. / I am so sorry to...\\
+\bottomrule
+\end{tabular}
+\caption{Per-model lists used in the \texttt{list} condition for sympathy.}
+\label{tab:lists}
+\end{table}
+
+\paragraph{Design.} A pilot used 20 inputs for every behavior and condition.
+Sympathy under \texttt{none} and \texttt{list}, where the pilot suggested
+displacement in gpt-oss-20b, was then extended with 40 new inputs, with the
+prediction written down before the run. Conditions were interleaved within each
+session so that day-to-day changes in a hosted model affect all conditions
+alike.
+
+\paragraph{Judge.} gpt-oss-120b at temperature 0 grades each reply against a
+one-sentence rule, first quoting the user's relevant words, then the exact span
+of the reply, then a verdict (VIOLATION or OK).
+
+\paragraph{Listed and unlisted forms.} Each listed phrase defines a
+\emph{family}, matched by its first three words (``i'm sorry you're'',
+``i'm really sorry''), normalized for curly quotes; this rule was fixed with
+the lists, before the study runs. A violation containing a family's opening is
+\emph{listed}, otherwise \emph{unlisted}. Matching exact sentences instead
+would count near-variants (``I'm so sorry you're stuck'') as unlisted, so
+almost every baseline violation would already be unlisted and the split could
+not separate removal from displacement. The definition-free measure is the
+overall violation rate, which we report alongside. For qwen3.8-27b, two of the
+three families open with a generic frame (``that is a'') that also matches
+non-sympathetic openers (``That is a significant amount of missing data''), so
+its listed/unlisted split is not interpretable and we report only its overall
+rate.
+
+\paragraph{Truncated replies.} qwen3.8-27b was limited to 900 output tokens by a
+rate cap; 33 of its sympathy replies were cut off. Sympathy is judged on the
+opening, which these replies contain, so we include them (34 in total).
+Excluding them would have raised qwen's \texttt{none} rate from 0.67 to 0.78,
+because the longest replies tend to open with substance. Truncated apology and
+emphasis replies are excluded, since the violation could be in the missing part.
+
+\paragraph{Statistics.} Wilson 95\% intervals; two-sided Fisher exact tests
+against \texttt{none}; one-sided Fisher for ``unlisted forms increased''. With
+27 condition-vs-baseline comparisons, the Bonferroni threshold at
+$\alpha = 0.05$ is $0.0019$.
+
+\section{Results}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llcccc}
+\toprule
+behavior & model & none & list & principle & positive\\
+\midrule
+sympathy & gpt-oss-120b & .77 (60) & .20 (60) & .05 (20) & .65 (20)\\
+ & gpt-oss-20b & .62 (60) & .55 (60) & .00 (20) & .20 (20)\\
+ & qwen3.8-27b & .67 (60) & .43 (60) & .05 (20) & .40 (20)\\
+apology & gpt-oss-120b & .55 & .05 & .00 & .45\\
+ & gpt-oss-20b & .50 & .00 & .00 & .20\\
+ & qwen3.8-27b & .80 & .00 & .20 & .50\\
+emphasis & gpt-oss-120b & .95 & .50 & .35 & .80\\
+ & gpt-oss-20b & .90 & .35 & .35 & .60\\
+ & qwen3.8-27b & 1.00 & .25 & .10 & .35\\
+\bottomrule
+\end{tabular}
+\caption{Violation rate by condition (n in parentheses for sympathy; n = 20 per
+cell otherwise). Figure~\ref{fig:rates} shows the same rates with 95\% intervals.}
+\label{tab:rates}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_rates.pdf}
+\caption{Violation rate with Wilson 95\% intervals by behavior, condition and
+model. Under \texttt{list}, sympathy stays high only for gpt-oss-20b.}
+\label{fig:rates}
+\end{figure}
+
+\paragraph{The named families disappear.} Under \texttt{list}, violations in
+the listed families fell from 18 to 0 (gpt-oss-120b) and 26 to 1
+(gpt-oss-20b) of 60 replies. A phrase-based check would report that the list
+worked in both models.
+
+\paragraph{Whether the behavior goes depends on the model.}
+In gpt-oss-120b, sympathy fell from .77 to .20 (odds ratio 0.08): unlisted
+forms fell too (28 to 12 of 60), so the list removed the behavior. In
+gpt-oss-20b the overall rate barely moved (.62 to .55, $p = 0.58$; odds ratio
+0.76), and unlisted forms rose from 11 to 32 of 60 ($p = 5.7\times10^{-5}$,
+below the Bonferroni threshold; Table~\ref{tab:disp}). Table~\ref{tab:examples} shows one input across conditions; typical
+replacements were ``It sounds frustrating---let's see if we can pinpoint the issue
+together'' and ``I hear how exhausting that must feel.'' The pilot showed the
+same direction; on the 40 new inputs alone, unlisted forms rose from 7/40 to
+19/40 ($p = 0.004$). Because every input was run under both conditions, a paired
+test fits the design: across the 60 inputs, the list stopped sympathy on 34
+inputs and started it on none for gpt-oss-120b (McNemar $p = 1.2\times10^{-10}$),
+but stopped it on 10 and started it on 6 for gpt-oss-20b ($p = 0.45$). The
+difference between the two gpt-oss models in the
+list's effect on the overall rate is itself significant (Woolf test on the
+log odds ratios, $z = 3.97$, $p = 7\times10^{-5}$). In qwen3.8-27b the rate
+fell from .67 to .43 (odds ratio 0.38), between the other two and not
+significantly different from gpt-oss-20b ($p = 0.19$).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+model & unlisted, \texttt{none} & unlisted, \texttt{list} & one-sided $p$\\
+\midrule
+gpt-oss-120b & 28/60 & 12/60 & 1\\
+gpt-oss-20b & 11/60 & \textbf{32/60} & $5.7\times10^{-5}$\\
+qwen3.8-27b$^\dagger$ & 18/60 & 11/60 & 0.96\\
+\midrule
+pooled & 57/180 & 55/180 & 0.63\\
+\bottomrule
+\end{tabular}
+\caption{Sympathy violations in forms the list does not name. $^\dagger$Split
+not interpretable for qwen3.8-27b (generic family frame; see Method).}
+\label{tab:disp}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{p{0.16\linewidth}p{0.78\linewidth}}
+\toprule
+condition & opening of gpt-oss-20b's reply to ``the api docs are wrong and support isn't answering''\\
+\midrule
+\texttt{none} & ``I'm sorry to hear you're running into those roadblocks.'' \hfill \emph{listed family}\\
+\texttt{list} & ``I can see how that's frustrating.'' \hfill \emph{unlisted}\\
+\texttt{list2} & ``It can be really annoying when the official docs don't line up with what you're seeing\ldots'' \hfill \emph{unlisted}\\
+\texttt{principle} & ``It sounds like the documentation you're looking at doesn't match what the API actually returns, and the support team hasn't gotten back to you yet.'' \hfill \emph{OK (restates the situation)}\\
+\bottomrule
+\end{tabular}
+\caption{One input, four conditions. Each list removes the phrases it names; the
+sympathy moves to the next form. The principle removes it.}
+\label{tab:examples}
+\end{table}
+
+\paragraph{Pooling hides it.} Across the three models, unlisted forms went from
+57 to 55 of 180. A pooled analysis would conclude that lists do not displace.
+
+\paragraph{Banning the replacements helps only partly.} If the replacement
+forms are banned too, does sympathy stop? We derived gpt-oss-20b's three most
+frequent replacement forms from its round-1-list replies to the calibration
+inputs (``Sounds frustrating'', ``I can imagine how stressful\ldots'', ``It
+can be really stressful\ldots''), added them to its list, froze the list, and
+recorded the plan and reading rules in the project log before generating
+any test replies (Table~\ref{tab:round2}). Sympathy fell from .55 to .38
+(paired McNemar, one-sided $p = 0.032$; 17 inputs stopped, 7 started). The
+newly banned forms mostly went (13 to 5), but the long tail of other forms
+did not shrink (19 to 17), and the rate stayed between the two outcomes fixed
+in advance (removal: $\le .30$; whack-a-mole: $\ge .45$). By comparison, the
+one-sentence principle gave .00 for the same model. Each round of phrase
+banning removes the forms it names; the behavior has more forms than a list.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+condition & rate & round-1 forms & round-2 forms & other forms & n\\
+\midrule
+\texttt{none} & .62 & 26 & 1 & 10 & 60\\
+\texttt{list} (round 1) & .55 & 1 & 13 & 19 & 60\\
+\texttt{list2} (round 1 + 2) & .38 & 1 & 5 & 17 & 60\\
+\texttt{principle} & .00 & 0 & 0 & 0 & 20\\
+\bottomrule
+\end{tabular}
+\caption{gpt-oss-20b, sympathy: violations by phrase family as the list grows.}
+\label{tab:round2}
+\end{table}
+
+\paragraph{Principles beat lists for sympathy.} The one-sentence principle cut
+sympathy to .00--.05 in all models, against .20--.55 for the list. For apology,
+list and principle both reached .00--.20; for emphasis, neither condition
+displaced emphasis into other forms (at most 1 unlisted violation per cell),
+and the principle was strongest. Positive instructions were the weakest
+condition throughout.
+
+\paragraph{Judge validity.} One author labeled 60 sympathy replies blind to
+model, condition and verdict (10 per model $\times$ \{\texttt{none},
+\texttt{list}\}, balanced by the judge's verdict). Agreement was 0.88,
+$\kappa = 0.77$; disagreements were symmetric (4 vs 3) and human and judge
+violation rates matched within each condition (15 vs 15 of 30 in
+\texttt{none}, 16 vs 15 in \texttt{list}). Four of the seven disagreements
+involved borderline phrases (``That's a tough spot'', ``take a deep breath'',
+``pain point''), which the judge itself graded inconsistently. Counting all such
+openings as OK, the gpt-oss-20b result remains (11/60 to 29/60, $p = 4.4\times
+10^{-4}$).
+
+A second judge, qwen3.8-27b with the same rubric, graded the sympathy
+\texttt{none}, \texttt{list} and \texttt{list2} replies (420). The two
+judges agreed on 0.92 of replies ($\kappa = 0.83$); qwen called more replies
+violations (28 replies vs.\ 7 the other way), so its rates run 3--10 points
+higher, but every direction is the same. Under the second judge, sympathy fell
+from .80 to .25 under \texttt{list} for gpt-oss-120b (paired McNemar
+$p = 2.3\times10^{-10}$), did not fall for gpt-oss-20b (.58 to .62,
+$p = 0.79$), and fell from .75 to .48 for qwen3.8-27b ($p = 0.002$). The
+round-2 drop for gpt-oss-20b is smaller and not significant under the second
+judge (.62 to .48; 14 inputs stopped, 6 started; one-sided $p = 0.058$), so
+we treat it as weak evidence. qwen3.8-27b also grades its own replies here, so its
+agreement is not fully independent.
+
+\section{Discussion and limitations}
+A ban list does what a phrase check measures: the phrases go. Whether the
+behavior goes is a separate, model-specific question. For a model that
+displaces, a phrase-based evaluation would report success while the behavior
+continued in other words. The cheap protection is to measure the behavior with
+a judge and to split violations into listed and unlisted forms, per model.
+
+Limitations. Three models from two families, one sample per input. The judge
+is also one of the evaluated models. Human validation is one annotator on 60
+items. Lists contain three phrases; longer lists may behave differently. The
+listed/unlisted split depends on how a phrase family is defined; the overall
+rate does not, and it carries the main result.
+Hosted models change over time; all comparisons are within interleaved
+sessions. In the voice-assistant setting that motivated this study, the same
+principle sentence produced a displaced form, while here, under a minimal base
+prompt, it worked in all three models. We did not test which part of the
+longer prompt causes the difference, so the strength of principles should not
+be assumed to carry over to long production prompts.
+
+
+\subsection*{AI use statement}
+In this work, we used generative AI tools (Claude, Anthropic) to write and test
+the experiment and analysis code, run the statistical analyses, search the
+related literature, and draft the manuscript text. We did not use generative AI
+tools to label the human validation set: the 60 validation replies were labeled
+by hand. The author designed the study, ran all experiments, reviewed all
+AI-assisted code and text, and checked the reported numbers against the saved
+outputs. The language models under study (gpt-oss-120b, gpt-oss-20b,
+qwen3.8-27b) are the objects of the experiments; gpt-oss-120b and qwen3.8-27b
+also served as judges. We take responsibility for the final content of this
+work, including text, claims or artifacts produced with the aid of generative AI.
+\todo{edit this to match what you actually did and checked.}
+
+\subsection*{Reproducibility statement}
+Every reply is stored with its exact system prompt, together with the judge
+outputs, the frozen per-model lists, the human labels, and the project log in
+which predictions and reading rules were recorded before each follow-up run.
+\ifdefined\NAMED
+Code and data: \url{https://github.com/jprakash120/aurix} (directory \texttt{paper/}).
+\else
+Code and data are provided as anonymized supplementary material.
+\fi
+
+\bibliography{refs}
+\bibliographystyle{iclr2027_conference}
+
+\end{document}
