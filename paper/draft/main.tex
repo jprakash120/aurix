@@ -65,7 +65,7 @@ the baseline rate in other forms, replicated on new inputs; in another the same
 kind of list removed the behavior.
 (3) A comparison of instruction styles: for sympathy, a one-sentence principle
 outperformed a list in every model, and a second round of phrase banning,
-planned before the data, closed only part of the gap (.55 to .38 vs.\ .00).
+planned before the data, closed only part of the gap (.55 to .38 vs.\ .00; weaker under a second judge).
 (4) Two measurement lessons: pooling across models hides displacement, and
 excluding replies cut off by a token limit inflated one model's baseline by 11
 points.
@@ -297,13 +297,16 @@ openings as OK, the gpt-oss-20b result remains (11/60 to 29/60, $p = 4.4\times
 10^{-4}$).
 
 A second judge, qwen3.8-27b with the same rubric, graded the sympathy
-\texttt{none} and \texttt{list} replies (315 of 360 so far
-\todo{update to 360}). The two judges agreed on 0.93 of replies
-($\kappa = 0.85$); qwen called slightly more replies violations (18
-replies vs.\ 5 the other way). The main result holds under the second judge:
-for gpt-oss-120b, sympathy fell from .81 to .24 under \texttt{list} (paired
-McNemar $p = 9.5\times10^{-7}$); for gpt-oss-20b it did not fall at all (.58 to
-.62, $p = 0.79$). qwen3.8-27b also grades its own replies here, so its
+\texttt{none}, \texttt{list} and \texttt{list2} replies (420). The two
+judges agreed on 0.92 of replies ($\kappa = 0.83$); qwen called more replies
+violations (28 replies vs.\ 7 the other way), so its rates run 3--10 points
+higher, but every direction is the same. Under the second judge, sympathy fell
+from .80 to .25 under \texttt{list} for gpt-oss-120b (paired McNemar
+$p = 2.3\times10^{-10}$), did not fall for gpt-oss-20b (.58 to .62,
+$p = 0.79$), and fell from .75 to .48 for qwen3.8-27b ($p = 0.002$). The
+round-2 drop for gpt-oss-20b is smaller and not significant under the second
+judge (.62 to .48; 14 inputs stopped, 6 started; one-sided $p = 0.058$), so
+we treat it as weak evidence. qwen3.8-27b also grades its own replies here, so its
 agreement is not fully independent.
 
 \section{Discussion and limitations}
