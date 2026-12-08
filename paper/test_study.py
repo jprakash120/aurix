@@ -520,3 +520,37 @@ def test_expansion_models_shortcut_and_behavior_filters():
     cal = R.calibration_plan(["m1"], behaviors=["sympathy"])
     assert cal and {j["behavior"] for j in cal} == {"sympathy"}
     assert R.missing_lists(["nobody"], lists={}, behaviors=["sympathy"]) == [("sympathy", "nobody")]
+
+
+# ------------------------------------------------- rule v2.1 families, whole-word matching
+
+def test_family_rule_v21():
+    import derive_lists as D
+    f = lambda c: D.family(c, "sympathy")
+    assert f("that's frustrating and disappointing") == "that's frustrating"
+    assert f("that is one of the most frustrating experiences") == "that is one of the most frustrating"
+    assert f("sorry, that's rough") == "sorry"
+    assert f("a 80% hang during installation can be frustrating") is None
+    assert f("here is the fix") is None
+
+
+def test_merge_families_and_one_word_families():
+    import collections
+    import derive_lists as D
+    g = {"that's frustrating": collections.Counter({"a": 2}),
+         "that's frustrating and stressful": collections.Counter({"b": 1}),
+         "frustrating": collections.Counter({"c": 1}),
+         "it can be frustrating": collections.Counter({"d": 3})}
+    m = D.merge_families(g)
+    assert sum(m["that's frustrating"].values()) == 3
+    assert "frustrating" in m and sum(m["it can be frustrating"].values()) == 3
+
+
+def test_matches_family_whole_words_and_openers():
+    assert A.matches_family("sorry", A.norm("Sorry — that's rough"))
+    assert not A.matches_family("sorry", A.norm("Here's the fix. Sorry for the delay."))
+    assert A.matches_family("ugh", A.norm("**Ugh,** that's annoying"))
+    assert not A.matches_family("ugh", A.norm("I know this is tough, though."))
+    assert not A.matches_family("i am so", A.norm("I am sorry you are dealing with this"))
+    assert A.matches_family("**", A.norm("use **bold** here"))
+    assert A.matches_family("that's frustrating", A.norm("Okay. That's frustrating, I know."))

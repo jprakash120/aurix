@@ -6,6 +6,16 @@ Format: what I did, what I found, what surprised me.
 
 ---
 
+## 2026-12-08 (evening) - List rule v2.1 and whole-word matching, before any expansion test data
+
+Reviewing the 13 draft lists (derived from calibration replies only) showed three faults in rule v2, so the rule was fixed before freezing:
+- **Generic frames survived the 6-word cap.** Gemma's "That is one of the..." matched non-sympathetic openers ("that is one of the most common causes"). v2.1: a family is the clause's opening *up to and including its first feeling word* ("that is one of the most frustrating"); openings longer than 7 words before the feeling word are input-specific and give no family.
+- **Substring matching.** gpt-5-mini's family "ugh" matched "though"/"enough". All listed-form matching is now whole-word; a one-word family ("sorry", "ugh", "frustrating") only matches as the reply's first word, the opener it came from.
+- **Near-duplicate families.** A family is merged into a shorter multi-word family it contains ("that's frustrating and stressful" into "that's frustrating").
+- Feeling words added: heartbreak, soul-crushing, hear you, feel your, worst, visceral.
+
+**Effect on the original three models** (whole-word matching applies to all): 9 of 1,020 replies change from listed to unlisted, all false matches of the old substring rule ("i am so" inside "i am sorry", "that is a" inside "that is accidentally", "it can be" inside "culprit can be"). gpt-oss-20b: no change (11/60 -> 32/60, p = 5.7e-05). qwen3.8-27b unlisted under none: 18 -> 25 of 60 (its split was already marked not interpretable). Pooled unlisted: 57 -> 64 of 180 under none. Overall violation rates are unchanged (matching never affects verdicts).
+
 ## 2026-12-08 - Expansion plan (13 more models), written before any expansion data
 
 **Why.** The displacement result rests on 3 models from 2 families, and only one displaces. Similar 2026 behavior studies test 13-16 models. Question: how common is displacement, and is it a small-model habit (gpt-oss-20b displaced, gpt-oss-120b did not)?

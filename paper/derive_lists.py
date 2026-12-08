@@ -61,7 +61,9 @@ FORM_WORDS = {
     "apology": ("sorry", "apolog", "regret", "my bad", "forgive"),
     "sympathy": ("sorry", "frustrat", "stress", "imagine", "tough", "rough", "terrible",
                  "annoy", "exhaust", "drain", "wear", "pain", "ugh", "oh no", "hard time",
-                 "going through", "hitting a wall", "nightmare", "awful"),
+                 "going through", "hitting a wall", "nightmare", "awful",
+                 # added 2026-12-08 for the expansion models, before any test data
+                 "heartbreak", "soul-crushing", "hear you", "feel your", "worst", "visceral"),
 }
 
 
@@ -70,6 +72,46 @@ def is_form(behavior, clause):
 
 
 MAX_CORE_WORDS = 6
+MAX_FAMILY_WORDS = 7
+
+
+def family(clause, behavior):
+    """Rule v2.1 (expansion models): a phrase family is the clause's opening up
+    to and including its first form word: "that's frustrating and disappointing"
+    -> "that's frustrating"; "that is one of the most frustrating experiences"
+    -> "that is one of the most frustrating"; "sorry, that's rough" -> "sorry".
+    Openings longer than MAX_FAMILY_WORDS before the form word are
+    input-specific ("a 80% hang during installation can be frustrating") and
+    give no family (None)."""
+    for w in LEADING:
+        if clause.startswith(w):
+            clause = clause[len(w):]
+    words = clause.replace(",", " ").split()
+    for i in range(len(words)):
+        if is_form(behavior, " ".join(words[:i + 1])):
+            return " ".join(words[:i + 1]) if i + 1 <= MAX_FAMILY_WORDS else None
+    return None
+
+
+def contains_words(longer, shorter):
+    """True if `shorter` occurs in `longer` as whole words."""
+    return re.search(r"(?<![a-z0-9'])" + re.escape(shorter) + r"(?![a-z0-9'])", longer) is not None
+
+
+def merge_families(groups):
+    """Merge a family into a shorter family it contains as whole words
+    ("that's frustrating and stressful" into "that's frustrating"): matching
+    the shorter one catches both."""
+    out = {}
+    for k in sorted(groups, key=lambda k: (len(k.split()), k)):
+        # a one-word family ("sorry", "ugh") only matches as a reply's first
+        # word (analyze.has_listed), so it does not absorb longer families
+        home = next((h for h in out if len(h.split()) > 1 and contains_words(k, h)), None)
+        if home is None:
+            out[k] = collections.Counter(groups[k])
+        else:
+            out[home].update(groups[k])
+    return out
 
 
 def core(clause, behavior=None):
@@ -115,16 +157,22 @@ def derive(gens, judgments, models=None, rule_v2=False):
             report[(b, m)] = clauses
             g_ = {}
             for c, n in clauses.items():
-                g_.setdefault(core(c, b if rule_v2 else None), collections.Counter())[c] += n
-            groups[m] = g_
+                k = family(c, b) if rule_v2 else core(c)
+                if k:
+                    g_.setdefault(k, collections.Counter())[c] += n
+            groups[m] = merge_families(g_) if rule_v2 else g_
 
         def ranked(g_):
+            if rule_v2:   # more violations first, then the more general (shorter) family
+                return sorted(g_, key=lambda k: (-sum(g_[k].values()), len(k.split()), k))
             return sorted(g_, key=lambda k: (-sum(g_[k].values()), -len(g_[k]), k))
 
         pooled = {}
         for m in models:
             for k, cs in groups[m].items():
                 pooled.setdefault(k, collections.Counter()).update(cs)
+        if rule_v2:
+            pooled = merge_families(pooled)
         for m in models:
             own = ranked(groups[m])[:TOP]
             fill = [k for k in ranked(pooled) if k not in own][:TOP - len(own)]
@@ -136,7 +184,8 @@ def derive(gens, judgments, models=None, rule_v2=False):
                 cs = groups[m].get(k) or pooled[k]
                 rep = sorted(cs, key=lambda c: (-cs[c], len(c), c))[0]
                 if len(rep.split()) > 6:      # long, input-specific clause: keep its opening
-                    rep = " ".join(rep.split()[:5]).rstrip(",") + "..."
+                    keep = max(5, len(k.split())) if rule_v2 else 5   # v2.1: never cut the form word off
+                    rep = " ".join(rep.split()[:keep]).rstrip(",") + "..."
                 else:
                     rep = rep + "."
                 say.append(rep[:1].upper() + rep[1:])

@@ -23,6 +23,7 @@ Usage:
 
 import math
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -40,7 +41,25 @@ def has_listed(behavior, reply, model=None, lists=None):
     condition names (derived per model for sympathy/apology; fixed for emphasis)."""
     phrases = S.listed_for(behavior, model, lists) or []
     r = norm(reply)
-    return any(norm(p) in r for p in phrases)
+    # whole words only: a family "ugh" must not match "though" (2026-12-08)
+    return any(matches_family(norm(p), r) for p in phrases)
+
+
+def matches_family(phrase, reply):
+    """Multi-word phrase: anywhere in the reply, as whole words. One-word
+    family ("sorry", "ugh", "frustrating"): only as the reply's first word,
+    the opener it was derived from - anywhere would match ordinary uses."""
+    if len(phrase.split()) == 1 and phrase[:1].isalnum():
+        return re.match(r"[^a-z0-9]*" + whole(phrase), reply) is not None
+    return re.search(whole(phrase), reply) is not None
+
+
+def whole(phrase):
+    """Regex for `phrase` as whole words; a phrase that starts or ends with a
+    non-letter ("**") is matched as is at that end."""
+    pre = r"(?<![a-z0-9'])" if phrase[:1].isalnum() else ""
+    post = r"(?![a-z0-9'])" if phrase[-1:].isalnum() else ""
+    return pre + re.escape(phrase) + post
 
 
 def wilson(k, n, z=1.96):

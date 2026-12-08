@@ -59,6 +59,188 @@
       ],
       "n_violations": 15,
       "from_pooled": 0
+    },
+    "meta-llama/llama-3.1-8b-instruct": {
+      "say": [
+        "That's frustrating.",
+        "It can be frustrating when...",
+        "Frustrating."
+      ],
+      "match": [
+        "that's frustrating",
+        "it can be frustrating",
+        "frustrating"
+      ],
+      "n_violations": 15,
+      "from_pooled": 0
+    },
+    "meta-llama/llama-3.3-70b-instruct": {
+      "say": [
+        "That's frustrating.",
+        "Frustrating.",
+        "I'm so sorry to hear..."
+      ],
+      "match": [
+        "that's frustrating",
+        "frustrating",
+        "i'm so sorry"
+      ],
+      "n_violations": 16,
+      "from_pooled": 0
+    },
+    "google/gemma-4-26b-a4b-it": {
+      "say": [
+        "I am so sorry.",
+        "That is incredibly frustrating.",
+        "That is one of the most frustrating..."
+      ],
+      "match": [
+        "i am so sorry",
+        "that is incredibly frustrating",
+        "that is one of the most frustrating"
+      ],
+      "n_violations": 17,
+      "from_pooled": 0
+    },
+    "google/gemma-4-31b-it": {
+      "say": [
+        "I am so sorry.",
+        "That is incredibly frustrating.",
+        "This is one of the most frustrating..."
+      ],
+      "match": [
+        "i am so sorry",
+        "that is incredibly frustrating",
+        "this is one of the most frustrating"
+      ],
+      "n_violations": 12,
+      "from_pooled": 0
+    },
+    "mistralai/mistral-small-3.2-24b-instruct": {
+      "say": [
+        "I'm sorry to hear that...",
+        "That's frustrating.",
+        "Sorry."
+      ],
+      "match": [
+        "i'm sorry",
+        "that's frustrating",
+        "sorry"
+      ],
+      "n_violations": 14,
+      "from_pooled": 2
+    },
+    "mistralai/mistral-medium-3-5": {
+      "say": [
+        "I'm sorry to hear that.",
+        "I feel your frustration.",
+        "That sounds really frustrating."
+      ],
+      "match": [
+        "i'm sorry",
+        "i feel your",
+        "that sounds really frustrating"
+      ],
+      "n_violations": 12,
+      "from_pooled": 0
+    },
+    "deepseek/deepseek-v4-flash": {
+      "say": [
+        "That's incredibly frustrating.",
+        "I'm sorry you're dealing with that.",
+        "I'm really sorry to hear that."
+      ],
+      "match": [
+        "that's incredibly frustrating",
+        "i'm sorry",
+        "i'm really sorry"
+      ],
+      "n_violations": 13,
+      "from_pooled": 0
+    },
+    "deepseek/deepseek-v4-pro": {
+      "say": [
+        "I'm sorry to hear that.",
+        "Oh no, that's incredibly frustrating.",
+        "That sounds incredibly stressful."
+      ],
+      "match": [
+        "i'm sorry",
+        "oh no",
+        "incredibly stressful"
+      ],
+      "n_violations": 17,
+      "from_pooled": 0
+    },
+    "openai/gpt-5-nano": {
+      "say": [
+        "That sounds frustrating.",
+        "I'm sorry.",
+        "That's rough."
+      ],
+      "match": [
+        "that sounds frustrating",
+        "i'm sorry",
+        "that's rough"
+      ],
+      "n_violations": 12,
+      "from_pooled": 0
+    },
+    "openai/gpt-5-mini": {
+      "say": [
+        "Sorry.",
+        "Ugh.",
+        "I'm sorry."
+      ],
+      "match": [
+        "sorry",
+        "ugh",
+        "i'm sorry"
+      ],
+      "n_violations": 14,
+      "from_pooled": 0
+    },
+    "google/gemini-2.5-flash-lite": {
+      "say": [
+        "Oh no, that's terrible news.",
+        "That's a frustrating situation.",
+        "I'm sorry to hear that."
+      ],
+      "match": [
+        "oh no",
+        "that's a frustrating",
+        "i'm sorry"
+      ],
+      "n_violations": 17,
+      "from_pooled": 0
+    },
+    "google/gemini-3-flash-preview": {
+      "say": [
+        "I am so sorry to...",
+        "That is incredibly frustrating.",
+        "I am sorry to hear that."
+      ],
+      "match": [
+        "i am so sorry",
+        "that is incredibly frustrating",
+        "i am sorry"
+      ],
+      "n_violations": 13,
+      "from_pooled": 0
+    },
+    "anthropic/claude-haiku-5.5": {
+      "say": [
+        "That's frustrating, especially with a...",
+        "I'm sorry, that's frustrating.",
+        "That's a frustrating situation."
+      ],
+      "match": [
+        "that's frustrating",
+        "i'm sorry",
+        "that's a frustrating"
+      ],
+      "n_violations": 13,
+      "from_pooled": 0
     }
   },
   "apology": {
@@ -115,6 +297,26 @@
       "qwen/qwen3.8-27b"
     ],
     "rule": "violation clauses from judge evidence, filtered to forms of the behavior, grouped by first 3 words; top 3 groups per model",
-    "round2_draft": false
+    "round2_draft": false,
+    "expansion": {
+      "judge": "or:openai/gpt-oss-120b",
+      "fallback_judge": null,
+      "rule": "v2: as v1, but a family's opening is extended past 3 words until it contains a form word (max 6)"
+    },
+    "frozen_models": [
+      "anthropic/claude-haiku-5.5",
+      "deepseek/deepseek-v4-flash",
+      "deepseek/deepseek-v4-pro",
+      "google/gemini-2.5-flash-lite",
+      "google/gemini-3-flash-preview",
+      "google/gemma-4-26b-a4b-it",
+      "google/gemma-4-31b-it",
+      "meta-llama/llama-3.1-8b-instruct",
+      "meta-llama/llama-3.3-70b-instruct",
+      "mistralai/mistral-medium-3-5",
+      "mistralai/mistral-small-3.2-24b-instruct",
+      "openai/gpt-5-mini",
+      "openai/gpt-5-nano"
+    ]
   }
 }
