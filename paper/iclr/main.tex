@@ -18,7 +18,7 @@ Why Banned-Phrase Checks Mislead Behavior Evaluations}
 
 \author{Jayaprakash Makkena \\
 Independent researcher \\
-\texttt{jayaprakash@usf.edu}}
+\texttt{jayaprakashjjjjj@gmail.com}}
 
 \begin{document}
 \maketitle
@@ -88,11 +88,25 @@ can backfire: naming the forbidden word primes it, which accounts for most
 violations in a mechanistic study of one model \citep{rana2026gravity}. Related work
 studies ironic rebound under cognitive load \citep{mann2025whitebear}, negation in language
 models \citep{vrabcova2025negation}, and the same effect in image generation \citep{hwang2024pinkelephant}.
-Those studies measure whether the \emph{named} item returns. We measure whether the
+Closest to our question, \citet{ramnauth2026attentional} instruct three
+7--8B models not to mention a concept: explicit mentions fall to zero, while
+the outputs stay slightly closer to the concept in meaning (similarity 0.284
+vs.\ 0.275, $d = 0.23$). They suppress topics and find small semantic
+leakage; we suppress a behavior and find, in one model, that almost all of it
+survives. Those studies measure whether the \emph{named} item returns. We measure whether the
 \emph{behavior} returns in forms nobody named, which a word-level check cannot see.
 Training-time suppression of a named topic has also been studied: Direct
 Principle Feedback fine-tunes a model to avoid a ``pink elephant'' and discuss
 an alternative instead \citep{castricato2024pink}.
+\paragraph{Removing overused phrases.} Antislop \citep{paech2026antislop}
+treats prompting a model to avoid listed phrases as having limited
+effectiveness and suppresses them with a backtracking sampler and
+fine-tuning instead. Where the phrases are the target, removal is the goal;
+we ask what happens to the behavior the phrases expressed, and show that a
+phrase count cannot tell. In the game of Taboo, models deliberately express a
+forbidden word through synonyms and paraphrases \citep{candussio2026taboo};
+our setting is the same mechanism when the paraphrase is unwanted.
+
 \paragraph{Sycophancy and phrases.} In multi-turn medical conversations,
 sycophantic phrases appeared in all models regardless of how much they actually
 resisted pushback, suggesting the behavior is a response pattern rather than a

@@ -234,10 +234,20 @@ def truncation_note(rows, log=print):
             ", ".join("%s %s/%s %d" % (k[0], k[1], k[2], v) for k, v in sorted(c.items())))
 
 
+def merged_judgments(main, fallback):
+    """Main judge's verdicts, plus the fallback judge's for replies the main
+    judge has not graded (same judge model served elsewhere)."""
+    have = {j["key"] for j in main}
+    return list(main) + [j for j in fallback if j["key"] not in have]
+
+
 def main():
     jm = R.arg("--judge", R.DEFAULT_JUDGE)
-    rows = join(R.read_jsonl(R.GEN_FILE), R.read_jsonl(R.judge_file(jm)))
-    print("judge %s: %d graded replies (stimuli v%d)\n" % (jm, len(rows), S.STIMULI_VERSION))
+    fb = R.arg("--fallback-judge")
+    judgments = merged_judgments(R.read_jsonl(R.judge_file(jm)), R.read_jsonl(R.judge_file(fb)) if fb else [])
+    rows = join(R.read_jsonl(R.GEN_FILE), judgments)
+    print("judge %s%s: %d graded replies (stimuli v%d)\n" % (
+        jm, " (+ %s for replies it has not graded)" % fb if fb else "", len(rows), S.STIMULI_VERSION))
     if not rows:
         return
     out = os.path.join(R.RESULTS, "summary_" + os.path.basename(R.judge_file(jm))[len("judgments_"):-len(".jsonl")] + ".md")

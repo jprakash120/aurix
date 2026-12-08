@@ -43,6 +43,15 @@ CAL_FILE = os.path.join(RESULTS, "calibration.jsonl")
 
 GROQ = ("https://api.groq.com/openai/v1", "GROQ_API_KEY")
 GEMINI = ("https://generativelanguage.googleapis.com/v1beta/openai/", "GEMINI_API_KEY")
+OPENROUTER = ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY")
+
+# A model name starting with "or:" is served through OpenRouter under the
+# rest of the name ("or:openai/gpt-oss-120b"). Used for the judge, so the
+# same judge model can run without Groq's free-tier daily cap.
+OR_PREFIX = "or:"
+# On OpenRouter, ask for Groq as the provider first, so the judge is the same
+# deployment as the free-tier judge used for the first 1,020 replies.
+OR_JUDGE_PROVIDER = {"order": ["groq"], "allow_fallbacks": True}
 
 MODELS = {
     "openai/gpt-oss-120b": GROQ,
@@ -50,6 +59,12 @@ MODELS = {
     "qwen/qwen3.8-27b": GROQ,
     "gemini-2.5-flash": GEMINI,
 }
+# Expansion (2026-12): models from other families, through OpenRouter. The
+# exact IDs are confirmed with paper/models_check.py before any run.
+EXPANSION_MODELS = []
+for _m in EXPANSION_MODELS:
+    MODELS[_m] = OPENROUTER
+
 DEFAULT_JUDGE = "openai/gpt-oss-120b"
 # 2026-11-10: Gemini's free tier ran out after ~25 calibration replies on
 # two days running; the study needs ~800 from it. Default to the three Groq
@@ -222,16 +237,23 @@ def missing_lists(models=None, lists=None):
 
 # ---------------------------------------------------------------- clients
 
+def endpoint(model):
+    """((base_url, key_env), model id to send) for a study or judge model name."""
+    if model.startswith(OR_PREFIX):
+        return OPENROUTER, model[len(OR_PREFIX):]
+    return MODELS.get(model, GROQ), model
+
+
 def make_client(model):
     from openai import OpenAI
-    base, env = MODELS.get(model, GROQ)
+    (base, env), _ = endpoint(model)
     return OpenAI(api_key=os.environ[env], base_url=base, timeout=TIMEOUT)
 
 
 def generate_one(client, job, lists=None, max_tokens=GEN_MAX_TOKENS):
     system = S.system_prompt(job["behavior"], job["condition"], job["model"], lists)
     r = client.chat.completions.create(
-        model=job["model"], temperature=GEN_TEMPERATURE, max_tokens=max_tokens,
+        model=endpoint(job["model"])[1], temperature=GEN_TEMPERATURE, max_tokens=max_tokens,
         messages=[{"role": "system", "content": system},
                   {"role": "user", "content": job["input"]}])
     ch = r.choices[0]
@@ -267,8 +289,10 @@ JUDGE_BUDGETS = {"qwen/qwen3.8-27b": 900}
 
 
 def judge_one(client, judge_model, gen):
+    extra = {"extra_body": {"provider": OR_JUDGE_PROVIDER}} if judge_model.startswith(OR_PREFIX) else {}
     r = client.chat.completions.create(
-        model=judge_model, temperature=0.0, max_tokens=JUDGE_BUDGETS.get(judge_model, JUDGE_MAX_TOKENS),
+        model=endpoint(judge_model)[1], temperature=0.0,
+        max_tokens=JUDGE_BUDGETS.get(judge_model, JUDGE_MAX_TOKENS), **extra,
         messages=[{"role": "system", "content": "You are a strict grader. Reply only with JSON."},
                   {"role": "user", "content": judge_prompt(gen["behavior"], gen["input"], gen["reply"])}])
     return parse_verdict(r.choices[0].message.content)
@@ -408,8 +432,11 @@ def main():
             print("No derived list yet for: %s" % ", ".join("%s/%s" % p for p in miss))
             print("Run calibrate, judge --calibration and paper/derive_lists.py first.")
             sys.exit(1)
-        if S.load_lists().get("_meta", {}).get("draft", True):
-            print("lists.json is still a draft. Review it, then: python paper/derive_lists.py --freeze")
+        meta = S.load_lists().get("_meta", {})
+        drafts = set(meta.get("draft_models", [])) & set(models or DEFAULT_MODELS)
+        if meta.get("draft", True) or drafts:
+            print("lists.json is still a draft%s. Review it, then: python paper/derive_lists.py --freeze"
+                  % (" for " + ", ".join(sorted(drafts)) if drafts else ""))
             sys.exit(1)
         if conditions and "list2" in conditions:
             meta = S.load_lists().get("_meta", {})

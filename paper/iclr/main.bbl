@@ -1,9 +1,16 @@
-\begin{thebibliography}{7}
+\begin{thebibliography}{10}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Candussio et~al.(2026)Candussio, Padovani, Scalena, and
+  Nissim]{candussio2026taboo}
+Sara Candussio, Francesca Padovani, Daniel Scalena, and Malvina Nissim.
+\newblock ``don't say it!'': Constraints, compliance, and communication when
+  language models play taboo.
+\newblock \emph{arXiv preprint arXiv:2607.00601}, 2026.
 
 \bibitem[Castricato et~al.(2024)Castricato, Lile, Anand, Schoelkopf, Verma, and
   Biderman]{castricato2024pink}
@@ -30,6 +37,19 @@ L.~Mann, N.~Saxena, S.~Tandon, C.~Sun, S.~Toteja, and K.~Zhu.
 \newblock Don't think of the white bear: Ironic negation in transformer models
   under cognitive load.
 \newblock \emph{arXiv preprint arXiv:2511.12381}, 2025.
+
+\bibitem[Paech et~al.(2026)Paech, Roush, Goldfeder, and
+  Shwartz-Ziv]{paech2026antislop}
+Samuel~J. Paech, Allen~G. Roush, Judah Goldfeder, and Ravid Shwartz-Ziv.
+\newblock Antislop: A comprehensive framework for identifying and eliminating
+  repetitive patterns in language models.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+
+\bibitem[Ramnauth \& Scassellati(2026)Ramnauth and
+  Scassellati]{ramnauth2026attentional}
+Rebecca Ramnauth and Brian Scassellati.
+\newblock The attentional white bear effect in transformer language models.
+\newblock \emph{arXiv preprint arXiv:2605.28639}, 2026.
 
 \bibitem[Rana(2026)]{rana2026gravity}
 S.~Rana.

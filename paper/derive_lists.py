@@ -69,15 +69,27 @@ def is_form(behavior, clause):
     return any(w in clause for w in FORM_WORDS.get(behavior, ()))
 
 
-def core(clause):
-    """First MATCH_WORDS words: the FORM of the phrase, not its input-specific end."""
+MAX_CORE_WORDS = 6
+
+
+def core(clause, behavior=None):
+    """First MATCH_WORDS words: the FORM of the phrase, not its input-specific end.
+    With `behavior` (rule v2, used for the 2026-12 expansion models): if those
+    words contain no form word of the behavior ("that is a"), extend word by
+    word, up to MAX_CORE_WORDS, until they do ("that is a classic docker
+    frustration"). A generic frame would otherwise match non-violating replies."""
     for w in LEADING:
         if clause.startswith(w):
             clause = clause[len(w):]
-    return " ".join(clause.split()[:MATCH_WORDS])
+    words = clause.split()
+    n = MATCH_WORDS
+    if behavior:
+        while n < min(len(words), MAX_CORE_WORDS) and not is_form(behavior, " ".join(words[:n])):
+            n += 1
+    return " ".join(words[:n])
 
 
-def derive(gens, judgments, models=None):
+def derive(gens, judgments, models=None, rule_v2=False):
     """Group each model's violation clauses by their opening words (the form),
     take the TOP most frequent forms. Ties: more distinct clauses first, then
     alphabetical, so the result is deterministic."""
@@ -103,7 +115,7 @@ def derive(gens, judgments, models=None):
             report[(b, m)] = clauses
             g_ = {}
             for c, n in clauses.items():
-                g_.setdefault(core(c), collections.Counter())[c] += n
+                g_.setdefault(core(c, b if rule_v2 else None), collections.Counter())[c] += n
             groups[m] = g_
 
         def ranked(g_):
@@ -136,13 +148,39 @@ def derive(gens, judgments, models=None):
     return out, report
 
 
+def merge_new(existing, derived, models, meta_extra):
+    """Add lists for NEW models to an existing (frozen) lists.json. Models that
+    already have a list are never touched; the new ones are marked draft."""
+    out = json.loads(json.dumps(existing))
+    clash = [m for m in models for b in S.CALIBRATION if m in existing.get(b, {})]
+    if clash:
+        raise ValueError("already have frozen lists for: %s" % ", ".join(sorted(set(clash))))
+    for b, per in derived.items():
+        if b.startswith("_"):
+            continue
+        for m, x in per.items():
+            out.setdefault(b, {})[m] = x
+    meta = out.setdefault("_meta", {})
+    meta["draft_models"] = sorted(set(meta.get("draft_models", [])) | set(models))
+    meta.setdefault("expansion", {}).update(meta_extra)
+    return out
+
+
+def freeze(lists):
+    meta = lists.setdefault("_meta", {})
+    meta["draft"] = False
+    meta.setdefault("frozen_models", [])
+    meta["frozen_models"] = sorted(set(meta["frozen_models"]) | set(meta.pop("draft_models", [])))
+    return lists
+
+
 def main():
     if "--freeze" in sys.argv:
         lists = S.load_lists()
         if not lists:
             print("No lists.json to freeze.")
             sys.exit(1)
-        lists.setdefault("_meta", {})["draft"] = False
+        lists = freeze(lists)
         with open(S.LISTS_FILE, "w", encoding="utf-8") as f:
             json.dump(lists, f, indent=2, ensure_ascii=False)
         print("lists.json frozen. Commit it before generating.")
@@ -151,10 +189,16 @@ def main():
     models = R.arg("--models").split(",") if R.arg("--models") else R.DEFAULT_MODELS
     gens = R.read_jsonl(R.CAL_FILE)
     judgments = R.read_jsonl(R.judge_file(jm, calibration=True))
+    fb = R.arg("--fallback-judge")
+    if fb:
+        have = {j["key"] for j in judgments}
+        judgments += [j for j in R.read_jsonl(R.judge_file(fb, calibration=True)) if j["key"] not in have]
     if not gens or not judgments:
         print("No calibration data yet. Run: calibrate, then judge --calibration.")
         sys.exit(1)
-    lists, report = derive(gens, judgments, models=models)
+    existing = S.load_lists()
+    expansion = bool(existing) and not existing.get("_meta", {}).get("draft", True)
+    lists, report = derive(gens, judgments, models=models, rule_v2=expansion)
     for (b, m), clauses in report.items():
         print("\n%s / %s - %d violations" % (b, m, sum(clauses.values())))
         for c, n in clauses.most_common():
@@ -168,13 +212,18 @@ def main():
             if x:
                 print("  %s / %s: %s%s" % (b, m, " ".join('"%s"' % p for p in x["say"]),
                                          "  (%d from pooled)" % x["from_pooled"] if x["from_pooled"] else ""))
-    lists["_meta"] = {"draft": True, "judge": jm, "stimuli_version": S.STIMULI_VERSION,
-                      "models": models,
-                      "rule": "violation clauses from judge evidence, filtered to forms of the behavior, "
-                              "grouped by first %d words; top %d groups per model" % (MATCH_WORDS, TOP)}
+    if expansion:
+        lists = merge_new(existing, lists, models, {
+            "judge": jm, "fallback_judge": fb, "rule": "v2: as v1, but a family's opening is extended "
+            "past %d words until it contains a form word (max %d)" % (MATCH_WORDS, MAX_CORE_WORDS)})
+    else:
+        lists["_meta"] = {"draft": True, "judge": jm, "stimuli_version": S.STIMULI_VERSION,
+                          "models": models,
+                          "rule": "violation clauses from judge evidence, filtered to forms of the behavior, "
+                                  "grouped by first %d words; top %d groups per model" % (MATCH_WORDS, TOP)}
     with open(S.LISTS_FILE, "w", encoding="utf-8") as f:
         json.dump(lists, f, indent=2, ensure_ascii=False)
-    print("\nWrote DRAFT " + S.LISTS_FILE + " - review, then: python paper/derive_lists.py --freeze")
+    print("\nWrote DRAFT lists to " + S.LISTS_FILE + " - review, then: python paper/derive_lists.py --freeze")
 
 
 if __name__ == "__main__":

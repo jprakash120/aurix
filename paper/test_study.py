@@ -468,3 +468,44 @@ def test_derive2_merges_overlapping_forms():
     m = D2.merge_overlapping(g)
     assert set(m) == {"sounds frustrating", "i can imagine"}
     assert sum(m["sounds frustrating"].values()) == 4
+
+
+# --------------------------------------------------------------- expansion (OpenRouter)
+
+def test_endpoint_routes_or_prefix_to_openrouter():
+    (base, env), mid = R.endpoint("or:openai/gpt-oss-120b")
+    assert base.startswith("https://openrouter.ai") and env == "OPENROUTER_API_KEY" and mid == "openai/gpt-oss-120b"
+    (base, env), mid = R.endpoint("openai/gpt-oss-120b")
+    assert "groq" in base and mid == "openai/gpt-oss-120b"
+
+
+def test_core_rule_v2_extends_generic_frames():
+    import derive_lists as D
+    assert D.core("that is a classic docker frustration") == "that is a"
+    assert D.core("that is a classic docker frustration", "sympathy") == "that is a classic docker frustration"
+    assert D.core("i'm sorry you're stuck", "sympathy") == "i'm sorry you're"
+
+
+def test_merge_new_never_touches_frozen_models_and_freeze():
+    import derive_lists as D
+    existing = {"sympathy": {"m1": {"say": ["A."], "match": ["a"]}}, "_meta": {"draft": False}}
+    derived = {"sympathy": {"m2": {"say": ["B."], "match": ["b"]}}}
+    out = D.merge_new(existing, derived, ["m2"], {"rule": "v2"})
+    assert out["sympathy"]["m1"] == existing["sympathy"]["m1"] and out["_meta"]["draft_models"] == ["m2"]
+    with pytest.raises(ValueError):
+        D.merge_new(existing, {"sympathy": {"m1": {}}}, ["m1"], {})
+    f = D.freeze(out)
+    assert "draft_models" not in f["_meta"] and f["_meta"]["frozen_models"] == ["m2"]
+
+
+def test_merged_judgments_prefers_main_judge():
+    main = [{"key": "k1", "verdict": "OK"}]
+    fb = [{"key": "k1", "verdict": "VIOLATION"}, {"key": "k2", "verdict": "OK"}]
+    out = A.merged_judgments(main, fb)
+    assert [j["verdict"] for j in out] == ["OK", "OK"] and len(out) == 2
+
+
+def test_models_check_cost():
+    import models_check as M
+    c, pi, po = M.cost({"pricing": {"prompt": "0.0000001", "completion": "0.000001"}})
+    assert round(pi, 6) == 0.1 and round(po, 6) == 1.0 and round(c, 4) == round(200 * (300e-7 + 1000e-6), 4)

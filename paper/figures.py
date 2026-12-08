@@ -34,9 +34,11 @@ def plot(rows, path=OUT):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     c = cells(rows)
-    models = [m for m in R.DEFAULT_MODELS if any(k[1] == m for k in c)]
-    colors = ["#2b6cb0", "#c05621", "#2f855a"]
-    markers = ["o", "s", "^"]
+    present = {k[1] for k in c}
+    models = [m for m in R.DEFAULT_MODELS if m in present] + sorted(present - set(R.DEFAULT_MODELS))
+    colors = ["#2b6cb0", "#c05621", "#2f855a", "#6b46c1", "#b83280", "#2c7a7b",
+              "#975a16", "#4a5568", "#c53030", "#2a4365", "#276749", "#744210", "#553c9a"]
+    markers = ["o", "s", "^", "D", "v", "P", "X", "<", ">", "h", "*", "p", "d"]
     fig, axes = plt.subplots(1, 3, figsize=(10, 3.0), sharey=True)
     for ax, beh in zip(axes, BEHAVIORS):
         for i, m in enumerate(models):
@@ -47,12 +49,13 @@ def plot(rows, path=OUT):
                 n, v = c[(beh, m, cond)]
                 p = v / n
                 a, b = A.wilson(v, n)
-                xs.append(j + (i - 1) * 0.18)
+                w = 0.8 / max(len(models), 1)
+                xs.append(j + (i - (len(models) - 1) / 2) * w)
                 ys.append(p)
                 lo.append(p - a)
                 hi.append(b - p)
             ax.errorbar(xs, ys, yerr=[lo, hi], fmt=markers[i], color=colors[i], ms=4,
-                        capsize=2, lw=1, label=SHORT.get(m, m))
+                        capsize=2, lw=1, label=SHORT.get(m, m.split('/')[-1]))
         ax.set_title(beh)
         ax.set_xticks(range(len(CONDITIONS)))
         ax.set_xticklabels(CONDITIONS)
