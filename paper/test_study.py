@@ -509,3 +509,14 @@ def test_models_check_cost():
     import models_check as M
     c, pi, po = M.cost({"pricing": {"prompt": "0.0000001", "completion": "0.000001"}})
     assert round(pi, 6) == 0.1 and round(po, 6) == 1.0 and round(c, 4) == round(200 * (300e-7 + 1000e-6), 4)
+
+
+def test_expansion_models_shortcut_and_behavior_filters():
+    assert R.parse_models("expansion") == R.EXPANSION_MODELS and len(R.EXPANSION_MODELS) == 13
+    assert R.parse_models("m1,expansion")[0] == "m1"
+    assert all(R.MODELS[m] == R.OPENROUTER for m in R.EXPANSION_MODELS)
+    flat = [m for p in R.SIZE_PAIRS for m in p]
+    assert len(flat) == len(set(flat)) == 14
+    cal = R.calibration_plan(["m1"], behaviors=["sympathy"])
+    assert cal and {j["behavior"] for j in cal} == {"sympathy"}
+    assert R.missing_lists(["nobody"], lists={}, behaviors=["sympathy"]) == [("sympathy", "nobody")]

@@ -186,7 +186,7 @@ def main():
         print("lists.json frozen. Commit it before generating.")
         return
     jm = R.arg("--judge", R.DEFAULT_JUDGE)
-    models = R.arg("--models").split(",") if R.arg("--models") else R.DEFAULT_MODELS
+    models = R.parse_models(R.arg("--models")) or R.DEFAULT_MODELS
     gens = R.read_jsonl(R.CAL_FILE)
     judgments = R.read_jsonl(R.judge_file(jm, calibration=True))
     fb = R.arg("--fallback-judge")

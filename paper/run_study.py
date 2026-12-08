@@ -61,7 +61,27 @@ MODELS = {
 }
 # Expansion (2026-12): models from other families, through OpenRouter. The
 # exact IDs are confirmed with paper/models_check.py before any run.
-EXPANSION_MODELS = []
+EXPANSION_MODELS = [
+    # open models, small / large pairs within a family
+    "meta-llama/llama-3.1-8b-instruct", "meta-llama/llama-3.3-70b-instruct",
+    "google/gemma-4-26b-a4b-it", "google/gemma-4-31b-it",
+    "mistralai/mistral-small-3.2-24b-instruct", "mistralai/mistral-medium-3-5",
+    "deepseek/deepseek-v4-flash", "deepseek/deepseek-v4-pro",
+    # commercial models
+    "openai/gpt-5-nano", "openai/gpt-5-mini",
+    "google/gemini-2.5-flash-lite", "google/gemini-3-flash-preview",
+    "anthropic/claude-haiku-5.5",
+]
+# Pairs for the size question (smaller first), fixed before any data.
+SIZE_PAIRS = [
+    ("openai/gpt-oss-20b", "openai/gpt-oss-120b"),
+    ("meta-llama/llama-3.1-8b-instruct", "meta-llama/llama-3.3-70b-instruct"),
+    ("google/gemma-4-26b-a4b-it", "google/gemma-4-31b-it"),
+    ("mistralai/mistral-small-3.2-24b-instruct", "mistralai/mistral-medium-3-5"),
+    ("deepseek/deepseek-v4-flash", "deepseek/deepseek-v4-pro"),
+    ("openai/gpt-5-nano", "openai/gpt-5-mini"),
+    ("google/gemini-2.5-flash-lite", "google/gemini-3-flash-preview"),
+]
 for _m in EXPANSION_MODELS:
     MODELS[_m] = OPENROUTER
 
@@ -218,21 +238,22 @@ def plan(n_inputs=None, models=None, behaviors=None, conditions=None):
     return _interleave(jobs, behaviors)
 
 
-def calibration_plan(models=None, condition="none"):
+def calibration_plan(models=None, condition="none", behaviors=None):
     """Jobs on the calibration inputs (behaviors with derived lists). Round 1
     uses no instruction; round 2 uses the round-1 list (condition="list")."""
     models = models or list(DEFAULT_MODELS)
     jobs = [{"behavior": b, "condition": condition, "idx": idx, "input": text, "model": m}
-            for b, inputs in S.CALIBRATION.items()
+            for b, inputs in S.CALIBRATION.items() if not behaviors or b in behaviors
             for idx, text in enumerate(inputs) for m in models]
     return _interleave(jobs, list(S.CALIBRATION))
 
 
-def missing_lists(models=None, lists=None):
+def missing_lists(models=None, lists=None, behaviors=None):
     """(behavior, model) pairs whose `list` condition has no derived list yet."""
     models = models or list(DEFAULT_MODELS)
     lists = S.load_lists() if lists is None else lists
-    return [(b, m) for b in S.BEHAVIORS for m in models if S.list_text(b, m, lists) is None]
+    return [(b, m) for b in S.BEHAVIORS if not behaviors or b in behaviors
+            for m in models if S.list_text(b, m, lists) is None]
 
 
 # ---------------------------------------------------------------- clients
@@ -400,12 +421,22 @@ def run_judge(judge_model, max_calls, client, log=print, sleep=SLEEP,
     return calls
 
 
+def parse_models(value):
+    """--models a,b,c ; "expansion" stands for all EXPANSION_MODELS."""
+    if not value:
+        return None
+    out = []
+    for m in value.split(","):
+        out += EXPANSION_MODELS if m == "expansion" else [m]
+    return out
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "plan"
     n_inputs = int(arg("--inputs")) if arg("--inputs") else None
     behaviors = arg("--behaviors").split(",") if arg("--behaviors") else None
     conditions = arg("--conditions").split(",") if arg("--conditions") else None
-    models = arg("--models").split(",") if arg("--models") else None
+    models = parse_models(arg("--models"))
     max_calls = int(arg("--max-calls", 200))
     clients = {}
 
@@ -420,14 +451,14 @@ def main():
         print("models: %s" % ", ".join(models or DEFAULT_MODELS))
         print("calibration jobs: %d (%d saved)" % (len(calibration_plan(models)), len(read_jsonl(CAL_FILE))))
         print("study jobs: %d (%d saved)" % (len(plan(n_inputs, models, behaviors, conditions)), len(read_jsonl(GEN_FILE))))
-        miss = missing_lists(models)
+        miss = missing_lists(models, behaviors=behaviors)
         print("derived lists: %s" % ("complete" if not miss else "missing for %d (behavior, model) pairs" % len(miss)))
         print("judge calls: about the same as generations")
     elif cmd == "calibrate":
         cond = (conditions or ["none"])[0]
-        run_generate(calibration_plan(models, cond), max_calls, client_for, gen_file=CAL_FILE)
+        run_generate(calibration_plan(models, cond, behaviors), max_calls, client_for, gen_file=CAL_FILE)
     elif cmd == "generate":
-        miss = missing_lists(models)
+        miss = missing_lists(models, behaviors=behaviors)
         if miss:
             print("No derived list yet for: %s" % ", ".join("%s/%s" % p for p in miss))
             print("Run calibrate, judge --calibration and paper/derive_lists.py first.")

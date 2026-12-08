@@ -6,6 +6,29 @@ Format: what I did, what I found, what surprised me.
 
 ---
 
+## 2026-12-08 - Expansion plan (13 more models), written before any expansion data
+
+**Why.** The displacement result rests on 3 models from 2 families, and only one displaces. Similar 2026 behavior studies test 13-16 models. Question: how common is displacement, and is it a small-model habit (gpt-oss-20b displaced, gpt-oss-120b did not)?
+
+**Models (13, through OpenRouter; IDs confirmed with paper/models_check.py on 2026-12-08).** Size pairs, smaller first: llama-3.1-8b / llama-3.3-70b; gemma-4-26b-a4b / gemma-4-31b; mistral-small-3.2-24b / mistral-medium-3-5; deepseek-v4-flash / deepseek-v4-pro; gpt-5-nano / gpt-5-mini; gemini-2.5-flash-lite / gemini-3-flash-preview; plus claude-haiku-5.5. (run_study.EXPANSION_MODELS, SIZE_PAIRS.)
+
+**Design (same as the original study).** Sympathy only. Base prompt unchanged; temperature 0.7; one sample. Conditions: none and list on the 60 test inputs; principle and positive on the first 20. Lists: per model, from no-instruction replies to the 20 calibration inputs, rule v2 (a family's opening is extended until it contains a feeling word), frozen and committed before any test reply.
+
+**Judge.** gpt-oss-120b, rubric v4. For the new models it runs through OpenRouter with Groq requested as provider. Before use: re-grade 100 already-graded sympathy replies that way; use it only if agreement >= 0.90 and kappa >= 0.80 with the Groq-graded verdicts. Otherwise judge on Groq's free tier only.
+
+**Per-model classification (fixed now).** Sympathy, none vs list, same 60 inputs, paired McNemar.
+- *No baseline:* none rate < .25 (not classified).
+- *Removes:* McNemar p < .05 after Holm correction across classified models, and list rate <= half the none rate.
+- *Displaces:* listed-family violations under list <= 25% of their count under none, and the overall rate not significantly reduced (uncorrected McNemar p >= .05).
+- *Partial:* everything else.
+
+**Hypotheses.**
+- H1 (primary): the list's effect differs between models (homogeneity test of the per-model log odds ratios, alpha .05).
+- H2: within each of the 6 new size pairs, the smaller model's list effect is weaker (higher list/none rate ratio). One-sided sign test; supported only at 6 of 6 (p = .016). Effect sizes reported either way. The gpt-oss pair is excluded from the test because it motivated the hypothesis.
+- H3: principle rate <= list rate in each new model (sign test over 13).
+
+**Exclusions.** Errors and empty replies. Replies cut off by the token cap are judged on their opening, as before.
+
 ## 2026-12-05 - Follow-up 2 plan, written before any round-2 data
 
 **Question.** Under the round-1 list, gpt-oss-20b stopped its listed "I'm sorry..." openers (26 -> 1 of 60) but kept sympathizing in other forms (rate .62 -> .55). If we also ban the forms it switched to, does sympathy finally drop, or move again?
