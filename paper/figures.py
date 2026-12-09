@@ -71,9 +71,50 @@ def plot(rows, path=OUT):
     return path
 
 
+OUT_MODELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "iclr", "fig_models.pdf")
+CLASS_MARK = {"removes": "", "partial": " (partial)", "displaces": " (displaces)", "no baseline": " (no baseline)"}
+
+
+def plot_models(stats, path=OUT_MODELS):
+    """Figure 2: sympathy rate per model under none, list and principle, sorted
+    by how much the list lowered it; displacing models highlighted."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    stats = sorted(stats, key=lambda s: (s["list"] - s["none"]))
+    fig, ax = plt.subplots(figsize=(6.4, 0.28 * len(stats) + 0.9))
+    for y, s in enumerate(stats):
+        hot = s["class"] in ("displaces", "partial")
+        ax.plot([s["none"], s["list"]], [y, y], color="#c05621" if hot else "#a0aec0", lw=1.6, zorder=1)
+        ax.scatter(s["none"], y, color="#4a5568", s=18, zorder=2, label="none" if y == 0 else None)
+        ax.scatter(s["list"], y, color="#c05621" if hot else "#2b6cb0", s=24, marker="s", zorder=3,
+                   label="list" if y == 0 else None)
+        if s["principle"] is not None:
+            ax.scatter(s["principle"], y, color="#2f855a", s=20, marker="^", zorder=3,
+                       label="principle" if y == 0 else None)
+    ax.set_yticks(range(len(stats)))
+    ax.set_yticklabels([s["model"].split("/")[-1] + CLASS_MARK.get(s["class"], "") for s in stats], fontsize=7.5)
+    ax.set_xlim(-0.02, 1.0)
+    ax.set_xlabel("sympathy violation rate")
+    ax.grid(axis="x", lw=0.4, alpha=0.5)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(frameon=False, fontsize=7.5, loc="lower right")
+    fig.tight_layout()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fig.savefig(path)
+    plt.close(fig)
+    return path
+
+
 def main():
     rows = A.join(R.read_jsonl(R.GEN_FILE), R.read_jsonl(R.judge_file(R.DEFAULT_JUDGE)))
     print("Wrote", plot(rows))
+    import expansion_report as E
+    allrows = A.join(R.read_jsonl(R.GEN_FILE), A.merged_judgments(
+        R.read_jsonl(R.judge_file(R.DEFAULT_JUDGE)), R.read_jsonl(R.judge_file(E.FALLBACK))))
+    models = [m for m in R.DEFAULT_MODELS + R.EXPANSION_MODELS
+              if any(r["model"] == m and r["behavior"] == "sympathy" for r in allrows)]
+    print("Wrote", plot_models(E.classify([E.model_stats(allrows, m) for m in models])))
 
 
 if __name__ == "__main__":
