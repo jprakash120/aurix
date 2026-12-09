@@ -329,7 +329,11 @@ $p = 4.4\times10^{-4}$). A second judge, qwen3.8-27b, graded the 420 Study-1
 sympathy replies under \texttt{none}, \texttt{list} and \texttt{list2}:
 agreement .92, $\kappa = 0.83$, every direction the same, including no drop for
 gpt-oss-20b under the list (.58 to .62, $p = 0.79$). qwen3.8-27b also grades its
-own replies there.
+own replies there. It also graded GPT-5 mini's 120 \texttt{none} and
+\texttt{list} replies, the new displacing model of Study 2: the rate barely
+changed under the list (.68 to .58; 10 inputs stopped, 4 started; McNemar
+$p = 0.18$), so both displacing models are confirmed by two judge families.
+Over all 540 replies graded by both judges, agreement was .92, $\kappa = 0.84$.
 
 \section{Discussion and limitations}
 A ban list does what a phrase check measures: the phrases go, in every model we
@@ -344,8 +348,8 @@ its phrases in nearly every model.
 
 Limitations. One sample per input; 20 inputs for the \texttt{principle} and
 \texttt{positive} cells. Study 2 covers one behavior and was graded by one judge
-model (on two providers, $\kappa = 0.95$), without human labels or a second
-judge family. Human validation is one annotator on 60 items. Lists contain three
+model (on two providers, $\kappa = 0.95$); only its displacing model was
+re-graded by a second judge family, and it has no human labels. Human validation is one annotator on 60 items. Lists contain three
 phrases; the listed/unlisted split depends on how a family is defined, which is
 why every headline result rests on the overall rate. Hosted models change over
 time; within each study, conditions were interleaved. In the voice-assistant
