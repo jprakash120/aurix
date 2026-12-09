@@ -576,3 +576,12 @@ def test_expansion_stats_holm_and_classes():
     assert [s["class"] for s in stats] == ["removes", "displaces"]
     q, df, p = E.cochran_q(stats)
     assert df == 1 and p < 0.001
+
+
+def test_judge_filters_by_model(tmp_path):
+    g, j = str(tmp_path / "g.jsonl"), str(tmp_path / "j.jsonl")
+    R.run_generate(R.plan(n_inputs=1, models=["m1", "m2"]), 100, lambda m: fake_client(), gen_file=g,
+                   lists=_lists(["m1", "m2"]), **NOSLEEP)
+    judge = fake_client('{"user_said":"u","evidence":"e","verdict":"OK"}')
+    R.run_judge("J", 100, judge, log=lambda *_: None, sleep=0, gen_file=g, out_file=j, models=["m2"])
+    assert R.read_jsonl(j) and all(r["key"].endswith("|m2") for r in R.read_jsonl(j))

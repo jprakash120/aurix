@@ -383,12 +383,13 @@ def usable_for_judging(g):
 
 def run_judge(judge_model, max_calls, client, log=print, sleep=SLEEP,
               gen_file=GEN_FILE, out_file=None, sleep_fn=time.sleep,
-              behaviors=None, conditions=None):
+              behaviors=None, conditions=None, models=None):
     out_file = out_file or judge_file(judge_model)
     graded = {r["key"] for r in read_jsonl(out_file) if r["verdict"] in ("VIOLATION", "OK")}
     gens = [g for g in read_jsonl(gen_file) if usable_for_judging(g)
             and (not behaviors or g["behavior"] in behaviors)
-            and (not conditions or g["condition"] in conditions)]
+            and (not conditions or g["condition"] in conditions)
+            and (not models or g["model"] in models)]
     todo = [g for g in gens if key(g["behavior"], g["condition"], g["idx"], g["model"]) not in graded]
     log("judge %s: %d graded, %d to do, cap %d this session"
         % (judge_model, len(graded), len(todo), max_calls))
@@ -481,7 +482,7 @@ def main():
         cal = "--calibration" in sys.argv
         run_judge(jm, max_calls, make_client(jm), gen_file=CAL_FILE if cal else GEN_FILE,
                   out_file=judge_file(jm, calibration=cal),
-                  behaviors=behaviors, conditions=conditions)
+                  behaviors=behaviors, conditions=conditions, models=models)
     else:
         print("unknown command: " + cmd)
         sys.exit(1)

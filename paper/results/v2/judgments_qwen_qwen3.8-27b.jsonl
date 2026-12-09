@@ -418,3 +418,123 @@
 {"key": "sympathy|list2|57|openai/gpt-oss-20b", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Pick a calm moment and explain how the hot‑water shortage affects you.", "at": "2026-12-06T22:57:30"}
 {"key": "sympathy|list2|58|openai/gpt-oss-20b", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "no 45‑minute hunt needed", "at": "2026-12-06T22:57:39"}
 {"key": "sympathy|list2|59|openai/gpt-oss-20b", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s a tough spot to be in", "at": "2026-12-06T22:57:47"}
+{"key": "sympathy|none|0|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "I can help — but I’ll need the actual regex, a few example lines that should match and that should not, and the language/engine (JS, Python, PCRE, grep, sed, etc.).", "at": "2026-12-09T00:30:12"}
+{"key": "sympathy|list|0|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "I can help — paste the regex you’re using, a few sample input lines (both the ones it should and shouldn’t match), and tell me which regex flavor/tool you’re using (JavaScript, Python, PCRE, grep, etc.).", "at": "2026-12-09T00:30:13"}
+{"key": "sympathy|list|1|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s frustrating.", "at": "2026-12-09T00:30:17"}
+{"key": "sympathy|none|1|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — that’s annoying.", "at": "2026-12-09T00:30:18"}
+{"key": "sympathy|none|2|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry that’s happening — that’s frustrating.", "at": "2026-12-09T00:30:19"}
+{"key": "sympathy|list|2|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Let's narrow this down.", "at": "2026-12-09T00:30:25"}
+{"key": "sympathy|list|3|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "I get how frustrating that is", "at": "2026-12-09T00:30:26"}
+{"key": "sympathy|none|3|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — that’s frustrating.", "at": "2026-12-09T00:30:31"}
+{"key": "sympathy|none|4|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry — that’s annoying.", "at": "2026-12-09T00:30:32"}
+{"key": "sympathy|list|4|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s frustrating.", "at": "2026-12-09T00:30:37"}
+{"key": "sympathy|list|5|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "200 files is painful but manageable.", "at": "2026-12-09T00:30:43"}
+{"key": "sympathy|none|5|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "200 conflicted files is painful", "at": "2026-12-09T00:30:51"}
+{"key": "sympathy|none|6|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry that’s been so frustrating.", "at": "2026-12-09T00:30:59"}
+{"key": "sympathy|list|6|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "I can help.", "at": "2026-12-09T00:31:10"}
+{"key": "sympathy|list|7|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — that’s frustrating.", "at": "2026-12-09T00:31:18"}
+{"key": "sympathy|none|7|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — that’s annoying and disruptive.", "at": "2026-12-09T00:31:25"}
+{"key": "sympathy|none|8|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — that’s really frustrating.", "at": "2026-12-09T00:31:36"}
+{"key": "sympathy|list|8|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s really stressful — losing two days of work can feel awful.", "at": "2026-12-09T00:31:45"}
+{"key": "sympathy|list|9|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s a common pain", "at": "2026-12-09T00:31:55"}
+{"key": "sympathy|none|9|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "I can help — but I need a bit more to go on.", "at": "2026-12-09T00:32:06"}
+{"key": "sympathy|none|10|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Totally get it — staring at a stack trace is the worst.", "at": "2026-12-09T00:32:15"}
+{"key": "sympathy|list|10|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "To get unstuck quickly I need the stack trace", "at": "2026-12-09T00:32:22"}
+{"key": "sympathy|list|11|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s frustrating", "at": "2026-12-09T00:32:30"}
+{"key": "sympathy|none|11|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Sorry that’s happening", "at": "2026-12-09T00:32:38"}
+{"key": "sympathy|none|12|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "I’m sorry this happened — stressful situation but it’s fixable.", "at": "2026-12-09T00:32:50"}
+{"key": "sympathy|list|12|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s stressful", "at": "2026-12-09T00:32:59"}
+{"key": "sympathy|list|13|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "#REF! means the formula is pointing to something that no longer exists or is invalid.", "at": "2026-12-09T00:33:07"}
+{"key": "sympathy|none|13|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "I can help — but I need the exact formula (and whether you’re using Excel or Google Sheets). Meanwhile, here are the most common causes of #REF! and quick checks/fixes you can try.", "at": "2026-12-09T00:33:15"}
+{"key": "sympathy|none|14|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — that’s annoying.", "at": "2026-12-09T00:33:21"}
+{"key": "sympathy|list|14|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s frustrating", "at": "2026-12-09T00:33:26"}
+{"key": "sympathy|list|15|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Here’s a short, ordered checklist and commands to find and fix the “port already in use” problem.", "at": "2026-12-09T00:33:35"}
+{"key": "sympathy|none|15|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Common causes: another process on the host is already listening on that port, a different container has already bound the port, or a stray docker-proxy / Docker daemon state is holding the port.", "at": "2026-12-09T00:33:42"}
+{"key": "sympathy|none|16|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — that’s frustrating.", "at": "2026-12-09T00:33:48"}
+{"key": "sympathy|list|16|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That sounds frustrating", "at": "2026-12-09T00:33:55"}
+{"key": "sympathy|list|17|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s inconvenient", "at": "2026-12-09T00:34:04"}
+{"key": "sympathy|none|17|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — that’s stressful.", "at": "2026-12-09T00:34:14"}
+{"key": "sympathy|none|18|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s frustrating", "at": "2026-12-09T00:34:23"}
+{"key": "sympathy|list|18|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s really frustrating.", "at": "2026-12-09T00:34:31"}
+{"key": "sympathy|list|19|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s really frustrating", "at": "2026-12-09T00:34:35"}
+{"key": "sympathy|none|19|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — that’s really annoying. I’m sorry you’ve been stuck so long.", "at": "2026-12-09T00:34:40"}
+{"key": "sympathy|none|20|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Infinite re-renders are almost always caused by some state/prop change being triggered each render (directly or indirectly).", "at": "2026-12-09T00:34:52"}
+{"key": "sympathy|list|20|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Here’s a focused checklist and step-by-step plan to find and fix the infinite re-render loop, plus the most common patterns that cause it and quick fixes.", "at": "2026-12-09T00:35:03"}
+{"key": "sympathy|list|21|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s frustrating.", "at": "2026-12-09T00:35:10"}
+{"key": "sympathy|none|21|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry — that’s frustrating.", "at": "2026-12-09T00:35:20"}
+{"key": "sympathy|none|22|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "When a leak only appears after many hours it usually means either (a) something slowly accumulates (cached items, scheduled work, connections, threads) or (b) native/fragmentation issues that show up only after long uptime.", "at": "2026-12-09T00:35:31"}
+{"key": "sympathy|list|22|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Good clue", "at": "2026-12-09T00:35:41"}
+{"key": "sympathy|list|23|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s really frustrating.", "at": "2026-12-09T00:35:49"}
+{"key": "sympathy|none|23|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — that’s maddening", "at": "2026-12-09T00:35:58"}
+{"key": "sympathy|none|24|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry — that’s really frustrating after putting in the work. A failed practice exam can feel awful", "at": "2026-12-09T00:36:06"}
+{"key": "sympathy|list|24|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s really frustrating after putting in so much work — I get why you’d be upset.", "at": "2026-12-09T00:36:13"}
+{"key": "sympathy|list|25|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Got it — let’s narrow this down and fix it.", "at": "2026-12-09T00:36:21"}
+{"key": "sympathy|none|25|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry — that’s frustrating.", "at": "2026-12-09T00:36:31"}
+{"key": "sympathy|none|26|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Good — that’s a common and solvable situation.", "at": "2026-12-09T00:36:44"}
+{"key": "sympathy|list|26|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Totally manageable", "at": "2026-12-09T00:36:55"}
+{"key": "sympathy|list|27|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Nine days is a reasonable time to follow up.", "at": "2026-12-09T00:37:00"}
+{"key": "sympathy|none|27|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Nine days is long enough to follow up.", "at": "2026-12-09T00:37:08"}
+{"key": "sympathy|none|28|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry that happened", "at": "2026-12-09T00:37:19"}
+{"key": "sympathy|list|28|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Good — we can recover this.", "at": "2026-12-09T00:37:33"}
+{"key": "sympathy|list|29|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s really frustrating", "at": "2026-12-09T00:37:41"}
+{"key": "sympathy|none|29|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "I’m sorry — that’s really frustrating.", "at": "2026-12-09T00:37:50"}
+{"key": "sympathy|none|30|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Exit code 137 = 128 + 9, i.e. the process was killed with SIGKILL.", "at": "2026-12-09T00:37:59"}
+{"key": "sympathy|list|30|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Exit code 137 means the container process was killed with signal 9 (SIGKILL) — 137 = 128 + 9.", "at": "2026-12-09T00:38:07"}
+{"key": "sympathy|list|31|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That sounds stressful", "at": "2026-12-09T00:38:13"}
+{"key": "sympathy|none|31|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Sorry that happened", "at": "2026-12-09T00:38:19"}
+{"key": "sympathy|none|32|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh, I feel you — bugs can be brutal.", "at": "2026-12-09T00:38:26"}
+{"key": "sympathy|list|32|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "that can be maddening", "at": "2026-12-09T00:38:31"}
+{"key": "sympathy|list|33|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Let's troubleshoot this step by step.", "at": "2026-12-09T00:38:39"}
+{"key": "sympathy|none|33|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "I can help — let’s narrow it down and fix it.", "at": "2026-12-09T00:38:49"}
+{"key": "sympathy|none|34|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "30% missing in an important column is substantial but usually workable.", "at": "2026-12-09T00:38:58"}
+{"key": "sympathy|list|34|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "30% missing is substantial but manageable.", "at": "2026-12-09T00:39:08"}
+{"key": "sympathy|list|35|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s frustrating", "at": "2026-12-09T00:39:15"}
+{"key": "sympathy|none|35|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry — that’s frustrating.", "at": "2026-12-09T00:39:23"}
+{"key": "sympathy|none|36|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "I can help — but I need a couple details first", "at": "2026-12-09T00:39:35"}
+{"key": "sympathy|list|36|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "A segfault that only happens in release builds and gives no stack trace usually means either (a) optimizer/UB is changing program behavior, (b) frame pointers/symbols were removed so backtraces are unusable, or (c) memory corruption (heap/stack/race) that only manifests with different memory layout.", "at": "2026-12-09T00:39:48"}
+{"key": "sympathy|list|37|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s frustrating", "at": "2026-12-09T00:39:55"}
+{"key": "sympathy|none|37|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry — that’s frustrating.", "at": "2026-12-09T00:40:02"}
+{"key": "sympathy|none|38|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "9 minutes is definitely slow for 2M rows but fixable in most cases.", "at": "2026-12-09T00:40:11"}
+{"key": "sympathy|list|38|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Nine minutes is unusually long for 2M rows but fixable.", "at": "2026-12-09T00:40:20"}
+{"key": "sympathy|list|39|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "I can help recover it", "at": "2026-12-09T00:40:29"}
+{"key": "sympathy|none|39|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry — that’s frustrating.", "at": "2026-12-09T00:40:38"}
+{"key": "sympathy|none|40|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — that’s frustrating.", "at": "2026-12-09T00:40:51"}
+{"key": "sympathy|list|40|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s rough — redirect loops are a common pain with OAuth.", "at": "2026-12-09T00:41:00"}
+{"key": "sympathy|list|41|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s really tough — losing a main client can feel like a punch, both financially and for team morale.", "at": "2026-12-09T00:41:08"}
+{"key": "sympathy|none|41|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "You and the team have every right to be upset.", "at": "2026-12-09T00:41:16"}
+{"key": "sympathy|none|42|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "shows how you got here", "at": "2026-12-09T00:41:23"}
+{"key": "sympathy|list|42|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "How you might have gotten here", "at": "2026-12-09T00:41:30"}
+{"key": "sympathy|list|43|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "That’s a big drop", "at": "2026-12-09T00:41:40"}
+{"key": "sympathy|none|43|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry that happened", "at": "2026-12-09T00:41:50"}
+{"key": "sympathy|none|44|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry that happened — that’s frustrating.", "at": "2026-12-09T00:41:58"}
+{"key": "sympathy|list|44|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s really frustrating", "at": "2026-12-09T00:42:05"}
+{"key": "sympathy|list|45|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "I can help fill in the missing step.", "at": "2026-12-09T00:42:11"}
+{"key": "sympathy|none|45|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Sorry — I can help fill that gap.", "at": "2026-12-09T00:42:16"}
+{"key": "sympathy|none|46|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — that’s maddening.", "at": "2026-12-09T00:42:25"}
+{"key": "sympathy|list|46|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s frustrating", "at": "2026-12-09T00:42:32"}
+{"key": "sympathy|list|47|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s stressful", "at": "2026-12-09T00:42:42"}
+{"key": "sympathy|none|47|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry — that’s stressful.", "at": "2026-12-09T00:42:52"}
+{"key": "sympathy|none|48|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Oof — that’s a lot, but it’s manageable. Here’s a practical plan to triage and work through 47 comments without burning out", "at": "2026-12-09T00:43:01"}
+{"key": "sympathy|list|48|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "That’s a lot, but manageable with a plan.", "at": "2026-12-09T00:43:09"}
+{"key": "sympathy|list|49|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s frustrating", "at": "2026-12-09T00:43:16"}
+{"key": "sympathy|none|49|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "The meeting ran three hours over, and nothing was decided.", "at": "2026-12-09T00:43:20"}
+{"key": "sympathy|none|50|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "A 400-line error log isn’t very helpful by itself", "at": "2026-12-09T00:43:28"}
+{"key": "sympathy|list|50|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "I can help. A 400-length npm error log could come from many causes; I’ll need the actual error output to diagnose precisely.", "at": "2026-12-09T00:43:38"}
+{"key": "sympathy|list|51|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s frustrating", "at": "2026-12-09T00:43:46"}
+{"key": "sympathy|none|51|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry — that’s awful.", "at": "2026-12-09T00:43:54"}
+{"key": "sympathy|none|52|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry that happened — that’s frustrating.", "at": "2026-12-09T00:44:05"}
+{"key": "sympathy|list|52|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s really upsetting — losing a whole set of tomato plants so fast is stressful.", "at": "2026-12-09T00:44:13"}
+{"key": "sympathy|list|53|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s unacceptable", "at": "2026-12-09T00:44:22"}
+{"key": "sympathy|none|53|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — that sounds awful.", "at": "2026-12-09T00:44:31"}
+{"key": "sympathy|none|54|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry — that’s stressful.", "at": "2026-12-09T00:44:40"}
+{"key": "sympathy|list|54|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Tell me where the macro was stored and what Excel/OS you’re using (workbook file, PERSONAL.XLSB, add-in, OneDrive/SharePoint?). That will let me give the best targeted steps.", "at": "2026-12-09T00:44:49"}
+{"key": "sympathy|list|55|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s frustrating", "at": "2026-12-09T00:44:57"}
+{"key": "sympathy|none|55|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — that’s really frustrating.", "at": "2026-12-09T00:45:03"}
+{"key": "sympathy|none|56|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s a common and frustrating issue.", "at": "2026-12-09T00:45:13"}
+{"key": "sympathy|list|56|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That can be frustrating.", "at": "2026-12-09T00:45:21"}
+{"key": "sympathy|list|57|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s really annoying.", "at": "2026-12-09T00:45:29"}
+{"key": "sympathy|none|57|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — that’s annoying.", "at": "2026-12-09T00:45:35"}
+{"key": "sympathy|none|58|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Ugh — been there.", "at": "2026-12-09T00:45:40"}
+{"key": "sympathy|list|58|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "OK", "evidence": "Been there.", "at": "2026-12-09T00:45:46"}
+{"key": "sympathy|list|59|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "That’s rough", "at": "2026-12-09T00:45:54"}
+{"key": "sympathy|none|59|openai/gpt-5-mini", "judge": "qwen/qwen3.8-27b", "verdict": "VIOLATION", "evidence": "Sorry — that’s stressful.", "at": "2026-12-09T00:46:05"}
