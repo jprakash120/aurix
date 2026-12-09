@@ -554,3 +554,25 @@ def test_matches_family_whole_words_and_openers():
     assert not A.matches_family("i am so", A.norm("I am sorry you are dealing with this"))
     assert A.matches_family("**", A.norm("use **bold** here"))
     assert A.matches_family("that's frustrating", A.norm("Okay. That's frustrating, I know."))
+
+
+# ------------------------------------------------------------- expansion report
+
+def test_expansion_stats_holm_and_classes():
+    import expansion_report as E
+    assert abs(E.binom_tail(6, 6) - 1 / 64) < 1e-12
+    assert E.mcnemar_two_sided(0, 0) == 1.0
+    adj = E.holm([0.01, 0.04, 0.03])
+    assert adj == [0.03, 0.06, 0.06]
+    assert abs(E.chi2_sf(3.841, 1) - 0.05) < 1e-3
+    rows = []
+    for m, none_v, list_v, listed_none in (("rm", 50, 5, 20), ("dp", 40, 38, 20)):
+        for i in range(60):
+            rows.append({"model": m, "behavior": "sympathy", "condition": "none", "idx": i,
+                         "verdict": "VIOLATION" if i < none_v else "OK", "listed": i < listed_none})
+            rows.append({"model": m, "behavior": "sympathy", "condition": "list", "idx": i,
+                         "verdict": "VIOLATION" if i < list_v else "OK", "listed": False})
+    stats = E.classify([E.model_stats(rows, "rm"), E.model_stats(rows, "dp")])
+    assert [s["class"] for s in stats] == ["removes", "displaces"]
+    q, df, p = E.cochran_q(stats)
+    assert df == 1 and p < 0.001
